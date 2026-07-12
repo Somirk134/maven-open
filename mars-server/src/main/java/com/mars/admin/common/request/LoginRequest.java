@@ -34,6 +34,9 @@ public class LoginRequest {
     @Schema(description = "验证码", example = "1234")
     private String captcha;
 
+    @Schema(description = "图形验证码UUID", example = "a1b2c3d4")
+    private String captchaUuid;
+
     @Schema(description = "微信小程序code", example = "wx_code_123")
     private String wxCode;
 

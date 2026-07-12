@@ -3,11 +3,13 @@ import { computed, onMounted, reactive, ref } from 'vue';
 import type { UploadChangeParam, UploadProps } from 'ant-design-vue';
 import { boolStr, fetchGetSysSetting, fetchSaveSysSettingGroup } from '@/service/api/system-setting';
 import { getAuthorization } from '@/service/request/shared';
+import { useSiteStore } from '@/store/modules/site';
 import { useThemeStore } from '@/store/modules/theme';
 
 defineOptions({ name: 'SiteSettingTab' });
 
 const themeStore = useThemeStore();
+const siteStore = useSiteStore();
 const loading = ref(false);
 const saving = ref(false);
 const form = reactive({
@@ -61,6 +63,13 @@ async function handleSave() {
       watermarkOpacity: String(form.watermarkOpacity ?? 5)
     });
     if (!error) {
+      siteStore.applyPublicConfig({
+        siteName: form.siteName,
+        siteDescription: form.siteDescription,
+        siteLogo: form.siteLogo,
+        copyright: form.copyright,
+        siteIcp: form.siteIcp
+      });
       themeStore.watermark.visible = form.watermarkEnabled;
       if (form.watermarkContentType === 'custom') {
         themeStore.watermark.text = form.watermarkText || 'MarsAdmin';

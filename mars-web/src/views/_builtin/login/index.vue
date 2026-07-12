@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
 import type { Component } from 'vue';
 import { getColorPalette, mixColor } from '@sa/utils';
 import { $t } from '@/locales';
 import { useAppStore } from '@/store/modules/app';
+import { useSiteStore } from '@/store/modules/site';
 import { useThemeStore } from '@/store/modules/theme';
+import { syncPublicSiteConfig } from '@/utils/sync-site-config';
 import { loginModuleRecord } from '@/constants/app';
 import PwdLogin from './modules/pwd-login.vue';
 import CodeLogin from './modules/code-login.vue';
@@ -21,6 +23,11 @@ const props = defineProps<Props>();
 
 const appStore = useAppStore();
 const themeStore = useThemeStore();
+const siteStore = useSiteStore();
+
+onMounted(() => {
+  syncPublicSiteConfig();
+});
 
 interface LoginModule {
   label: string;
@@ -75,11 +82,16 @@ const bgColor = computed(() => {
       <div class="w-400px lt-sm:w-300px">
         <header class="flex justify-center mb-24px">
           <div class="flex items-center">
-<!--            <SystemLogo class="text-64px text-primary lt-sm:text-48px" style="width: 60px;height: 60px" />-->
-            <h3 class="text-28px text-primary font-500 lt-sm:text-22px ml-8px">Mars后台管理系统</h3>
+            <img
+              v-if="siteStore.siteLogo"
+              :src="siteStore.siteLogo"
+              alt="logo"
+              class="h-48px w-48px object-contain lt-sm:h-40px lt-sm:w-40px"
+            />
+            <h3 class="text-28px text-primary font-500 lt-sm:text-22px ml-8px">{{ siteStore.siteName }}</h3>
           </div>
         </header>
-        <div class="text-center text-gray-500">一款现代化企业级后台管理系统</div>
+        <div class="text-center text-gray-500">{{ siteStore.siteDescription || '现代化企业级管理系统' }}</div>
 
         <main class="pt-24px">
           <h3 class="text-18px text-primary font-medium">{{ $t(activeModule.label) }}</h3>

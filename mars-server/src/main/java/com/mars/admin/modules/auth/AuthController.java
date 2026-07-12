@@ -3,6 +3,9 @@ package com.mars.admin.modules.auth;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 import cn.dev33.satoken.stp.StpUtil;
 import com.mars.admin.framework.common.Result;
+import com.mars.admin.common.request.RegisterRequest;
+import com.mars.admin.framework.service.AuthRegisterService;
+import com.mars.admin.framework.service.LoginCaptchaService;
 import com.mars.admin.framework.util.LoginIdUtils;
 import com.mars.admin.common.request.LoginRequest;
 import com.mars.admin.common.request.UpdateProfileRequest;
@@ -11,6 +14,7 @@ import com.mars.admin.common.response.LoginResponse;
 import com.mars.admin.framework.enums.BusinessType;
 import com.mars.admin.modules.system.entity.SysUser;
 import com.mars.admin.modules.system.service.IAuthService;
+import com.mars.admin.modules.system.service.ISysSettingService;
 import com.mars.admin.modules.system.service.ISysUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -23,7 +27,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
@@ -46,6 +52,15 @@ public class AuthController {
 
     @Autowired
     private ISysUserService sysUserService;
+
+    @Autowired
+    private ISysSettingService settingService;
+
+    @Autowired
+    private LoginCaptchaService loginCaptchaService;
+
+    @Autowired
+    private AuthRegisterService authRegisterService;
 
     /**
      * 多端统一登录
@@ -122,28 +137,60 @@ public class AuthController {
     }
 
     /**
-     * 生成验证码
+     * 生成图形验证码（JSON：uuid + base64 图片）
      */
-    @Operation(summary = "生成验证码", description = "生成图片验证码")
+    @Operation(summary = "生成验证码", description = "生成图形验证码，返回 uuid 与 base64 图片")
     @GetMapping("/captcha")
-    public void captcha(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        // 生成验证码
-        String captcha = generateCaptcha();
+    public Result<Map<String, String>> captcha() {
+        if (!settingService.isLoginCaptchaEnabled() && !settingService.isRegisterCaptchaEnabled()) {
+            return Result.error("当前未开启验证码");
+        }
+        try {
+            String code = generateCaptcha();
+            String uuid = loginCaptchaService.create(code);
+            BufferedImage image = createCaptchaImage(code);
+            String base64 = imageToBase64(image);
 
-        // 将验证码存储到session中
-        request.getSession().setAttribute("captcha", captcha.toLowerCase());
+            Map<String, String> data = new HashMap<>();
+            data.put("uuid", uuid);
+            data.put("img", "data:image/png;base64," + base64);
+            return Result.success("获取验证码成功", data);
+        } catch (IOException e) {
+            return Result.error("生成验证码失败");
+        }
+    }
 
-        // 生成验证码图片
-        BufferedImage image = createCaptchaImage(captcha);
+    /**
+     * 登录页公开配置（验证码开关、记住我等）
+     */
+    @Operation(summary = "登录页配置", description = "登录页动态配置，无需登录")
+    @GetMapping("/login-config")
+    public Result<Map<String, Object>> loginConfig() {
+        Map<String, Object> data = new HashMap<>();
+        data.put("captchaEnabled", settingService.isLoginCaptchaEnabled());
+        data.put("captchaType", "image");
+        data.put("rememberMeEnabled", settingService.isLoginRememberMeEnabled());
+        data.put("registerEnabled", settingService.isRegisterEnabled());
+        return Result.success(data);
+    }
 
-        // 设置响应头
-        response.setContentType("image/png");
-        response.setHeader("Cache-Control", "no-cache");
-        response.setHeader("Pragma", "no-cache");
-        response.setDateHeader("Expires", 0);
+    /**
+     * 注册页配置
+     */
+    @Operation(summary = "注册页配置", description = "注册页动态配置，无需登录")
+    @GetMapping("/register-config")
+    public Result<Map<String, Object>> registerConfig() {
+        return Result.success(authRegisterService.getRegisterConfig());
+    }
 
-        // 输出图片
-        ImageIO.write(image, "png", response.getOutputStream());
+    /**
+     * 用户注册
+     */
+    @Operation(summary = "用户注册", description = "开放注册时创建系统用户")
+    @PostMapping("/register")
+    public Result<Map<String, Object>> register(@Validated @RequestBody RegisterRequest request) {
+        Map<String, Object> data = authRegisterService.register(request);
+        return Result.success(String.valueOf(data.get("message")), data);
     }
 
     /**
@@ -228,6 +275,12 @@ public class AuthController {
 
         g.dispose();
         return image;
+    }
+
+    private String imageToBase64(BufferedImage image) throws IOException {
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", outputStream);
+        return Base64.getEncoder().encodeToString(outputStream.toByteArray());
     }
 
     /**

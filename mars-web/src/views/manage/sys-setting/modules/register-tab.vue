@@ -60,6 +60,7 @@ onMounted(loadData);
       </AFormItem>
       <AFormItem label="注册验证码">
         <ASwitch v-model:checked="form.registerNeedCaptcha" :disabled="!form.registerEnabled" />
+        <div class="mt-4px text-12px text-gray-400">开启后注册页展示图形验证码</div>
       </AFormItem>
       <AFormItem label="邮箱验证">
         <ASwitch v-model:checked="form.registerNeedEmail" :disabled="!form.registerEnabled" />
@@ -70,8 +71,9 @@ onMounted(loadData);
           v-model:value="form.registerDefaultRole"
           class="w-280px!"
           :disabled="!form.registerEnabled"
-          placeholder="如 user"
+          placeholder="如 common、SYSTEM_ADMIN"
         />
+        <div class="mt-4px text-12px text-gray-400">匹配 sys_role 的 role_code 或 role_key</div>
       </AFormItem>
       <AFormItem label="用户协议">
         <ATextarea

@@ -3,6 +3,7 @@ import { onMounted, reactive, ref } from 'vue';
 import { fetchGetSysSetting, fetchSaveSysSettingGroup, type SysSetting } from '@/service/api/system-setting';
 import { cacheApiSignConfig } from '@/utils/api-sign';
 import { cacheApiEncryptConfig } from '@/utils/api-encrypt';
+import { applyDisableDevtoolGuard, cacheDisableDevtoolConfig } from '@/utils/disable-devtool-guard';
 
 defineOptions({ name: 'SecuritySettingTab' });
 
@@ -13,7 +14,8 @@ const form = reactive<SysSetting>({
   signSecret: '',
   signExpireSeconds: 300,
   encryptEnabled: false,
-  sm4Key: ''
+  sm4Key: '',
+  disableDevtoolEnabled: false
 });
 
 function syncLocalSecurityCache() {
@@ -25,6 +27,8 @@ function syncLocalSecurityCache() {
     enabled: !!form.encryptEnabled,
     sm4Key: form.sm4Key || ''
   });
+  cacheDisableDevtoolConfig(!!form.disableDevtoolEnabled);
+  applyDisableDevtoolGuard(!!form.disableDevtoolEnabled);
 }
 
 async function loadData() {
@@ -37,7 +41,8 @@ async function loadData() {
         signSecret: data.signSecret || '',
         signExpireSeconds: data.signExpireSeconds || 300,
         encryptEnabled: !!data.encryptEnabled,
-        sm4Key: data.sm4Key || ''
+        sm4Key: data.sm4Key || '',
+        disableDevtoolEnabled: !!data.disableDevtoolEnabled
       });
       syncLocalSecurityCache();
     }
@@ -63,10 +68,11 @@ async function handleSave() {
       signSecret: form.signSecret || '',
       signExpireSeconds: String(form.signExpireSeconds || 300),
       encryptEnabled: form.encryptEnabled ? '1' : '0',
-      sm4Key: form.sm4Key || ''
+      sm4Key: form.sm4Key || '',
+      disableDevtoolEnabled: form.disableDevtoolEnabled ? '1' : '0'
     });
     if (!error) {
-      window.$message?.success('安全配置已保存，签名/加密已生效');
+      window.$message?.success('安全配置已保存，签名/加密/反调试已生效');
     } else {
       await loadData();
     }
@@ -127,6 +133,14 @@ onMounted(loadData);
           :disabled="!form.encryptEnabled"
           allow-clear
         />
+      </AFormItem>
+
+      <ADivider orientation="left">前端反调试</ADivider>
+      <AFormItem label="禁止调试">
+        <ASwitch v-model:checked="form.disableDevtoolEnabled" checked-children="开" un-checked-children="关" />
+        <div class="mt-4px text-12px text-gray-400">
+          开启后禁止打开 F12 开发者工具、禁用右键菜单等（基于 disable-devtool）。关闭后需刷新页面恢复调试。
+        </div>
       </AFormItem>
 
       <AFormItem :wrapper-col="{ style: { marginLeft: '140px' } }">

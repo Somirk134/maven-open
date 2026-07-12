@@ -29,4 +29,20 @@ public interface ISysSettingService {
     int getSignExpireSeconds();
 
     String getSm4Key();
+
+    boolean isLoginCaptchaEnabled();
+
+    boolean isLoginRememberMeEnabled();
+
+    boolean isLoginSingleDevice();
+
+    int getLoginMaxRetry();
+
+    int getLoginLockMinutes();
+
+    boolean isRegisterEnabled();
+
+    boolean isRegisterCaptchaEnabled();
+
+    boolean isRegisterNeedEmail();
 }

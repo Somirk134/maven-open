@@ -13,6 +13,7 @@ import {
   toggleAuxiliaryColorModes,
   toggleCssDarkMode
 } from './shared';
+import { themeSettings } from '@/theme/settings';
 
 /** Theme store */
 export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
@@ -24,9 +25,14 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
 
   /** Reset store */
   function resetStore() {
-    const themeStore = useThemeStore();
+    localStg.remove('themeSettings');
+    settings.value = JSON.parse(JSON.stringify(themeSettings)) as App.Theme.ThemeSetting;
+    setupThemeVarsToGlobal();
+  }
 
-    themeStore.$reset();
+  /** Save theme settings to local cache */
+  function saveThemeSettings() {
+    localStg.set('themeSettings', settings.value);
   }
 
   /** Theme colors */
@@ -156,11 +162,7 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
 
   /** Cache theme settings */
   function cacheThemeSettings() {
-    const isProd = import.meta.env.PROD;
-
-    if (!isProd) return;
-
-    localStg.set('themeSettings', settings.value);
+    saveThemeSettings();
   }
 
   // cache theme settings when page is closed or refreshed
@@ -212,6 +214,7 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
     setGrayscale,
     setColourWeakness,
     resetStore,
+    saveThemeSettings,
     toggleThemeScheme,
     setThemeScheme,
     updateThemeColors,

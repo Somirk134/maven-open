@@ -103,6 +103,11 @@ public class BaseControllerPermissionAspect {
             return;
         }
 
+        // 公开接口（如登录页拉取站点配置）无需登录与权限
+        if (isPublicEndpoint(method)) {
+            return;
+        }
+
         String suffix = resolvePermissionSuffix(method.getName());
         if (suffix == null) {
             return;
@@ -166,5 +171,10 @@ public class BaseControllerPermissionAspect {
                 || method.isAnnotationPresent(PutMapping.class)
                 || method.isAnnotationPresent(DeleteMapping.class)
                 || method.isAnnotationPresent(RequestMapping.class);
+    }
+
+    /** 无需登录的公开读接口 */
+    private boolean isPublicEndpoint(Method method) {
+        return "getPublic".equals(method.getName());
     }
 }

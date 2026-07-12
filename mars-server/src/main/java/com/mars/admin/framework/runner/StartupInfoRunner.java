@@ -69,6 +69,7 @@ public class StartupInfoRunner implements ApplicationRunner {
             System.out.printf("📋 当前环境:     %s%n", activeProfile);
             System.out.printf("🌐 本地访问地址: http://localhost:%s%s%n", port, contextPathStr);
             System.out.printf("🌐 外部访问地址: http://%s:%s%s%n", hostAddress, port, contextPathStr);
+            System.out.printf("🖥️  管理后台地址: http://localhost:%s%sadmin%n", port, contextPathStr);
             
                         // 根据模式显示详细信息
             if ("full".equals(infoMode)) {

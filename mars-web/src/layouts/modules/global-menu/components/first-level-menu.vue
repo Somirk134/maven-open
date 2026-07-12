@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { createReusableTemplate } from '@vueuse/core';
 import { SimpleScrollbar } from '@sa/materials';
-import { transformColorWithOpacity } from '@sa/color';
+import { getMenuSelectedColors } from '@/store/modules/theme/shared';
 
 defineOptions({
   name: 'FirstLevelMenu'
@@ -38,14 +38,10 @@ interface MixMenuItemProps {
 }
 const [DefineMixMenuItem, MixMenuItem] = createReusableTemplate<MixMenuItemProps>();
 
-const selectedBgColor = computed(() => {
-  const { darkMode, themeColor } = props;
-
-  const light = transformColorWithOpacity(themeColor, 0.1, '#ffffff');
-  const dark = transformColorWithOpacity(themeColor, 0.3, '#000000');
-
-  return darkMode ? dark : light;
-});
+const menuColors = computed(() =>
+  getMenuSelectedColors(props.themeColor, props.darkMode ?? false)
+);
+const selectedTextColor = computed(() => menuColors.value.selectedColor);
 
 function handleClickMixMenu(menu: App.Global.Menu) {
   emit('select', menu);
@@ -62,9 +58,9 @@ function toggleSiderCollapse() {
     <div
       class="mx-4px mb-6px flex-col-center cursor-pointer rounded-8px bg-transparent px-4px py-8px transition-300 hover:bg-[rgb(0,0,0,0.08)]"
       :class="{
-        'text-primary selected-mix-menu': active,
+        'text-primary selected-mix-menu': active && !inverted,
         'text-white:65 hover:text-white': inverted,
-        '!text-white !bg-primary': active && inverted
+        'selected-mix-menu-dark': active && inverted
       }"
     >
       <component :is="icon" :class="[isMini ? 'text-icon-small' : 'text-icon-large']" />
@@ -103,6 +99,13 @@ function toggleSiderCollapse() {
 
 <style scoped>
 .selected-mix-menu {
-  background-color: v-bind(selectedBgColor);
+  background-color: transparent !important;
+  color: v-bind(selectedTextColor);
+}
+
+/* 深色侧边栏：选中不加背景 */
+.selected-mix-menu-dark {
+  background-color: transparent !important;
+  color: #fff !important;
 }
 </style>

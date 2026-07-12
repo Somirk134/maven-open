@@ -29,6 +29,7 @@ public class Sm4EncryptResponseAdvice implements ResponseBodyAdvice<Object> {
      * 不加密的路径前缀（去掉 context-path 后匹配）
      */
     private static final List<String> SKIP_PREFIXES = List.of(
+            "/admin/",
             "/auth/",
             "/system/setting",
             "/druid/",

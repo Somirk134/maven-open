@@ -193,3 +193,147 @@ html {
   align-items: center;
   gap: 12px;
 }
+
+/* ==================== 侧边栏菜单：浅色选中底 + 左侧指示条 ==================== */
+.ant-menu-light.ant-menu-root,
+.ant-menu-light.ant-menu-inline,
+.ant-menu-light.ant-menu-vertical,
+.menu-wrapper .ant-menu,
+.menu-wrapper {
+  --ant-menu-item-selected-bg: rgba(0, 0, 0, 0.06) !important;
+  --ant-menu-item-active-bg: rgba(0, 0, 0, 0.06) !important;
+}
+
+.ant-menu-light .ant-menu-item-selected,
+.ant-menu-light .ant-menu-item-selected:hover,
+.ant-menu-light .ant-menu-item-selected.ant-menu-item-active,
+.menu-wrapper .ant-menu-item-selected,
+.menu-wrapper .ant-menu-item-selected:hover,
+.menu-wrapper .ant-menu-item-selected.ant-menu-item-active {
+  background: rgba(0, 0, 0, 0.06) !important;
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  background-image: none !important;
+  box-shadow: inset 3px 0 0 0 var(--ant-color-primary) !important;
+  font-weight: 400 !important;
+  color: var(--ant-color-primary) !important;
+}
+
+.ant-menu-light .ant-menu-item-selected .ant-menu-item-icon,
+.ant-menu-light .ant-menu-item-selected .anticon,
+.ant-menu-light .ant-menu-item-selected .ant-menu-title-content,
+.ant-menu-light .ant-menu-item-selected a,
+.menu-wrapper .ant-menu-item-selected .ant-menu-item-icon,
+.menu-wrapper .ant-menu-item-selected .anticon,
+.menu-wrapper .ant-menu-item-selected .ant-menu-title-content,
+.menu-wrapper .ant-menu-item-selected a {
+  color: var(--ant-color-primary) !important;
+  font-weight: 400 !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected,
+.ant-menu-dark .ant-menu-item-selected:hover,
+.ant-menu-dark .ant-menu-item-selected.ant-menu-item-active,
+.menu-wrapper .ant-menu-dark .ant-menu-item-selected {
+  background: rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  background-image: none !important;
+  box-shadow: inset 3px 0 0 0 #fff !important;
+  font-weight: 400 !important;
+  color: #fff !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected .ant-menu-item-icon,
+.ant-menu-dark .ant-menu-item-selected .anticon,
+.ant-menu-dark .ant-menu-item-selected .ant-menu-title-content {
+  color: #fff !important;
+  font-weight: 400 !important;
+}
+
+/* ==================== Alert 提示：黑色主色时不要整块深色底 ==================== */
+.ant-alert-info {
+  background: #f5f5f5 !important;
+  border: 1px solid #e8e8e8 !important;
+}
+
+.ant-alert-info .ant-alert-icon,
+.ant-alert-info .ant-alert-message {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+
+.ant-alert-info .ant-alert-description {
+  color: rgba(0, 0, 0, 0.65) !important;
+}
+
+.dark .ant-alert-info {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark .ant-alert-info .ant-alert-icon,
+.dark .ant-alert-info .ant-alert-message {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.dark .ant-alert-info .ant-alert-description {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* ==================== 选中/聚焦态：不加粗 ==================== */
+
+/* 菜单选中：保持常规字重 */
+.ant-menu-item-selected,
+.ant-menu-item-selected .ant-menu-title-content,
+.ant-menu-submenu-selected > .ant-menu-submenu-title,
+.ant-menu-submenu-selected > .ant-menu-submenu-title .ant-menu-title-content {
+  font-weight: 400 !important;
+}
+
+/* 输入类控件：聚焦边框不加粗（保持 1px），弱化黑色主色下的厚重光晕 */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-number,
+.ant-input-number-input,
+.ant-input-textarea textarea,
+.ant-select-selector,
+.ant-picker,
+.ant-mentions,
+.ant-cascader-picker {
+  font-weight: 400 !important;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper:focus-within,
+.ant-input-number-focused,
+.ant-input-number:focus,
+.ant-input-number:focus-within,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused,
+.ant-mentions-focused,
+.ant-cascader-picker-focused {
+  font-weight: 400 !important;
+  border-width: 1px !important;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* 主色聚焦边框：用半透明主色，避免纯黑边框显得过粗 */
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper:focus-within,
+.ant-input-number-focused,
+.ant-input-number:focus-within,
+.ant-select-focused .ant-select-selector,
+.ant-picker-focused {
+  border-color: color-mix(in srgb, var(--ant-color-primary) 55%, #ffffff) !important;
+}
+
+/* Tabs / 树 / 表格选中：字重保持常规 */
+.ant-tabs-tab-active .ant-tabs-tab-btn,
+.ant-tree-node-selected,
+.ant-table-row-selected > td {
+  font-weight: 400 !important;
+}

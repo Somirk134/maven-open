@@ -148,7 +148,9 @@ const local: App.I18n.Schema = {
       copyConfig: '复制配置',
       copySuccessMsg: '复制成功，请替换 src/theme/settings.ts 中的变量 themeSettings',
       resetConfig: '重置配置',
-      resetSuccessMsg: '重置成功'
+      resetSuccessMsg: '重置成功',
+      saveConfig: '保存配置',
+      saveSuccessMsg: '配置已保存到本地缓存，刷新后仍生效'
     }
   },
   route: {

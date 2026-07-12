@@ -12,24 +12,20 @@ const DARK_CLASS = 'dark';
 
 /** Init theme settings */
 export function initThemeSettings() {
-  const isProd = import.meta.env.PROD;
-
-  // if it is development mode, the theme settings will not be cached, by update `themeSettings` in `src/theme/settings.ts` to update theme settings
-  if (!isProd) return themeSettings;
-
-  // if it is production mode, the theme settings will be cached in localStorage
-  // if want to update theme settings when publish new version, please update `overrideThemeSettings` in `src/theme/settings.ts`
-
   const localSettings = localStg.get('themeSettings');
 
   let settings = defu(localSettings, themeSettings);
 
-  const isOverride = localStg.get('overrideThemeFlag') === BUILD_TIME;
+  const isProd = import.meta.env.PROD;
 
-  if (!isOverride) {
-    settings = defu(overrideThemeSettings, settings);
+  if (isProd) {
+    const isOverride = localStg.get('overrideThemeFlag') === BUILD_TIME;
 
-    localStg.set('overrideThemeFlag', BUILD_TIME);
+    if (!isOverride) {
+      settings = defu(overrideThemeSettings, settings);
+
+      localStg.set('overrideThemeFlag', BUILD_TIME);
+    }
   }
 
   return settings;
@@ -208,6 +204,7 @@ export function getAntdTheme(colors: App.Theme.ThemeColor, darkMode: boolean) {
   const { defaultAlgorithm, darkAlgorithm } = antdTheme;
 
   const { primary, info, success, warning, error } = colors;
+  const menuColors = getMenuSelectedColors(primary, darkMode);
 
   const theme: ConfigProviderProps['theme'] = {
     token: {
@@ -222,11 +219,40 @@ export function getAntdTheme(colors: App.Theme.ThemeColor, darkMode: boolean) {
       Button: {
         controlHeightSM: 28
       },
+      Alert: {
+        // info 提示不跟黑色主色走深色底
+        colorInfoBg: '#f5f5f5',
+        colorInfoBorder: '#e8e8e8',
+        colorInfo: 'rgba(0, 0, 0, 0.65)'
+      },
       Menu: {
-        colorSubItemBg: 'transparent'
-      }
+        // 浅色选中底（非黑实心）+ 主色文字
+        itemSelectedBg: 'rgba(0, 0, 0, 0.06)',
+        itemActiveBg: 'rgba(0, 0, 0, 0.06)',
+        itemHoverBg: menuColors.hoverBg,
+        itemSelectedColor: darkMode ? '#ffffff' : primary,
+        horizontalItemSelectedBg: 'transparent',
+        horizontalItemSelectedColor: primary,
+        darkItemSelectedBg: 'rgba(255, 255, 255, 0.1)',
+        darkItemSelectedColor: '#ffffff',
+        darkItemHoverBg: 'rgba(255, 255, 255, 0.08)',
+        colorSubItemBg: 'transparent',
+        colorItemBgSelected: 'rgba(0, 0, 0, 0.06)',
+        colorItemTextSelected: darkMode ? '#ffffff' : primary
+      } as Record<string, string>
     }
   };
 
   return theme;
+}
+
+/**
+ * 侧边栏菜单选中/悬停色：浅色选中底（非黑实心）便于区分
+ */
+export function getMenuSelectedColors(themeColor: string, darkMode: boolean) {
+  return {
+    selectedBg: darkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.06)',
+    hoverBg: darkMode ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.04)',
+    selectedColor: themeColor
+  };
 }

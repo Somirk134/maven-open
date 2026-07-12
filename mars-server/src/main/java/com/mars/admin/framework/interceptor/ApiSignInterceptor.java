@@ -31,6 +31,7 @@ import java.util.Set;
 public class ApiSignInterceptor implements HandlerInterceptor {
 
     private static final Set<String> SKIP_PREFIX = Set.of(
+            "/admin/",
             "/auth/",
             "/system/setting",
             "/druid/",

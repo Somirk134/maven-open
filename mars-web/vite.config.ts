@@ -37,7 +37,7 @@ export default defineConfig(configEnv => {
       open: true,
       proxy: enableProxy ? {
         '/proxy-default': {
-          target: 'http://localhost:8080/api',
+          target: 'http://localhost:8080',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/proxy-default/, ''),
           configure: (proxy, options) => {

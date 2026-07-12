@@ -31,7 +31,8 @@ const props = withDefaults(defineProps<Props>(), {
     '#84cc16',
     '#22c55e',
     '#10b981',
-    '#14b8a6'
+    '#14b8a6',
+    '#000000'
   ]
 });
 

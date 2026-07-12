@@ -5,6 +5,7 @@ import type { RouteKey } from '@elegant-router/types';
 import { SimpleScrollbar } from '@sa/materials';
 import { useBoolean } from '@sa/hooks';
 import { useAppStore } from '@/store/modules/app';
+import { useSiteStore } from '@/store/modules/site';
 import { useThemeStore } from '@/store/modules/theme';
 import { useRouteStore } from '@/store/modules/route';
 import { useRouterPush } from '@/hooks/common/router';
@@ -21,6 +22,7 @@ defineOptions({
 });
 
 const appStore = useAppStore();
+const siteStore = useSiteStore();
 const themeStore = useThemeStore();
 const routeStore = useRouteStore();
 const { routerPushByKeyWithMetaQuery } = useRouterPush();
@@ -121,14 +123,14 @@ function handleClickMenu(menuInfo: MenuInfo) {
           :style="{ width: showDrawer ? themeStore.sider.mixChildMenuWidth + 'px' : '0px' }"
         >
           <header class="flex-y-center justify-between px-12px" :style="{ height: themeStore.header.height + 'px' }">
-            <h2 class="text-16px text-primary font-bold">{{ $t('system.title') }}</h2>
+            <h2 class="text-16px font-bold" :style="{ color: themeStore.themeColor }">{{ siteStore.siteName }}</h2>
             <PinToggler
               :pin="appStore.mixSiderFixed"
               :class="{ 'text-white:88 !hover:text-white': inverted }"
               @click="appStore.toggleMixSiderFixed"
             />
           </header>
-          <SimpleScrollbar class="menu-wrapper" :class="{ 'select-menu': !inverted }">
+          <SimpleScrollbar class="menu-wrapper select-menu" :class="{ 'menu-dark': inverted }">
             <AMenu
               mode="inline"
               :theme="menuTheme"

@@ -74,6 +74,7 @@ public class SaTokenConfiguration implements WebMvcConfigurer {
             // 公开系统配置
             "/system/setting/public",
             // 静态资源
+            "/admin/**",
             "/static/**",
             "/public/**",
             "/webjars/**",

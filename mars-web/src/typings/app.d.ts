@@ -396,6 +396,8 @@ declare namespace App {
           copySuccessMsg: string;
           resetConfig: string;
           resetSuccessMsg: string;
+          saveConfig: string;
+          saveSuccessMsg: string;
         };
       };
       route: Record<I18nRouteKey, string>;

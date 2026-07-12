@@ -6,7 +6,7 @@ import { useAppStore } from './store/modules/app';
 import { useAuthStore } from './store/modules/auth';
 import { useThemeStore } from './store/modules/theme';
 import { antdLocales } from './locales/antd';
-import { fetchGetPublicSysSetting } from './service/api/system-setting';
+import { syncPublicSiteConfig } from './utils/sync-site-config';
 
 defineOptions({
   name: 'App'
@@ -53,21 +53,11 @@ const watermarkProps = computed(() => {
 
 onMounted(async () => {
   try {
-    const { data, error } = await fetchGetPublicSysSetting();
-    if (error || !data) return;
-    if (typeof data.siteName === 'string' && data.siteName) {
-      document.title = data.siteName;
-    }
-    if (typeof data.watermarkEnabled === 'boolean') {
-      themeStore.watermark.visible = data.watermarkEnabled;
-    }
-    if (typeof data.watermarkText === 'string' && data.watermarkText) {
-      themeStore.watermark.text = data.watermarkText;
-    }
-    if (typeof data.watermarkContentType === 'string' && data.watermarkContentType) {
+    const data = await syncPublicSiteConfig();
+    if (data && typeof data.watermarkContentType === 'string' && data.watermarkContentType) {
       watermarkContentType.value = data.watermarkContentType;
     }
-    if (typeof data.watermarkOpacity === 'number') {
+    if (data && typeof data.watermarkOpacity === 'number') {
       watermarkOpacity.value = data.watermarkOpacity;
     }
   } catch {
@@ -89,4 +79,60 @@ onMounted(async () => {
   </ConfigProvider>
 </template>
 
-<style scoped></style>
+<style>
+/* 菜单选中：浅底 + 左侧指示条 + 主色文字（不用黑实心底） */
+.ant-menu .ant-menu-item-selected,
+.ant-menu .ant-menu-item-selected:hover,
+.ant-menu-inline .ant-menu-item-selected,
+.ant-menu-inline .ant-menu-item-selected:hover,
+.ant-menu-vertical .ant-menu-item-selected,
+.ant-menu-light .ant-menu-item-selected,
+.ant-menu-dark .ant-menu-item-selected {
+  background: rgba(0, 0, 0, 0.06) !important;
+  background-color: rgba(0, 0, 0, 0.06) !important;
+  background-image: none !important;
+  box-shadow: inset 3px 0 0 0 var(--ant-color-primary) !important;
+  font-weight: 400 !important;
+}
+
+.ant-menu-light .ant-menu-item-selected,
+.ant-menu-light .ant-menu-item-selected .ant-menu-title-content,
+.ant-menu-light .ant-menu-item-selected .ant-menu-item-icon,
+.ant-menu-light .ant-menu-item-selected .anticon,
+.ant-menu-inline .ant-menu-item-selected .ant-menu-title-content,
+.ant-menu-inline .ant-menu-item-selected .ant-menu-item-icon,
+.ant-menu-inline .ant-menu-item-selected .anticon {
+  color: var(--ant-color-primary) !important;
+  font-weight: 400 !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected,
+.ant-menu-dark .ant-menu-item-selected:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 3px 0 0 0 #fff !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected,
+.ant-menu-dark .ant-menu-item-selected .ant-menu-title-content,
+.ant-menu-dark .ant-menu-item-selected .ant-menu-item-icon,
+.ant-menu-dark .ant-menu-item-selected .anticon {
+  color: #fff !important;
+  font-weight: 400 !important;
+}
+
+/* Alert info：主色为黑时不要深色底 */
+.ant-alert-info {
+  background: #f5f5f5 !important;
+  border: 1px solid #e8e8e8 !important;
+}
+
+.ant-alert-info .ant-alert-message,
+.ant-alert-info .ant-alert-icon {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+
+.ant-alert-info .ant-alert-description {
+  color: rgba(0, 0, 0, 0.65) !important;
+}
+</style>

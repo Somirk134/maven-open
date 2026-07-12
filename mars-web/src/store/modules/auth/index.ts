@@ -68,15 +68,24 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
   /**
    * Login
    *
-   * @param username User name
-   * @param password Password
-   * @param [redirect=true] Whether to redirect after login. Default is `true`
+   * @param params Login params
+   * @param redirect Whether to redirect after login. Default is `true`
+   * @returns whether login succeeded
    */
-  async function login(username: string, password: string, redirect = true) {
+  async function login(
+    params: {
+      username: string;
+      password: string;
+      captcha?: string;
+      captchaUuid?: string;
+      rememberMe?: boolean;
+    },
+    redirect = true
+  ) {
     startLoading();
 
     console.log('🔐 开始登录...');
-    const { data: loginToken, error } = await fetchLogin(username, password);
+    const { data: loginToken, error } = await fetchLogin(params);
 
     if (!error) {
       console.log('🔐 登录接口成功，开始处理token...');
@@ -84,35 +93,33 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
 
       if (pass) {
         console.log('🔐 token处理成功，开始初始化认证路由...');
-        
-        // 登录成功后，初始化认证路由
+
         try {
           await routeStore.initAuthRoute();
           console.log('🔐 认证路由初始化成功');
-        } catch (error) {
-          console.error('🔐 认证路由初始化失败:', error);
+        } catch (err) {
+          console.error('🔐 认证路由初始化失败:', err);
         }
 
         console.log('🔐 开始重定向...');
         await redirectFromLogin(redirect);
 
-        console.log('🔐 准备显示登录成功提示，用户名:', userInfo.userName || userInfo.nickName);
-        
         window.$notification?.success({
           message: $t('page.login.common.loginSuccess'),
-          description: $t('page.login.common.welcomeBack', { 
-            userName: userInfo.userName || userInfo.nickName || '用户' 
+          description: $t('page.login.common.welcomeBack', {
+            userName: userInfo.userName || userInfo.nickName || '用户'
           })
         });
-        
-        console.log('🔐 登录流程完成');
+
+        endLoading();
+        return true;
       }
     } else {
       console.error('🔐 登录接口失败:', error);
-      resetStore();
     }
 
     endLoading();
+    return false;
   }
 
   async function loginByToken(loginToken: Api.Auth.LoginToken) {

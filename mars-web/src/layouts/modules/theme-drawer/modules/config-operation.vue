@@ -40,14 +40,22 @@ function handleReset() {
   }, 50);
 }
 
+function handleSave() {
+  themeStore.saveThemeSettings();
+  window.$message?.success($t('theme.configOperation.saveSuccessMsg'));
+}
+
 onMounted(() => {
   initClipboard();
 });
 </script>
 
 <template>
-  <div class="flex justify-between">
+  <div class="flex justify-between gap-12px">
     <AButton danger @click="handleReset">{{ $t('theme.configOperation.resetConfig') }}</AButton>
+    <AButton type="primary" ghost class="flex-1" @click="handleSave">
+      {{ $t('theme.configOperation.saveConfig') }}
+    </AButton>
     <div ref="domRef">
       <AButton type="primary">{{ $t('theme.configOperation.copyConfig') }}</AButton>
     </div>

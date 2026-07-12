@@ -165,7 +165,10 @@ sa-token:
   exclude-paths:
     # 认证相关接口
     - /auth/**
+    # 公开系统配置（登录页等未登录场景）
+    - /system/setting/public
     # 静态资源
+    - /admin/**
     - /static/**
     - /public/**
     - /webjars/**

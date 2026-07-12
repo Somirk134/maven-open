@@ -1,41 +1,57 @@
 package com.mars.admin.framework.strategy.impl;
 
+import cn.dev33.satoken.stp.SaLoginModel;
 import cn.dev33.satoken.stp.SaTokenInfo;
 import cn.dev33.satoken.stp.StpUtil;
 import com.mars.admin.common.enums.LoginType;
 import com.mars.admin.common.request.LoginRequest;
 import com.mars.admin.common.response.LoginResponse;
-import com.mars.admin.modules.system.entity.SysUser;
 import com.mars.admin.framework.exception.BusinessException;
+import com.mars.admin.framework.service.LoginCaptchaService;
+import com.mars.admin.framework.service.LoginLockService;
 import com.mars.admin.framework.strategy.LoginStrategy;
+import com.mars.admin.framework.util.IpUtils;
+import com.mars.admin.framework.util.LoginIdUtils;
+import com.mars.admin.framework.util.PasswordUtils;
+import com.mars.admin.modules.system.entity.SysUser;
 import com.mars.admin.modules.system.mapper.SysUserMapper;
 import com.mars.admin.modules.system.service.ISysLoginInfoService;
+import com.mars.admin.modules.system.service.ISysSettingService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
-import com.mars.admin.framework.util.LoginIdUtils;
-import com.mars.admin.framework.util.PasswordUtils;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
+
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * PC端登录策略
- *
- * @author 程序员Mars
- * @version 1.0
- * @date 2025-01-16
  */
 @Slf4j
 @Component
 public class PcLoginStrategy implements LoginStrategy {
+
+    private static final long REMEMBER_ME_TIMEOUT = 30L * 24 * 60 * 60;
 
     @Autowired
     private SysUserMapper sysUserMapper;
 
     @Autowired
     private ISysLoginInfoService sysLoginInfoService;
+
+    @Autowired
+    private ISysSettingService settingService;
+
+    @Autowired
+    private LoginCaptchaService loginCaptchaService;
+
+    @Autowired
+    private LoginLockService loginLockService;
 
     @Override
     public LoginType getLoginType() {
@@ -44,58 +60,83 @@ public class PcLoginStrategy implements LoginStrategy {
 
     @Override
     public LoginResponse login(LoginRequest loginRequest) {
-        // 1. 验证登录参数
         if (!validateLoginRequest(loginRequest)) {
             throw BusinessException.of("登录参数验证失败");
         }
 
-        // 2. 获取用户标识
         String username = getUserIdentifier(loginRequest);
 
-        // 3. 查询用户
+        loginLockService.checkLocked(username);
+        validateCaptcha(loginRequest, username);
+
         SysUser user = sysUserMapper.selectByUsername(username);
 
-        // 4. 校验用户信息
-        checkUserStatus(user, username, loginRequest.getPassword());
+        try {
+            checkUserStatus(user, username, loginRequest.getPassword());
+        } catch (BusinessException e) {
+            loginLockService.recordFailure(username);
+            throw e;
+        }
 
-        // 5. 执行登录
-        StpUtil.login(LoginIdUtils.sysUser(user.getId()));
+        String loginId = LoginIdUtils.sysUser(user.getId());
+        if (settingService.isLoginSingleDevice()) {
+            StpUtil.kickout(loginId);
+        }
 
-        // 6. 获取 Token 信息
+        SaLoginModel loginModel = buildLoginModel(loginRequest);
+        StpUtil.login(loginId, loginModel);
+
+        loginLockService.clearFailure(username);
+
         SaTokenInfo tokenInfo = StpUtil.getTokenInfo();
-
-        // 7. 更新用户登录信息
         updateUserLoginInfo(user);
-
-        // 8. 记录登录成功日志
         recordLoginInfo(username, "1", "PC端登录成功");
 
-        // 9. 构建返回结果
         LoginResponse response = new LoginResponse();
         response.setToken(tokenInfo.getTokenValue());
         response.setTokenType("Bearer");
         response.setExpiresIn(tokenInfo.getTokenTimeout());
         response.setLoginType(getLoginType().getCode());
 
-        // 清除敏感信息
         user.setPassword(null);
         response.setSysUserInfo(user);
 
-        // PC端扩展信息
         Map<String, Object> extraInfo = new HashMap<>();
         extraInfo.put("loginTime", LocalDateTime.now());
         extraInfo.put("clientType", "PC");
+        extraInfo.put("rememberMe", Boolean.TRUE.equals(loginRequest.getRememberMe()));
         response.setExtraInfo(extraInfo);
 
         log.info("PC端用户 {} 登录成功，用户ID: {}", username, user.getId());
         return response;
     }
 
+    private SaLoginModel buildLoginModel(LoginRequest loginRequest) {
+        SaLoginModel model = new SaLoginModel();
+        boolean rememberMe = Boolean.TRUE.equals(loginRequest.getRememberMe())
+                && settingService.isLoginRememberMeEnabled();
+        if (rememberMe) {
+            model.setTimeout(REMEMBER_ME_TIMEOUT);
+            model.setIsLastingCookie(true);
+        }
+        return model;
+    }
+
+    private void validateCaptcha(LoginRequest loginRequest, String username) {
+        if (!settingService.isLoginCaptchaEnabled()) {
+            return;
+        }
+        if (!loginCaptchaService.validate(loginRequest.getCaptchaUuid(), loginRequest.getCaptcha())) {
+            recordLoginInfo(username, "0", "验证码错误");
+            loginLockService.recordFailure(username);
+            throw BusinessException.of("验证码错误或已过期");
+        }
+    }
+
     @Override
     public boolean validateLoginRequest(LoginRequest loginRequest) {
-        // PC端登录需要用户名和密码
         return StringUtils.hasText(loginRequest.getUsername())
-            && StringUtils.hasText(loginRequest.getPassword());
+                && StringUtils.hasText(loginRequest.getPassword());
     }
 
     @Override
@@ -103,37 +144,28 @@ public class PcLoginStrategy implements LoginStrategy {
         return loginRequest.getUsername().trim();
     }
 
-    /**
-     * 校验用户状态
-     */
     private void checkUserStatus(SysUser user, String username, String password) {
         if (user == null) {
             recordLoginInfo(username, "0", "用户不存在");
             throw BusinessException.of("用户名或密码错误");
         }
 
-        // 验证密码
         if (!checkPassword(password, user.getPassword())) {
             recordLoginInfo(username, "0", "密码错误");
             throw BusinessException.of("用户名或密码错误");
         }
 
-        // 检查用户状态
         if (user.getStatus() == null || user.getStatus() == 0) {
             recordLoginInfo(username, "0", "用户已被禁用");
             throw BusinessException.of("用户已被禁用，请联系管理员");
         }
 
-        // 检查用户是否被删除
         if (user.getIsDeleted() != null && user.getIsDeleted() == 1) {
             recordLoginInfo(username, "0", "用户已被删除");
             throw BusinessException.of("用户不存在");
         }
     }
 
-    /**
-     * 验证密码
-     */
     private boolean checkPassword(String inputPassword, String storedPassword) {
         if (!StringUtils.hasText(inputPassword) || !StringUtils.hasText(storedPassword)) {
             return false;
@@ -141,9 +173,6 @@ public class PcLoginStrategy implements LoginStrategy {
         return PasswordUtils.matches(inputPassword, storedPassword);
     }
 
-    /**
-     * 更新用户登录信息
-     */
     private void updateUserLoginInfo(SysUser user) {
         try {
             user.setLastLoginTime(LocalDateTime.now());
@@ -153,9 +182,6 @@ public class PcLoginStrategy implements LoginStrategy {
         }
     }
 
-    /**
-     * 记录登录日志
-     */
     private void recordLoginInfo(String username, String status, String message) {
         try {
             sysLoginInfoService.recordLoginInfo(username, status, message, getClientIp());
@@ -164,11 +190,16 @@ public class PcLoginStrategy implements LoginStrategy {
         }
     }
 
-    /**
-     * 获取客户端IP
-     */
     private String getClientIp() {
-        // 这里可以从request中获取IP，为了简化暂时返回固定值
+        try {
+            ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+            if (attrs != null) {
+                HttpServletRequest request = attrs.getRequest();
+                return IpUtils.getIpAddr(request);
+            }
+        } catch (Exception e) {
+            log.debug("获取客户端IP失败: {}", e.getMessage());
+        }
         return "127.0.0.1";
     }
 }

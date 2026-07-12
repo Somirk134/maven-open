@@ -1,5 +1,6 @@
 import { cacheApiSignConfig } from '@/utils/api-sign';
 import { cacheApiEncryptConfig } from '@/utils/api-encrypt';
+import { applyDisableDevtoolGuard, cacheDisableDevtoolConfig } from '@/utils/disable-devtool-guard';
 import { request } from '../request';
 
 /** 系统配置分组 */
@@ -105,6 +106,7 @@ export interface SysSetting {
   signExpireSeconds?: number;
   encryptEnabled?: boolean;
   sm4Key?: string;
+  disableDevtoolEnabled?: boolean;
   // 小程序
   miniEnabled?: boolean;
   miniAppId?: string;
@@ -130,6 +132,8 @@ export async function syncApiSignConfigFromServer() {
       enabled: !!data.encryptEnabled,
       sm4Key: data.sm4Key || ''
     });
+    cacheDisableDevtoolConfig(!!data.disableDevtoolEnabled);
+    applyDisableDevtoolGuard(!!data.disableDevtoolEnabled);
   } catch {
     // ignore
   }
@@ -145,6 +149,19 @@ export function fetchGetSysSetting() {
 export function fetchGetPublicSysSetting() {
   return request<Record<string, unknown>>({
     url: '/system/setting/public',
+    method: 'get'
+  });
+}
+
+/** 登录页动态配置 */
+export function fetchLoginConfig() {
+  return request<{
+    captchaEnabled?: boolean;
+    captchaType?: string;
+    rememberMeEnabled?: boolean;
+    registerEnabled?: boolean;
+  }>({
+    url: '/auth/login-config',
     method: 'get'
   });
 }

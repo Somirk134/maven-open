@@ -169,6 +169,8 @@ public class SysSettingDTO {
     private Boolean encryptEnabled;
     @Schema(description = "SM4密钥")
     private String sm4Key;
+    @Schema(description = "是否禁止前端调试(F12)")
+    private Boolean disableDevtoolEnabled;
 
     // ========== 小程序 ==========
     @Schema(description = "小程序开关")
@@ -270,6 +272,7 @@ public class SysSettingDTO {
         put(map, "sys.security.signExpireSeconds", intToStr(signExpireSeconds));
         put(map, "sys.security.encryptEnabled", boolToStr(encryptEnabled));
         put(map, "sys.security.sm4Key", sm4Key);
+        put(map, "sys.security.disableDevtoolEnabled", boolToStr(disableDevtoolEnabled));
 
         put(map, "sys.mini.enabled", boolToStr(miniEnabled));
         put(map, "sys.mini.appId", miniAppId);
@@ -372,6 +375,7 @@ public class SysSettingDTO {
         dto.setSignExpireSeconds(integer(map, "sys.security.signExpireSeconds", 300));
         dto.setEncryptEnabled(bool(map, "sys.security.encryptEnabled", false));
         dto.setSm4Key(get(map, "sys.security.sm4Key", "0123456789abcdeF"));
+        dto.setDisableDevtoolEnabled(bool(map, "sys.security.disableDevtoolEnabled", false));
 
         dto.setMiniEnabled(bool(map, "sys.mini.enabled", false));
         dto.setMiniAppId(get(map, "sys.mini.appId", ""));

@@ -1,7 +1,7 @@
 server:
   port: 8080
   servlet:
-    context-path: /api
+    context-path: /
     encoding:
       charset: UTF-8
       enabled: true
@@ -176,6 +176,7 @@ sa-token:
     # 公开系统配置
     - /system/setting/public
     # 静态资源
+    - /admin/**
     - /static/**
     - /public/**
     - /webjars/**

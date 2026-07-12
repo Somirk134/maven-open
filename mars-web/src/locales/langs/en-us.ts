@@ -148,7 +148,9 @@ const local: App.I18n.Schema = {
       copyConfig: 'Copy Config',
       copySuccessMsg: 'Copy Success, Please replace the variable "themeSettings" in "src/theme/settings.ts"',
       resetConfig: 'Reset Config',
-      resetSuccessMsg: 'Reset Success'
+      resetSuccessMsg: 'Reset Success',
+      saveConfig: 'Save Config',
+      saveSuccessMsg: 'Configuration saved to local cache and will persist after refresh'
     }
   },
   route: {

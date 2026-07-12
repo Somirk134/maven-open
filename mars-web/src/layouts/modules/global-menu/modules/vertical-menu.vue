@@ -61,7 +61,7 @@ function handleClickMenu(menuInfo: MenuInfo) {
 
 <template>
   <Teleport :to="`#${GLOBAL_SIDER_MENU_ID}`">
-    <SimpleScrollbar class="menu-wrapper" :class="{ 'select-menu': !darkTheme }">
+    <SimpleScrollbar class="menu-wrapper select-menu" :class="{ 'menu-dark': darkTheme }">
       <AMenu
         mode="inline"
         :theme="menuTheme"

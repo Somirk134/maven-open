@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { Component } from 'vue';
-import { transformColorWithOpacity } from '@sa/utils';
 import { useAppStore } from '@/store/modules/app';
 import { useThemeStore } from '@/store/modules/theme';
+import { getMenuSelectedColors } from '@/store/modules/theme/shared';
 import VerticalMenu from './modules/vertical-menu.vue';
 import VerticalMixMenu from './modules/vertical-mix-menu.vue';
 import HorizontalMenu from './modules/horizontal-menu.vue';
@@ -30,14 +30,12 @@ const activeMenu = computed(() => {
 
 const reRenderVertical = computed(() => themeStore.layout.mode === 'vertical' && appStore.isMobile);
 
-const selectedBgColor = computed(() => {
-  const { darkMode, themeColor } = themeStore;
+const menuSelectedColors = computed(() =>
+  getMenuSelectedColors(themeStore.themeColor, themeStore.darkMode)
+);
 
-  const light = transformColorWithOpacity(themeColor, 0.1, '#ffffff');
-  const dark = transformColorWithOpacity(themeColor, 0.3, '#000000');
-
-  return darkMode ? dark : light;
-});
+const selectedTextColor = computed(() => menuSelectedColors.value.selectedColor);
+const hoverBgColor = computed(() => menuSelectedColors.value.hoverBg);
 </script>
 
 <template>
@@ -48,6 +46,7 @@ const selectedBgColor = computed(() => {
 @import './index.scss';
 
 .select-menu {
-  --selected-bg-color: v-bind(selectedBgColor);
+  --selected-color: v-bind(selectedTextColor);
+  --hover-bg-color: v-bind(hoverBgColor);
 }
 </style>

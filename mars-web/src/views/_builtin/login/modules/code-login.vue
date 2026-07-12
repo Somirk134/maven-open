@@ -40,13 +40,34 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <AForm ref="formRef" :model="model" :rules="rules" @keyup.enter="handleSubmit">
+  <AForm
+    ref="formRef"
+    class="login-form"
+    autocomplete="off"
+    :model="model"
+    :rules="rules"
+    @keyup.enter="handleSubmit"
+  >
+    <input type="text" tabindex="-1" autocomplete="username" class="autofill-trap" aria-hidden="true" />
+    <input type="password" tabindex="-1" autocomplete="current-password" class="autofill-trap" aria-hidden="true" />
     <AFormItem name="phone">
-      <AInput v-model:value="model.phone" size="large" :placeholder="$t('page.login.common.phonePlaceholder')" />
+      <AInput
+        v-model:value="model.phone"
+        size="large"
+        name="mars-code-phone"
+        autocomplete="off"
+        :placeholder="$t('page.login.common.phonePlaceholder')"
+      />
     </AFormItem>
     <AFormItem name="code">
       <div class="w-full flex-y-center gap-16px">
-        <AInput v-model:value="model.code" size="large" :placeholder="$t('page.login.common.codePlaceholder')" />
+        <AInput
+          v-model:value="model.code"
+          size="large"
+          name="mars-code-sms"
+          autocomplete="off"
+          :placeholder="$t('page.login.common.codePlaceholder')"
+        />
         <AButton size="large" :disabled="isCounting" :loading="loading" @click="getCaptcha(model.phone)">
           {{ label }}
         </AButton>
@@ -63,4 +84,17 @@ async function handleSubmit() {
   </AForm>
 </template>
 
-<style scoped></style>
+<style scoped>
+.login-form {
+  position: relative;
+}
+
+.autofill-trap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+</style>

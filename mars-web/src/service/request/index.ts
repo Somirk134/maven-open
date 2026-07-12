@@ -71,9 +71,13 @@ export const request = createFlatRequest<App.Service.Response, RequestInstanceSt
 
       // 处理401错误 - 未授权（签名缺失不强制登出）
       if (responseCode === '401') {
+        const requestUrl = String(response.config?.url || '');
+        const isPublicSetting = requestUrl.includes('/system/setting/public');
         const errorMessage = response.data.message || '未授权访问，请重新登录';
-        console.warn('🔐 认证失败:', errorMessage);
-        showErrorMsg(request.state, errorMessage);
+        if (!isPublicSetting) {
+          console.warn('🔐 认证失败:', errorMessage);
+          showErrorMsg(request.state, errorMessage);
+        }
 
         const isSignError =
           typeof errorMessage === 'string' &&

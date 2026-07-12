@@ -45,17 +45,40 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <AForm ref="formRef" :model="model" :rules="rules" @keyup.enter="handleSubmit">
+  <AForm
+    ref="formRef"
+    class="login-form"
+    autocomplete="off"
+    :model="model"
+    :rules="rules"
+    @keyup.enter="handleSubmit"
+  >
+    <input type="text" tabindex="-1" autocomplete="username" class="autofill-trap" aria-hidden="true" />
+    <input type="password" tabindex="-1" autocomplete="current-password" class="autofill-trap" aria-hidden="true" />
     <AFormItem name="phone">
-      <AInput v-model:value="model.phone" size="large" :placeholder="$t('page.login.common.phonePlaceholder')" />
+      <AInput
+        v-model:value="model.phone"
+        size="large"
+        name="mars-reset-phone"
+        autocomplete="off"
+        :placeholder="$t('page.login.common.phonePlaceholder')"
+      />
     </AFormItem>
     <AFormItem name="code">
-      <AInput v-model:value="model.code" size="large" :placeholder="$t('page.login.common.codePlaceholder')" />
+      <AInput
+        v-model:value="model.code"
+        size="large"
+        name="mars-reset-code"
+        autocomplete="off"
+        :placeholder="$t('page.login.common.codePlaceholder')"
+      />
     </AFormItem>
     <AFormItem name="password">
       <AInputPassword
         v-model:value="model.password"
         size="large"
+        name="mars-reset-pass"
+        autocomplete="new-password"
         :placeholder="$t('page.login.common.passwordPlaceholder')"
       />
     </AFormItem>
@@ -63,6 +86,8 @@ async function handleSubmit() {
       <AInputPassword
         v-model:value="model.confirmPassword"
         size="large"
+        name="mars-reset-pass2"
+        autocomplete="new-password"
         :placeholder="$t('page.login.common.confirmPasswordPlaceholder')"
       />
     </AFormItem>
@@ -77,4 +102,17 @@ async function handleSubmit() {
   </AForm>
 </template>
 
-<style scoped></style>
+<style scoped>
+.login-form {
+  position: relative;
+}
+
+.autofill-trap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+</style>

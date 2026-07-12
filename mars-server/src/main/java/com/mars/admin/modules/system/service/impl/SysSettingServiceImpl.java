@@ -49,7 +49,7 @@ public class SysSettingServiceImpl implements ISysSettingService {
             "sys.pay.alipayEnabled", "sys.pay.alipayAppId", "sys.pay.alipayPrivateKey",
             "sys.pay.alipayPublicKey", "sys.pay.alipayNotifyUrl",
             "sys.security.signEnabled", "sys.security.signSecret", "sys.security.signExpireSeconds",
-            "sys.security.encryptEnabled", "sys.security.sm4Key",
+            "sys.security.encryptEnabled", "sys.security.sm4Key", "sys.security.disableDevtoolEnabled",
             "sys.mini.enabled", "sys.mini.appId", "sys.mini.appSecret",
             "sys.mp.enabled", "sys.mp.appId", "sys.mp.appSecret", "sys.mp.token", "sys.mp.aesKey"
     };
@@ -74,12 +74,16 @@ public class SysSettingServiceImpl implements ISysSettingService {
         map.put("watermarkContentType", dto.getWatermarkContentType());
         map.put("watermarkText", dto.getWatermarkText());
         map.put("watermarkOpacity", dto.getWatermarkOpacity());
-        map.put("registerEnabled", dto.getRegisterEnabled());
         map.put("loginCaptchaEnabled", dto.getLoginCaptchaEnabled());
         map.put("loginCaptchaType", dto.getLoginCaptchaType());
         map.put("loginRememberMe", dto.getLoginRememberMe());
+        map.put("registerEnabled", dto.getRegisterEnabled());
+        map.put("registerNeedCaptcha", dto.getRegisterNeedCaptcha());
+        map.put("registerNeedEmail", dto.getRegisterNeedEmail());
+        map.put("registerAgreement", dto.getRegisterAgreement());
         map.put("signEnabled", dto.getSignEnabled());
         map.put("encryptEnabled", dto.getEncryptEnabled());
+        map.put("disableDevtoolEnabled", dto.getDisableDevtoolEnabled());
         map.put("miniEnabled", dto.getMiniEnabled());
         map.put("mpEnabled", dto.getMpEnabled());
         map.put("oauthWechatEnabled", dto.getOauthWechatEnabled());
@@ -190,6 +194,64 @@ public class SysSettingServiceImpl implements ISysSettingService {
     public String getSm4Key() {
         String v = getValue("sys.security.sm4Key");
         return StringUtils.hasText(v) ? v : "0123456789abcdeF";
+    }
+
+    @Override
+    public boolean isLoginCaptchaEnabled() {
+        return bool(getValue("sys.login.captchaEnabled"), true);
+    }
+
+    @Override
+    public boolean isLoginRememberMeEnabled() {
+        return bool(getValue("sys.login.rememberMe"), true);
+    }
+
+    @Override
+    public boolean isLoginSingleDevice() {
+        return bool(getValue("sys.login.singleDevice"), false);
+    }
+
+    @Override
+    public int getLoginMaxRetry() {
+        return integer(getValue("sys.login.maxRetry"), 5);
+    }
+
+    @Override
+    public int getLoginLockMinutes() {
+        return integer(getValue("sys.login.lockMinutes"), 10);
+    }
+
+    @Override
+    public boolean isRegisterEnabled() {
+        return bool(getValue("sys.register.enabled"), false);
+    }
+
+    @Override
+    public boolean isRegisterCaptchaEnabled() {
+        return bool(getValue("sys.register.needCaptcha"), true);
+    }
+
+    @Override
+    public boolean isRegisterNeedEmail() {
+        return bool(getValue("sys.register.needEmail"), false);
+    }
+
+    private boolean bool(String value, boolean defaultValue) {
+        if (!StringUtils.hasText(value)) {
+            return defaultValue;
+        }
+        return "1".equals(value) || "true".equalsIgnoreCase(value);
+    }
+
+    private int integer(String value, int defaultValue) {
+        if (!StringUtils.hasText(value)) {
+            return defaultValue;
+        }
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
     }
 
     private Map<String, String> loadMap() {

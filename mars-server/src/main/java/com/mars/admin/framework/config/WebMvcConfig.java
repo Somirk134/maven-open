@@ -6,9 +6,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.Resource;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.servlet.resource.PathResourceResolver;
+
+import java.io.IOException;
 
 /**
  * Spring MVC 配置类
@@ -37,6 +42,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addInterceptor(productionReadOnlyInterceptor)
                 .addPathPatterns("/**")
                 .excludePathPatterns(
+                        "/admin/**",
                         "/static/**",
                         "/public/**",
                         "/webjars/**",
@@ -59,6 +65,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
                 .excludePathPatterns(
                         "/auth/**",
                         "/system/setting/**",
+                        "/admin/**",
                         "/static/**",
                         "/public/**",
                         "/webjars/**",
@@ -79,19 +86,40 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     /**
      * 配置静态资源访问
-     * 将上传文件目录映射为静态资源路径，以便直接访问
      */
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        // 配置本地文件上传目录映射，直接映射到upload目录
+        // 管理端前端（Vue 打包产物），子路由不存在时回退 index.html
+        log.info("配置管理端静态资源: classpath:/static/admin/ -> /admin/**");
+        registry.addResourceHandler("/admin/**")
+                .addResourceLocations("classpath:/static/admin/")
+                .setCachePeriod(3600)
+                .resourceChain(true)
+                .addResolver(new PathResourceResolver() {
+                    @Override
+                    protected Resource getResource(String resourcePath, Resource location) throws IOException {
+                        Resource requested = location.createRelative(resourcePath);
+                        if (requested.exists() && requested.isReadable()) {
+                            return requested;
+                        }
+                        return location.createRelative("index.html");
+                    }
+                });
+
+        // 配置本地文件上传目录映射
         String filePath = "file:" + uploadPath + "/";
         log.info("配置本地上传文件目录映射: {} -> /file/**", filePath);
         registry.addResourceHandler("/file/**")
                 .addResourceLocations(filePath)
-                .setCachePeriod(3600) // 缓存一小时
+                .setCachePeriod(3600)
                 .resourceChain(true);
-                
-        // 增加一个日志输出便于调试
+
         log.info("上传目录物理路径: {}", uploadPath);
+    }
+
+    @Override
+    public void addViewControllers(ViewControllerRegistry registry) {
+        registry.addRedirectViewController("/admin", "/admin/");
+        registry.addViewController("/admin/").setViewName("forward:/admin/index.html");
     }
 } 
