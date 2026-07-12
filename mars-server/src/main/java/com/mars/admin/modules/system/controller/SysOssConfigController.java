@@ -1,6 +1,7 @@
 package com.mars.admin.modules.system.controller;
 
 import cn.dev33.satoken.annotation.SaCheckPermission;
+import cn.dev33.satoken.annotation.SaMode;
 import com.mars.admin.modules.system.entity.SysOssConfig;
 import com.mars.admin.framework.common.Result;
 import com.mars.admin.modules.system.service.ISysOssConfigService;
@@ -21,7 +22,7 @@ import java.util.List;
 import static com.mars.admin.modules.system.entity.table.SysOssConfigTableDef.SYS_OSS_CONFIG;
 
 /**
- * OSS配置控制器
+ * OSS配置控制器（已并入「系统配置-文件配置」，兼容 system:sysSetting:list）
  *
  * @author Mars.wq
  */
@@ -31,12 +32,15 @@ import static com.mars.admin.modules.system.entity.table.SysOssConfigTableDef.SY
 @Tag(name = "OSS配置管理", description = "OSS配置相关接口")
 public class SysOssConfigController {
 
+    /** 系统配置权限（文件配置 Tab 入口） */
+    private static final String SYS_SETTING = "system:sysSetting:list";
+
     @Autowired
     private ISysOssConfigService ossConfigService;
 
     @Operation(summary = "分页查询OSS配置列表")
     @Parameters({@Parameter(name = "current", description = "当前页", required = true), @Parameter(name = "size", description = "页大小", required = true), @Parameter(name = "configKey", description = "配置key"), @Parameter(name = "status", description = "状态")})
-    @SaCheckPermission("system:ossConfig:list")
+    @SaCheckPermission(value = {"system:ossConfig:list", SYS_SETTING}, mode = SaMode.OR)
     @GetMapping("/page")
     public Result<Page<SysOssConfig>> page(@RequestParam(value = "current", defaultValue = "1") long current, @RequestParam(value = "size", defaultValue = "10") long size, @RequestParam(value = "configKey", required = false) String configKey, @RequestParam(value = "status", required = false) Integer status) {
 
@@ -58,7 +62,7 @@ public class SysOssConfigController {
 
     @Operation(summary = "根据ID获取OSS配置")
     @Parameter(name = "id", description = "配置ID", required = true)
-    @SaCheckPermission("system:ossConfig:query")
+    @SaCheckPermission(value = {"system:ossConfig:query", SYS_SETTING}, mode = SaMode.OR)
     @GetMapping("/{id}")
     public Result<SysOssConfig> getById(@PathVariable Long id) {
         SysOssConfig config = ossConfigService.getById(id);
@@ -71,7 +75,7 @@ public class SysOssConfigController {
 
     @Operation(summary = "根据配置key获取OSS配置")
     @Parameter(name = "configKey", description = "配置key", required = true)
-    @SaCheckPermission("system:ossConfig:query")
+    @SaCheckPermission(value = {"system:ossConfig:query", SYS_SETTING}, mode = SaMode.OR)
     @GetMapping("/by-key/{configKey}")
     public Result<SysOssConfig> getByKey(@PathVariable String configKey) {
         SysOssConfig config = ossConfigService.selectConfigByKey(configKey);
@@ -83,7 +87,7 @@ public class SysOssConfigController {
     }
 
     @Operation(summary = "获取启用的OSS配置列表")
-    @SaCheckPermission("system:ossConfig:list")
+    @SaCheckPermission(value = {"system:ossConfig:list", SYS_SETTING}, mode = SaMode.OR)
     @GetMapping("/enabled")
     public Result<List<SysOssConfig>> getEnabledConfigs() {
         List<SysOssConfig> configs = ossConfigService.selectEnabledConfigs();
@@ -91,7 +95,7 @@ public class SysOssConfigController {
     }
 
     @Operation(summary = "新增OSS配置")
-    @SaCheckPermission("system:ossConfig:add")
+    @SaCheckPermission(value = {"system:ossConfig:add", SYS_SETTING}, mode = SaMode.OR)
     @PostMapping
     public Result<Void> add(@RequestBody @Validated SysOssConfig config) {
         try {
@@ -108,7 +112,7 @@ public class SysOssConfigController {
     }
 
     @Operation(summary = "修改OSS配置")
-    @SaCheckPermission("system:ossConfig:edit")
+    @SaCheckPermission(value = {"system:ossConfig:edit", SYS_SETTING}, mode = SaMode.OR)
     @PutMapping
     public Result<Void> update(@RequestBody @Validated SysOssConfig config) {
         try {
@@ -126,7 +130,7 @@ public class SysOssConfigController {
 
     @Operation(summary = "删除OSS配置")
     @Parameter(name = "id", description = "配置ID", required = true)
-    @SaCheckPermission("system:ossConfig:remove")
+    @SaCheckPermission(value = {"system:ossConfig:remove", SYS_SETTING}, mode = SaMode.OR)
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id) {
         try {
@@ -144,7 +148,7 @@ public class SysOssConfigController {
 
     @Operation(summary = "批量删除OSS配置")
     @Parameter(name = "ids", description = "配置ID列表", required = true)
-    @SaCheckPermission("system:ossConfig:remove")
+    @SaCheckPermission(value = {"system:ossConfig:remove", SYS_SETTING}, mode = SaMode.OR)
     @DeleteMapping("/batch")
     public Result<Void> batchDelete(@RequestBody List<Long> ids) {
         try {
@@ -162,7 +166,7 @@ public class SysOssConfigController {
 
     @Operation(summary = "更新OSS配置状态")
     @Parameters({@Parameter(name = "id", description = "配置ID", required = true), @Parameter(name = "status", description = "状态：0-停用，1-启用", required = true)})
-    @SaCheckPermission("system:ossConfig:edit")
+    @SaCheckPermission(value = {"system:ossConfig:edit", SYS_SETTING}, mode = SaMode.OR)
     @PutMapping("/{id}/status/{status}")
     public Result<Void> updateStatus(@PathVariable Long id, @PathVariable Integer status) {
         try {
@@ -179,7 +183,7 @@ public class SysOssConfigController {
     }
 
     @Operation(summary = "测试OSS配置连接")
-    @SaCheckPermission("system:ossConfig:test")
+    @SaCheckPermission(value = {"system:ossConfig:test", SYS_SETTING}, mode = SaMode.OR)
     @PostMapping("/test")
     public Result<Void> testConnection(@RequestBody SysOssConfig config) {
         try {
@@ -196,7 +200,7 @@ public class SysOssConfigController {
     }
 
     @Operation(summary = "刷新OSS配置缓存")
-    @SaCheckPermission("system:ossConfig:edit")
+    @SaCheckPermission(value = {"system:ossConfig:edit", SYS_SETTING}, mode = SaMode.OR)
     @DeleteMapping("/refreshCache")
     public Result<Void> refreshCache() {
         try {

@@ -63,54 +63,47 @@ function handleReset() {
 
 <template>
   <ACard :title="$t('common.search')" :bordered="false" class="card-wrapper">
-    <AForm
-      :model="searchModel"
-      :label-col="{
-        span: 5,
-        md: 7
-      }"
-    >
-      <ARow :gutter="[16, 16]" wrap>
-        <ACol :span="24" :md="12" :lg="8">
-          <AFormItem label="字典标签" name="dictLabel" class="m-0">
-            <AInput v-model:value="searchModel.dictLabel" placeholder="请输入字典标签" @input="handleSearch" />
-          </AFormItem>
-        </ACol>
-        <ACol :span="24" :md="12" :lg="8">
-          <AFormItem label="字典键值" name="dictValue" class="m-0">
-            <AInput v-model:value="searchModel.dictValue" placeholder="请输入字典键值" @press-enter="handleSearch" />
-          </AFormItem>
-        </ACol>
-        <ACol :span="24" :md="12" :lg="8">
-          <AFormItem label="状态" name="status" class="m-0">
-            <ASelect
-              v-model:value="searchModel.status"
-              placeholder="请选择状态"
-              :options="statusOptions"
-              clearable
-              @change="handleSearch"
-            />
-          </AFormItem>
-        </ACol>
-        <div class="flex-1">
-          <AFormItem class="m-0">
-            <div class="w-full flex-y-center justify-end gap-12px">
-              <AButton @click="handleReset">
-                <template #icon>
-                  <icon-ic-round-refresh class="align-sub text-icon" />
-                </template>
-                <span class="ml-8px">{{ $t('common.reset') }}</span>
-              </AButton>
-              <AButton type="primary" ghost @click="handleSearch">
-                <template #icon>
-                  <icon-ic-round-search class="align-sub text-icon" />
-                </template>
-                <span class="ml-8px">{{ $t('common.search') }}</span>
-              </AButton>
-            </div>
-          </AFormItem>
-        </div>
-      </ARow>
+    <AForm class="search-form" layout="inline" :model="searchModel">
+      <AFormItem label="字典标签" name="dictLabel">
+        <AInput
+          v-model:value="searchModel.dictLabel"
+          class="search-control"
+          placeholder="请输入字典标签"
+          @input="handleSearch"
+        />
+      </AFormItem>
+      <AFormItem label="字典键值" name="dictValue">
+        <AInput
+          v-model:value="searchModel.dictValue"
+          class="search-control"
+          placeholder="请输入字典键值"
+          @press-enter="handleSearch"
+        />
+      </AFormItem>
+      <AFormItem label="状态" name="status">
+        <ASelect
+          v-model:value="searchModel.status"
+          class="search-control"
+          placeholder="请选择状态"
+          :options="statusOptions"
+          clearable
+          @change="handleSearch"
+        />
+      </AFormItem>
+      <AFormItem class="search-actions">
+        <AButton @click="handleReset">
+          <template #icon>
+            <icon-ic-round-refresh class="align-sub text-icon" />
+          </template>
+          <span class="ml-8px">{{ $t('common.reset') }}</span>
+        </AButton>
+        <AButton type="primary" ghost @click="handleSearch">
+          <template #icon>
+            <icon-ic-round-search class="align-sub text-icon" />
+          </template>
+          <span class="ml-8px">{{ $t('common.search') }}</span>
+        </AButton>
+      </AFormItem>
     </AForm>
   </ACard>
 </template>

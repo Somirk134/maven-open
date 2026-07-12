@@ -85,6 +85,13 @@ spring:
         await-termination: true
         await-termination-period: 30s
 
+  # Quartz 定时任务（内存 JobStore，任务定义以 sys_job 表为准）
+  quartz:
+    job-store-type: memory
+    properties:
+      org.quartz.scheduler.instanceName: MarsScheduler
+      org.quartz.threadPool.threadCount: 5
+
 # SpringDoc OpenAPI 3 配置 (替代Swagger 2)
 springdoc:
   api-docs:
@@ -166,6 +173,8 @@ sa-token:
   exclude-paths:
     # 认证相关接口
     - /auth/**
+    # 公开系统配置
+    - /system/setting/public
     # 静态资源
     - /static/**
     - /public/**

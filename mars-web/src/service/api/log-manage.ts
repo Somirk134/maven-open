@@ -226,3 +226,12 @@ export function fetchExportApiLog(data: Api.LogManage.ApiLog) {
     data
   });
 }
+
+/** 接口日志统计（图表） */
+export function fetchGetApiLogStats(hours = 24) {
+  return request<Api.LogManage.ApiLogStats>({
+    url: '/system/apilog/stats',
+    method: 'get',
+    params: { hours }
+  });
+}

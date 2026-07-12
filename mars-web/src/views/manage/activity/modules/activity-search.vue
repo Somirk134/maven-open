@@ -120,117 +120,92 @@ onMounted(() => {
     </template>
 
     <div v-show="!collapsed">
-      <AForm
-        ref="formRef"
-        :model="model"
-        :label-col="{
-          span: 5,
-          md: 7
-        }"
-      >
-        <ARow :gutter="[16, 16]" wrap>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="活动标题" name="title" class="m-0">
-              <AInput v-model:value="model.title" placeholder="请输入活动标题" @pressEnter="search" />
-            </AFormItem>
-          </ACol>
-          
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="活动分类" name="categoryId" class="m-0">
-              <ASelect
-                v-model:value="model.categoryId"
-                :options="categoryOptions"
-                placeholder="请选择活动分类"
-                allowClear
-              />
-            </AFormItem>
-          </ACol>
-          
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="活动状态" name="status" class="m-0">
-              <ASelect
-                v-model:value="model.status"
-                :options="statusOptions"
-                placeholder="请选择活动状态"
-                allowClear
-              />
-            </AFormItem>
-          </ACol>
-          
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="审核状态" name="auditStatus" class="m-0">
-              <ASelect
-                v-model:value="model.auditStatus"
-                :options="auditStatusOptions"
-                placeholder="请选择审核状态"
-                allowClear
-              />
-            </AFormItem>
-          </ACol>
-          
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="活动类型" name="activityType" class="m-0">
-              <ASelect
-                v-model:value="model.activityType"
-                :options="activityTypeOptions"
-                placeholder="请选择活动类型"
-                allowClear
-              />
-            </AFormItem>
-          </ACol>
-          
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="是否置顶" name="isTop" class="m-0">
-              <ASelect
-                v-model:value="model.isTop"
-                :options="yesNoOptions"
-                placeholder="请选择是否置顶"
-                allowClear
-              />
-            </AFormItem>
-          </ACol>
-          
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="是否热门" name="isHot" class="m-0">
-              <ASelect
-                v-model:value="model.isHot"
-                :options="yesNoOptions"
-                placeholder="请选择是否热门"
-                allowClear
-              />
-            </AFormItem>
-          </ACol>
-          
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="是否推荐" name="isRecommend" class="m-0">
-              <ASelect
-                v-model:value="model.isRecommend"
-                :options="yesNoOptions"
-                placeholder="请选择是否推荐"
-                allowClear
-              />
-            </AFormItem>
-          </ACol>
-          
-          <div class="flex-1">
-            <AFormItem class="m-0">
-              <div class="w-full flex-y-center justify-end gap-12px">
-                <AButton @click="reset">
-                  <template #icon>
-                    <icon-ic-round-refresh class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">重置</span>
-                </AButton>
-                <AButton type="primary" ghost @click="search">
-                  <template #icon>
-                    <icon-ic-round-search class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">搜索</span>
-                </AButton>
-              </div>
-            </AFormItem>
-          </div>
-        </ARow>
+      <AForm ref="formRef" class="search-form" layout="inline" :model="model">
+        <AFormItem label="活动标题" name="title">
+          <AInput
+            v-model:value="model.title"
+            class="search-control"
+            placeholder="请输入活动标题"
+            @pressEnter="search"
+          />
+        </AFormItem>
+        <AFormItem label="活动分类" name="categoryId">
+          <ASelect
+            v-model:value="model.categoryId"
+            class="search-control"
+            :options="categoryOptions"
+            placeholder="请选择活动分类"
+            allowClear
+          />
+        </AFormItem>
+        <AFormItem label="活动状态" name="status">
+          <ASelect
+            v-model:value="model.status"
+            class="search-control"
+            :options="statusOptions"
+            placeholder="请选择活动状态"
+            allowClear
+          />
+        </AFormItem>
+        <AFormItem label="审核状态" name="auditStatus">
+          <ASelect
+            v-model:value="model.auditStatus"
+            class="search-control"
+            :options="auditStatusOptions"
+            placeholder="请选择审核状态"
+            allowClear
+          />
+        </AFormItem>
+        <AFormItem label="活动类型" name="activityType">
+          <ASelect
+            v-model:value="model.activityType"
+            class="search-control"
+            :options="activityTypeOptions"
+            placeholder="请选择活动类型"
+            allowClear
+          />
+        </AFormItem>
+        <AFormItem label="是否置顶" name="isTop">
+          <ASelect
+            v-model:value="model.isTop"
+            class="search-control"
+            :options="yesNoOptions"
+            placeholder="请选择是否置顶"
+            allowClear
+          />
+        </AFormItem>
+        <AFormItem label="是否热门" name="isHot">
+          <ASelect
+            v-model:value="model.isHot"
+            class="search-control"
+            :options="yesNoOptions"
+            placeholder="请选择是否热门"
+            allowClear
+          />
+        </AFormItem>
+        <AFormItem label="是否推荐" name="isRecommend">
+          <ASelect
+            v-model:value="model.isRecommend"
+            class="search-control"
+            :options="yesNoOptions"
+            placeholder="请选择是否推荐"
+            allowClear
+          />
+        </AFormItem>
+        <AFormItem class="search-actions">
+          <AButton @click="reset">
+            <template #icon>
+              <icon-ic-round-refresh class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">重置</span>
+          </AButton>
+          <AButton type="primary" ghost @click="search">
+            <template #icon>
+              <icon-ic-round-search class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">搜索</span>
+          </AButton>
+        </AFormItem>
       </AForm>
     </div>
   </ACard>

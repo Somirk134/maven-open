@@ -35,5 +35,13 @@ declare namespace StorageType {
       layout: UnionKey.ThemeLayoutMode;
       siderCollapse: boolean;
     };
+    /** 接口签名是否开启 */
+    apiSignEnabled: boolean;
+    /** 接口签名密钥 */
+    apiSignSecret: string;
+    /** 响应 SM4 加密是否开启 */
+    apiEncryptEnabled: boolean;
+    /** SM4 密钥 */
+    apiSm4Key: string;
   }
 }

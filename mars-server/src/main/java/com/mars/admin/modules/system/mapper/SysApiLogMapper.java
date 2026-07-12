@@ -3,6 +3,10 @@ package com.mars.admin.modules.system.mapper;
 import com.mars.admin.modules.base.mapper.BasePlusMapper;
 import com.mars.admin.modules.system.entity.SysApiLog;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+import java.util.Map;
 
 /**
  * 接口日志 Mapper
@@ -11,4 +15,14 @@ import org.apache.ibatis.annotations.Mapper;
 public interface SysApiLogMapper extends BasePlusMapper<SysApiLog> {
 
     int cleanApiLog();
+
+    Map<String, Object> selectOverview(@Param("hours") int hours);
+
+    List<Map<String, Object>> selectMethodStats(@Param("hours") int hours);
+
+    List<Map<String, Object>> selectStatusStats(@Param("hours") int hours);
+
+    List<Map<String, Object>> selectHourlyTrend(@Param("hours") int hours);
+
+    List<Map<String, Object>> selectTopUrls(@Param("hours") int hours, @Param("limit") int limit);
 }

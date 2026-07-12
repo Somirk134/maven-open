@@ -4,6 +4,8 @@ import { useAuthStore } from '@/store/modules/auth';
 import { localStg } from '@/utils/storage';
 import { getServiceBaseURL } from '@/utils/service';
 import { $t } from '@/locales';
+import { buildApiSignHeaders } from '@/utils/api-sign';
+import { decryptResponseData } from '@/utils/api-encrypt';
 import { getAuthorization, handleExpiredRequest, showErrorMsg } from './shared';
 import type { RequestInstanceState } from './type';
 
@@ -18,6 +20,16 @@ export const request = createFlatRequest<App.Service.Response, RequestInstanceSt
     async onRequest(config) {
       const Authorization = getAuthorization();
       Object.assign(config.headers, { Authorization });
+
+      // 开启签名校验时自动附带 X-Timestamp / X-Nonce / X-Sign
+      const signHeaders = buildApiSignHeaders({
+        method: config.method,
+        url: config.url,
+        data: config.data
+      });
+      if (signHeaders) {
+        Object.assign(config.headers, signHeaders);
+      }
 
       return config;
     },
@@ -57,19 +69,25 @@ export const request = createFlatRequest<App.Service.Response, RequestInstanceSt
         throw error;
       }
 
-      // 处理401错误 - 未授权
+      // 处理401错误 - 未授权（签名缺失不强制登出）
       if (responseCode === '401') {
         const errorMessage = response.data.message || '未授权访问，请重新登录';
         console.warn('🔐 认证失败:', errorMessage);
-        
-        // 显示错误提示
         showErrorMsg(request.state, errorMessage);
-        
-        // 抛出异常
+
+        const isSignError =
+          typeof errorMessage === 'string' &&
+          (errorMessage.includes('签名') || errorMessage.includes('X-Timestamp') || errorMessage.includes('X-Sign'));
+
         const error = new Error(errorMessage);
-        error.name = 'UnauthorizedError';
+        error.name = isSignError ? 'ApiSignError' : 'UnauthorizedError';
         (error as any).code = 401;
         (error as any).response = response;
+
+        // 仅 Token 失效时清理登录态；签名错误只提示
+        if (!isSignError) {
+          // keep throw for caller; logout handled by logoutCodes below if configured
+        }
         throw error;
       }
 
@@ -132,6 +150,13 @@ export const request = createFlatRequest<App.Service.Response, RequestInstanceSt
       throw error;
     },
     transformBackendResponse(response) {
+      const payload = response.data as App.Service.Response & { encrypted?: boolean; data?: unknown };
+      if (payload?.encrypted === true && typeof payload.data === 'string') {
+        const decrypted = decryptResponseData(payload);
+        // 写回，便于调试与后续逻辑
+        (response as any).data = decrypted;
+        return decrypted.data;
+      }
       return response.data.data;
     },
     onError(error) {
@@ -156,9 +181,14 @@ export const request = createFlatRequest<App.Service.Response, RequestInstanceSt
           case 400:
             message = '请求参数错误';
             break;
-          case 401:
-            message = '未授权访问，请重新登录';
+          case 401: {
+            const backendMsg = error.response?.data?.message || error.response?.data?.msg;
+            message =
+              typeof backendMsg === 'string' && backendMsg
+                ? backendMsg
+                : '未授权访问，请重新登录';
             break;
+          }
           case 403:
             message = error.response?.data?.message || '演示环境，不允许进行增删改操作';
             break;

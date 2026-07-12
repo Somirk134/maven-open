@@ -3,11 +3,9 @@ import { ref } from 'vue';
 import {
   Button as AButton,
   Card as ACard,
-  Col as ACol,
   Form as AForm,
   FormItem as AFormItem,
   Input as AInput,
-  Row as ARow,
   Select as ASelect
 } from 'ant-design-vue';
 
@@ -78,74 +76,66 @@ function handleReset() {
     </template>
 
     <div v-show="!collapsed">
-      <AForm
-        ref="formRef"
-        :model="model"
-        :label-col="{
-          span: 5,
-          md: 7
-        }"
-      >
-        <ARow :gutter="[16, 16]" wrap>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="模块标题" name="title" class="m-0">
-              <AInput
-                v-model:value="model.title"
-                placeholder="请输入模块标题"
-                allow-clear
-                @press-enter="handleSearch"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="操作人员" name="operName" class="m-0">
-              <AInput
-                v-model:value="model.operName"
-                placeholder="请输入操作人员"
-                allow-clear
-                @press-enter="handleSearch"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="业务类型" name="businessType" class="m-0">
-              <ASelect
-                v-model:value="model.businessType"
-                placeholder="请选择业务类型"
-                :options="businessTypeOptions"
-                clearable
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="操作状态" name="status" class="m-0">
-              <ASelect v-model:value="model.status" placeholder="请选择操作状态" :options="statusOptions" clearable />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="操作IP" name="operIp" class="m-0">
-              <AInput v-model:value="model.operIp" placeholder="请输入操作IP" allow-clear @press-enter="handleSearch" />
-            </AFormItem>
-          </ACol>
-          <div class="flex-1">
-            <AFormItem class="m-0">
-              <div class="w-full flex-y-center justify-end gap-12px">
-                <AButton @click="handleReset">
-                  <template #icon>
-                    <icon-ic-round-refresh class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">重置</span>
-                </AButton>
-                <AButton type="primary" ghost @click="handleSearch">
-                  <template #icon>
-                    <icon-ic-round-search class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">搜索</span>
-                </AButton>
-              </div>
-            </AFormItem>
-          </div>
-        </ARow>
+      <AForm ref="formRef" class="search-form" layout="inline" :model="model">
+        <AFormItem label="模块标题" name="title">
+          <AInput
+            v-model:value="model.title"
+            class="search-control"
+            placeholder="请输入模块标题"
+            allow-clear
+            @press-enter="handleSearch"
+          />
+        </AFormItem>
+        <AFormItem label="操作人员" name="operName">
+          <AInput
+            v-model:value="model.operName"
+            class="search-control"
+            placeholder="请输入操作人员"
+            allow-clear
+            @press-enter="handleSearch"
+          />
+        </AFormItem>
+        <AFormItem label="业务类型" name="businessType">
+          <ASelect
+            v-model:value="model.businessType"
+            class="search-control"
+            placeholder="请选择业务类型"
+            :options="businessTypeOptions"
+            clearable
+          />
+        </AFormItem>
+        <AFormItem label="操作状态" name="status">
+          <ASelect
+            v-model:value="model.status"
+            class="search-control"
+            placeholder="请选择操作状态"
+            :options="statusOptions"
+            clearable
+          />
+        </AFormItem>
+        <AFormItem label="操作IP" name="operIp">
+          <AInput
+            v-model:value="model.operIp"
+            class="search-control"
+            placeholder="请输入操作IP"
+            allow-clear
+            @press-enter="handleSearch"
+          />
+        </AFormItem>
+        <AFormItem class="search-actions">
+          <AButton @click="handleReset">
+            <template #icon>
+              <icon-ic-round-refresh class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">重置</span>
+          </AButton>
+          <AButton type="primary" ghost @click="handleSearch">
+            <template #icon>
+              <icon-ic-round-search class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">搜索</span>
+          </AButton>
+        </AFormItem>
       </AForm>
     </div>
   </ACard>

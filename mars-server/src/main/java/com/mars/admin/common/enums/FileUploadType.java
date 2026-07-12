@@ -20,7 +20,12 @@ public enum FileUploadType {
     /**
      * 阿里云OSS
      */
-    ALIYUN("aliyun", "阿里云OSS");
+    ALIYUN("aliyun", "阿里云OSS"),
+
+    /**
+     * 腾讯云COS
+     */
+    COS("cos", "腾讯云COS");
 
     private final String code;
     private final String description;

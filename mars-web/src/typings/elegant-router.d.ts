@@ -47,12 +47,14 @@ declare module "@elegant-router/types" {
     "manage_dict": "/manage/dict";
     "manage_dynamics": "/manage/dynamics";
     "manage_file-manage": "/manage/file-manage";
+    "manage_job": "/manage/job";
     "manage_login-log": "/manage/login-log";
     "manage_menu": "/manage/menu";
     "manage_operation-log": "/manage/operation-log";
     "manage_oss-config": "/manage/oss-config";
     "manage_post": "/manage/post";
     "manage_role": "/manage/role";
+    "manage_sys-setting": "/manage/sys-setting";
     "manage_system-monitor": "/manage/system-monitor";
     "manage_topic": "/manage/topic";
     "manage_user": "/manage/user";
@@ -144,12 +146,14 @@ declare module "@elegant-router/types" {
     | "manage_dict"
     | "manage_dynamics"
     | "manage_file-manage"
+    | "manage_job"
     | "manage_login-log"
     | "manage_menu"
     | "manage_operation-log"
     | "manage_oss-config"
     | "manage_post"
     | "manage_role"
+    | "manage_sys-setting"
     | "manage_system-monitor"
     | "manage_topic"
     | "manage_user-detail"

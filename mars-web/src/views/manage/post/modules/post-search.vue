@@ -57,54 +57,46 @@ function toggleCollapsed() {
     </template>
 
     <div v-show="!collapsed">
-      <AForm
-        ref="formRef"
-        :model="model"
-        :label-col="{
-          span: 5,
-          md: 7
-        }"
-      >
-        <ARow :gutter="[16, 16]" wrap>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="岗位名称" name="postName" class="m-0">
-              <AInput v-model:value="model.postName" placeholder="请输入岗位名称" @press-enter="search" />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="岗位编码" name="postCode" class="m-0">
-              <AInput v-model:value="model.postCode" placeholder="请输入岗位编码" @press-enter="search" />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="状态" name="status" class="m-0">
-              <ASelect
-                v-model:value="model.status"
-                placeholder="请选择状态"
-                :options="translateOptions(enableStatusOptions)"
-                clearable
-              />
-            </AFormItem>
-          </ACol>
-          <div class="flex-1">
-            <AFormItem class="m-0">
-              <div class="w-full flex-y-center justify-end gap-12px">
-                <AButton @click="reset">
-                  <template #icon>
-                    <icon-ic-round-refresh class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">{{ $t('common.reset') }}</span>
-                </AButton>
-                <AButton type="primary" ghost @click="search">
-                  <template #icon>
-                    <icon-ic-round-search class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">{{ $t('common.search') }}</span>
-                </AButton>
-              </div>
-            </AFormItem>
-          </div>
-        </ARow>
+      <AForm ref="formRef" class="search-form" layout="inline" :model="model">
+        <AFormItem label="岗位名称" name="postName">
+          <AInput
+            v-model:value="model.postName"
+            class="search-control"
+            placeholder="请输入岗位名称"
+            @press-enter="search"
+          />
+        </AFormItem>
+        <AFormItem label="岗位编码" name="postCode">
+          <AInput
+            v-model:value="model.postCode"
+            class="search-control"
+            placeholder="请输入岗位编码"
+            @press-enter="search"
+          />
+        </AFormItem>
+        <AFormItem label="状态" name="status">
+          <ASelect
+            v-model:value="model.status"
+            class="search-control"
+            placeholder="请选择状态"
+            :options="translateOptions(enableStatusOptions)"
+            clearable
+          />
+        </AFormItem>
+        <AFormItem class="search-actions">
+          <AButton @click="reset">
+            <template #icon>
+              <icon-ic-round-refresh class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">{{ $t('common.reset') }}</span>
+          </AButton>
+          <AButton type="primary" ghost @click="search">
+            <template #icon>
+              <icon-ic-round-search class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">{{ $t('common.search') }}</span>
+          </AButton>
+        </AFormItem>
       </AForm>
     </div>
   </ACard>

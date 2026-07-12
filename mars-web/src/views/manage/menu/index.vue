@@ -358,57 +358,50 @@ getMenuList();
       </template>
 
       <div v-show="!collapsed">
-        <AForm
-          :model="searchForm"
-          :label-col="{
-            span: 5,
-            md: 7
-          }"
-        >
-          <ARow :gutter="[16, 16]" wrap>
-            <ACol :span="24" :md="12" :lg="8">
-              <AFormItem label="菜单名称" name="menuName" class="m-0">
-                <AInput v-model:value="searchForm.menuName" placeholder="请输入菜单名称" @input="handleSearch" />
-              </AFormItem>
-            </ACol>
-            <ACol :span="24" :md="12" :lg="8">
-              <AFormItem label="菜单编码" name="menuCode" class="m-0">
-                <AInput v-model:value="searchForm.menuCode" placeholder="请输入菜单编码" @input="handleSearch" />
-              </AFormItem>
-            </ACol>
-            <ACol :span="24" :md="12" :lg="8">
-              <AFormItem label="状态" name="status" class="m-0">
-                <ASelect
-                  v-model:value="searchForm.status"
-                  placeholder="请选择状态"
-                  :options="[
-                    { label: '启用', value: '1' },
-                    { label: '禁用', value: '0' }
-                  ]"
-                  clearable
-                  @change="handleSearch"
-                />
-              </AFormItem>
-            </ACol>
-            <div class="flex-1">
-              <AFormItem class="m-0">
-                <div class="w-full flex-y-center justify-end gap-12px">
-                  <AButton @click="handleReset">
-                    <template #icon>
-                      <icon-ic-round-refresh class="align-sub text-icon" />
-                    </template>
-                    <span class="ml-8px">{{ $t('common.reset') }}</span>
-                  </AButton>
-                  <AButton type="primary" ghost @click="handleSearch">
-                    <template #icon>
-                      <icon-ic-round-search class="align-sub text-icon" />
-                    </template>
-                    <span class="ml-8px">{{ $t('common.search') }}</span>
-                  </AButton>
-                </div>
-              </AFormItem>
-            </div>
-          </ARow>
+        <AForm class="search-form" layout="inline" :model="searchForm">
+          <AFormItem label="菜单名称" name="menuName">
+            <AInput
+              v-model:value="searchForm.menuName"
+              class="search-control"
+              placeholder="请输入菜单名称"
+              @input="handleSearch"
+            />
+          </AFormItem>
+          <AFormItem label="菜单编码" name="menuCode">
+            <AInput
+              v-model:value="searchForm.menuCode"
+              class="search-control"
+              placeholder="请输入菜单编码"
+              @input="handleSearch"
+            />
+          </AFormItem>
+          <AFormItem label="状态" name="status">
+            <ASelect
+              v-model:value="searchForm.status"
+              class="search-control"
+              placeholder="请选择状态"
+              :options="[
+                { label: '启用', value: '1' },
+                { label: '禁用', value: '0' }
+              ]"
+              clearable
+              @change="handleSearch"
+            />
+          </AFormItem>
+          <AFormItem class="search-actions">
+            <AButton @click="handleReset">
+              <template #icon>
+                <icon-ic-round-refresh class="align-sub text-icon" />
+              </template>
+              <span class="ml-8px">{{ $t('common.reset') }}</span>
+            </AButton>
+            <AButton type="primary" ghost @click="handleSearch">
+              <template #icon>
+                <icon-ic-round-search class="align-sub text-icon" />
+              </template>
+              <span class="ml-8px">{{ $t('common.search') }}</span>
+            </AButton>
+          </AFormItem>
         </AForm>
       </div>
     </ACard>

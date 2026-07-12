@@ -201,6 +201,8 @@ const local: App.I18n.Schema = {
     manage_post: '岗位管理',
     manage_dict: '字典管理',
     manage_config: '参数设置',
+    manage_job: '定时任务',
+    'manage_sys-setting': '系统配置',
     'manage_cache-monitor': '缓存监控',
     'manage_cache-list': '缓存列表',
     'file-manage': '文件管理',

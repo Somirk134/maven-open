@@ -25,3 +25,8 @@ export class Crypto<T extends object> {
     }
   }
 }
+
+/** MD5 hex（接口签名等） */
+export function md5(text: string) {
+  return CryptoJS.MD5(text).toString();
+}

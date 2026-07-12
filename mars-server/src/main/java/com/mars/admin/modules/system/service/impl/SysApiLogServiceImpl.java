@@ -1,6 +1,7 @@
 package com.mars.admin.modules.system.service.impl;
 
 import com.mars.admin.modules.base.service.impl.BaseServiceImpl;
+import com.mars.admin.modules.system.dto.ApiLogStatsVO;
 import com.mars.admin.modules.system.entity.SysApiLog;
 import com.mars.admin.modules.system.mapper.SysApiLogMapper;
 import com.mars.admin.modules.system.service.ISysApiLogService;
@@ -11,7 +12,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import static com.mars.admin.modules.system.entity.table.SysApiLogTableDef.SYS_API_LOG;
 
@@ -76,5 +79,81 @@ public class SysApiLogServiceImpl extends BaseServiceImpl<SysApiLog> implements 
 
         query.orderBy(SYS_API_LOG.CREATE_TIME.desc());
         return this.list(query);
+    }
+
+    @Override
+    public ApiLogStatsVO getStats(int hours) {
+        int safeHours = hours <= 0 ? 24 : Math.min(hours, 168);
+        ApiLogStatsVO vo = new ApiLogStatsVO();
+
+        Map<String, Object> overview = sysApiLogMapper.selectOverview(safeHours);
+        if (overview != null) {
+            vo.setTotal(toLong(overview.get("total")));
+            vo.setSuccessCount(toLong(overview.get("successCount")));
+            vo.setErrorCount(toLong(overview.get("errorCount")));
+            vo.setAvgCostTime(toDouble(overview.get("avgCostTime")));
+        }
+
+        vo.setMethodStats(toNameValues(sysApiLogMapper.selectMethodStats(safeHours)));
+        vo.setStatusStats(toNameValues(sysApiLogMapper.selectStatusStats(safeHours)));
+        vo.setTopUrls(toNameValues(sysApiLogMapper.selectTopUrls(safeHours, 8)));
+
+        List<ApiLogStatsVO.TrendPoint> trend = new ArrayList<>();
+        List<Map<String, Object>> trendRows = sysApiLogMapper.selectHourlyTrend(safeHours);
+        if (trendRows != null) {
+            for (Map<String, Object> row : trendRows) {
+                trend.add(new ApiLogStatsVO.TrendPoint(
+                        String.valueOf(row.get("timeLabel")),
+                        toLong(row.get("total")),
+                        toLong(row.get("errorCount")),
+                        toDouble(row.get("avgCost"))
+                ));
+            }
+        }
+        vo.setTrend(trend);
+        return vo;
+    }
+
+    private List<ApiLogStatsVO.NameValue> toNameValues(List<Map<String, Object>> rows) {
+        List<ApiLogStatsVO.NameValue> list = new ArrayList<>();
+        if (rows == null) {
+            return list;
+        }
+        for (Map<String, Object> row : rows) {
+            Object name = row.get("name");
+            list.add(new ApiLogStatsVO.NameValue(
+                    name == null ? "未知" : String.valueOf(name),
+                    toLong(row.get("value"))
+            ));
+        }
+        return list;
+    }
+
+    private long toLong(Object value) {
+        if (value == null) {
+            return 0L;
+        }
+        if (value instanceof Number number) {
+            return number.longValue();
+        }
+        try {
+            return Long.parseLong(String.valueOf(value));
+        } catch (Exception e) {
+            return 0L;
+        }
+    }
+
+    private double toDouble(Object value) {
+        if (value == null) {
+            return 0D;
+        }
+        if (value instanceof Number number) {
+            return number.doubleValue();
+        }
+        try {
+            return Double.parseDouble(String.valueOf(value));
+        } catch (Exception e) {
+            return 0D;
+        }
     }
 }

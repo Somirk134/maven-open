@@ -2,6 +2,7 @@ package com.mars.admin.modules.system.controller;
 
 import com.mars.admin.framework.common.Result;
 import com.mars.admin.modules.base.controller.BaseController;
+import com.mars.admin.modules.system.dto.ApiLogStatsVO;
 import com.mars.admin.modules.system.entity.SysApiLog;
 import com.mars.admin.modules.system.service.ISysApiLogService;
 import com.mybatisflex.core.paginate.Page;
@@ -36,6 +37,14 @@ public class SysApiLogController extends BaseController<SysApiLog, Long> {
             @RequestParam(defaultValue = "10") Integer size,
             SysApiLog apiLog) {
         return Result.success(sysApiLogService.selectApiLogPage(Page.of(current, size), apiLog));
+    }
+
+    @GetMapping("/stats")
+    @Operation(summary = "接口日志统计（图表）")
+    public Result<ApiLogStatsVO> getStats(
+            @Parameter(description = "统计近 N 小时，默认24，最大168")
+            @RequestParam(defaultValue = "24") Integer hours) {
+        return Result.success(sysApiLogService.getStats(hours));
     }
 
     @DeleteMapping("/clean")

@@ -196,6 +196,8 @@ const local: App.I18n.Schema = {
     'multi-menu_second_child': 'Menu Two Child',
     'manage_cache-monitor': 'Cache Monitor',
     'manage_cache-list': 'Cache List',
+    manage_job: 'Scheduled Job',
+    'manage_sys-setting': 'System Settings',
     'log-manage': 'Log Manage',
     'manage_login-log': 'Login Log',
     'manage_api-log': 'API Log',

@@ -1,5 +1,6 @@
 package com.mars.admin.framework.config;
 
+import com.mars.admin.framework.interceptor.ApiSignInterceptor;
 import com.mars.admin.framework.interceptor.ProductionReadOnlyInterceptor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +25,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Autowired
     private ProductionReadOnlyInterceptor productionReadOnlyInterceptor;
 
+    @Autowired
+    private ApiSignInterceptor apiSignInterceptor;
+
     /**
      * 配置拦截器
      */
@@ -31,25 +35,46 @@ public class WebMvcConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         // 添加生产环境只读拦截器
         registry.addInterceptor(productionReadOnlyInterceptor)
-                .addPathPatterns("/**") // 拦截所有路径
+                .addPathPatterns("/**")
                 .excludePathPatterns(
-                        "/static/**",           // 静态资源
-                        "/public/**",           // 公共资源
-                        "/webjars/**",          // webjars资源
-                        "/favicon.ico",         // 网站图标
-                        "/error",               // 错误页面
-                        "/doc.html",            // API文档
-                        "/swagger-ui.html",     // Swagger UI
-                        "/swagger-ui/**",       // Swagger UI资源
-                        "/v3/api-docs/**",      // OpenAPI文档
-                        "/knife4j/**",          // Knife4j资源
-                        "/druid/**",            // Druid监控
-                        "/actuator/**",         // Spring Boot监控
-                        "/sqlLog.html",         // SQL日志页面
-                        "/sqlLog/**"            // SQL日志资源
+                        "/static/**",
+                        "/public/**",
+                        "/webjars/**",
+                        "/favicon.ico",
+                        "/error",
+                        "/doc.html",
+                        "/swagger-ui.html",
+                        "/swagger-ui/**",
+                        "/v3/api-docs/**",
+                        "/knife4j/**",
+                        "/druid/**",
+                        "/actuator/**",
+                        "/sqlLog.html",
+                        "/sqlLog/**"
                 );
-        
-        log.info("生产环境只读拦截器已配置");
+
+        // 接口签名校验
+        registry.addInterceptor(apiSignInterceptor)
+                .addPathPatterns("/**")
+                .excludePathPatterns(
+                        "/auth/**",
+                        "/system/setting/**",
+                        "/static/**",
+                        "/public/**",
+                        "/webjars/**",
+                        "/favicon.ico",
+                        "/error",
+                        "/doc.html",
+                        "/swagger-ui.html",
+                        "/swagger-ui/**",
+                        "/v3/api-docs/**",
+                        "/knife4j/**",
+                        "/druid/**",
+                        "/actuator/**"
+                )
+                .order(10);
+
+        log.info("拦截器已配置：只读拦截 + 签名校验");
     }
 
     /**

@@ -3,11 +3,9 @@ import { ref } from 'vue';
 import {
   Button as AButton,
   Card as ACard,
-  Col as ACol,
   Form as AForm,
   FormItem as AFormItem,
   Input as AInput,
-  Row as ARow,
   Select as ASelect
 } from 'ant-design-vue';
 
@@ -85,78 +83,61 @@ function handleReset() {
     </template>
 
     <div v-show="!collapsed">
-      <AForm
-        ref="formRef"
-        :model="modelValue"
-        :label-col="{
-          span: 5,
-          md: 7
-        }"
-      >
-        <ARow :gutter="[16, 16]" wrap>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="用户账号" name="userName" class="m-0">
-              <AInput
-                :value="modelValue?.userName || ''"
-                placeholder="请输入用户账号"
-                allow-clear
-                @update:value="updateField('userName', $event)"
-                @press-enter="handleSearch"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="登录IP" name="ipaddr" class="m-0">
-              <AInput
-                :value="modelValue?.ipaddr || ''"
-                placeholder="请输入登录IP"
-                allow-clear
-                @update:value="updateField('ipaddr', $event)"
-                @press-enter="handleSearch"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="登录状态" name="status" class="m-0">
-              <ASelect
-                :value="modelValue?.status || ''"
-                placeholder="请选择登录状态"
-                :options="statusOptions"
-                clearable
-                @update:value="updateField('status', $event)"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="登录地点" name="loginLocation" class="m-0">
-              <AInput
-                :value="modelValue?.loginLocation || ''"
-                placeholder="请输入登录地点"
-                allow-clear
-                @update:value="updateField('loginLocation', $event)"
-                @press-enter="handleSearch"
-              />
-            </AFormItem>
-          </ACol>
-          <div class="flex-1">
-            <AFormItem class="m-0">
-              <div class="w-full flex-y-center justify-end gap-12px">
-                <AButton @click="handleReset">
-                  <template #icon>
-                    <icon-ic-round-refresh class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">重置</span>
-                </AButton>
-                <AButton type="primary" ghost @click="handleSearch">
-                  <template #icon>
-                    <icon-ic-round-search class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">搜索</span>
-                </AButton>
-              </div>
-            </AFormItem>
-          </div>
-        </ARow>
+      <AForm ref="formRef" class="search-form" layout="inline" :model="modelValue">
+        <AFormItem label="用户账号" name="userName">
+          <AInput
+            :value="modelValue?.userName || ''"
+            class="search-control"
+            placeholder="请输入用户账号"
+            allow-clear
+            @update:value="updateField('userName', $event)"
+            @press-enter="handleSearch"
+          />
+        </AFormItem>
+        <AFormItem label="登录IP" name="ipaddr">
+          <AInput
+            :value="modelValue?.ipaddr || ''"
+            class="search-control"
+            placeholder="请输入登录IP"
+            allow-clear
+            @update:value="updateField('ipaddr', $event)"
+            @press-enter="handleSearch"
+          />
+        </AFormItem>
+        <AFormItem label="登录状态" name="status">
+          <ASelect
+            :value="modelValue?.status || ''"
+            class="search-control"
+            placeholder="请选择登录状态"
+            :options="statusOptions"
+            clearable
+            @update:value="updateField('status', $event)"
+          />
+        </AFormItem>
+        <AFormItem label="登录地点" name="loginLocation">
+          <AInput
+            :value="modelValue?.loginLocation || ''"
+            class="search-control"
+            placeholder="请输入登录地点"
+            allow-clear
+            @update:value="updateField('loginLocation', $event)"
+            @press-enter="handleSearch"
+          />
+        </AFormItem>
+        <AFormItem class="search-actions">
+          <AButton @click="handleReset">
+            <template #icon>
+              <icon-ic-round-refresh class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">重置</span>
+          </AButton>
+          <AButton type="primary" ghost @click="handleSearch">
+            <template #icon>
+              <icon-ic-round-search class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">搜索</span>
+          </AButton>
+        </AFormItem>
       </AForm>
     </div>
   </ACard>

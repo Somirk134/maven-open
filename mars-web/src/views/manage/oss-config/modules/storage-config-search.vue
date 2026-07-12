@@ -57,49 +57,39 @@ function toggleCollapsed() {
     </template>
 
     <div v-show="!collapsed">
-      <AForm
-        :model="model"
-        :label-col="{
-          span: 5,
-          md: 7
-        }"
-      >
-        <ARow :gutter="[16, 16]" wrap>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="配置标识" name="configKey" class="m-0">
-              <AInput v-model:value="model.configKey" placeholder="请输入配置标识" @press-enter="search" />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="状态" name="status" class="m-0">
-              <ASelect
-                v-model:value="model.status"
-                placeholder="请选择状态"
-                :options="statusOptions"
-                clearable
-                @change="search"
-              />
-            </AFormItem>
-          </ACol>
-          <div class="flex-1">
-            <AFormItem class="m-0">
-              <div class="w-full flex-y-center justify-end gap-12px">
-                <AButton @click="reset">
-                  <template #icon>
-                    <icon-ic-round-refresh class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">重置</span>
-                </AButton>
-                <AButton type="primary" ghost @click="search">
-                  <template #icon>
-                    <icon-ic-round-search class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">查询</span>
-                </AButton>
-              </div>
-            </AFormItem>
-          </div>
-        </ARow>
+      <AForm class="search-form" layout="inline" :model="model">
+        <AFormItem label="配置标识" name="configKey">
+          <AInput
+            v-model:value="model.configKey"
+            class="search-control"
+            placeholder="请输入配置标识"
+            @press-enter="search"
+          />
+        </AFormItem>
+        <AFormItem label="状态" name="status">
+          <ASelect
+            v-model:value="model.status"
+            class="search-control"
+            placeholder="请选择状态"
+            :options="statusOptions"
+            clearable
+            @change="search"
+          />
+        </AFormItem>
+        <AFormItem class="search-actions">
+          <AButton @click="reset">
+            <template #icon>
+              <icon-ic-round-refresh class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">重置</span>
+          </AButton>
+          <AButton type="primary" ghost @click="search">
+            <template #icon>
+              <icon-ic-round-search class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">查询</span>
+          </AButton>
+        </AFormItem>
       </AForm>
     </div>
   </ACard>

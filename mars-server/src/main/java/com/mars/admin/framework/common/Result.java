@@ -48,6 +48,12 @@ public class Result<T> implements Serializable {
     private T data;
 
     /**
+     * 数据是否已 SM4 加密（true 时 data 为密文字符串）
+     */
+    @Schema(description = "是否SM4加密")
+    private Boolean encrypted;
+
+    /**
      * 时间戳
      */
     @Schema(description = "时间戳", example = "1706345678000")

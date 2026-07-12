@@ -378,6 +378,44 @@ declare namespace Api {
     /** config list */
     type ConfigList = Common.PaginatingQueryRecord<Config>;
 
+    /** scheduled job */
+    type Job = Common.CommonRecord<{
+      jobName: string;
+      jobGroup: string;
+      invokeTarget: string;
+      cronExpression: string;
+      /** 0默认 1立即执行 2执行一次 3放弃执行 */
+      misfirePolicy: string;
+      /** 0允许 1禁止 */
+      concurrent: string;
+      /** 0正常 1暂停 */
+      status: string;
+      remark: string;
+    }>;
+
+    type JobSearchParams = Partial<
+      Pick<Api.SystemManage.Job, 'jobName' | 'jobGroup' | 'status' | 'invokeTarget'> & Common.CommonSearchParams
+    >;
+
+    type JobList = Common.PaginatingQueryRecord<Job>;
+
+    /** job execution log */
+    type JobLog = Common.CommonRecord<{
+      jobName: string;
+      jobGroup: string;
+      invokeTarget: string;
+      jobMessage: string;
+      /** 0成功 1失败 */
+      status: string;
+      exceptionInfo: string;
+    }>;
+
+    type JobLogSearchParams = Partial<
+      Pick<Api.SystemManage.JobLog, 'jobName' | 'jobGroup' | 'status' | 'invokeTarget'> & Common.CommonSearchParams
+    >;
+
+    type JobLogList = Common.PaginatingQueryRecord<JobLog>;
+
     /** operation log */
     type OperLog = Common.CommonRecord<{
       /** title */
@@ -970,6 +1008,18 @@ declare namespace Api {
       size: number;
       total: number;
       records: ApiLog[];
+    }
+
+    /** 接口日志统计 */
+    interface ApiLogStats {
+      total?: number;
+      successCount?: number;
+      errorCount?: number;
+      avgCostTime?: number;
+      methodStats?: { name: string; value: number }[];
+      statusStats?: { name: string; value: number }[];
+      trend?: { time: string; total: number; error: number; avgCost: number }[];
+      topUrls?: { name: string; value: number }[];
     }
   }
 

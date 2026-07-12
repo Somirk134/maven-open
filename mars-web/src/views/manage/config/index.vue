@@ -254,57 +254,52 @@ onMounted(() => {
       </template>
 
       <div v-show="!collapsed">
-        <AForm
-          :model="searchForm"
-          :label-col="{
-            span: 5,
-            md: 7
-          }"
-        >
-          <ARow :gutter="[16, 16]" wrap>
-            <ACol :span="24" :md="12" :lg="8">
-              <AFormItem label="参数名称" name="configName" class="m-0">
-                <AInput v-model:value="searchForm.configName" placeholder="请输入参数名称" @input="handleSearch" />
-              </AFormItem>
-            </ACol>
-            <ACol :span="24" :md="12" :lg="8">
-              <AFormItem label="参数键名" name="configKey" class="m-0">
-                <AInput v-model:value="searchForm.configKey" placeholder="请输入参数键名" @press-enter="handleSearch" />
-              </AFormItem>
-            </ACol>
-            <ACol :span="24" :md="12" :lg="8">
-              <AFormItem label="系统内置" name="configType" class="m-0">
-                <ASelect
-                  v-model:value="searchForm.configType"
-                  placeholder="请选择系统内置"
-                  :options="[
-                    { label: '是', value: 'Y' },
-                    { label: '否', value: 'N' }
-                  ]"
-                  allow-clear
-                  @change="handleSearch"
-                />
-              </AFormItem>
-            </ACol>
-            <div class="flex-1">
-              <AFormItem class="m-0">
-                <div class="w-full flex-y-center justify-end gap-12px">
-                  <AButton @click="handleReset">
-                    <template #icon>
-                      <icon-ic-round-refresh class="align-sub text-icon" />
-                    </template>
-                    <span class="ml-8px">{{ $t('common.reset') }}</span>
-                  </AButton>
-                  <AButton type="primary" ghost @click="handleSearch">
-                    <template #icon>
-                      <icon-ic-round-search class="align-sub text-icon" />
-                    </template>
-                    <span class="ml-8px">{{ $t('common.search') }}</span>
-                  </AButton>
-                </div>
-              </AFormItem>
-            </div>
-          </ARow>
+        <AForm class="search-form" layout="inline" :model="searchForm">
+          <AFormItem label="参数名称" name="configName">
+            <AInput
+              v-model:value="searchForm.configName"
+              class="search-control"
+              placeholder="请输入参数名称"
+              allow-clear
+              @press-enter="handleSearch"
+            />
+          </AFormItem>
+          <AFormItem label="参数键名" name="configKey">
+            <AInput
+              v-model:value="searchForm.configKey"
+              class="search-control"
+              placeholder="请输入参数键名"
+              allow-clear
+              @press-enter="handleSearch"
+            />
+          </AFormItem>
+          <AFormItem label="系统内置" name="configType">
+            <ASelect
+              v-model:value="searchForm.configType"
+              class="search-control"
+              placeholder="请选择"
+              allow-clear
+              :options="[
+                { label: '是', value: 'Y' },
+                { label: '否', value: 'N' }
+              ]"
+              @change="handleSearch"
+            />
+          </AFormItem>
+          <AFormItem class="search-actions">
+            <AButton @click="handleReset">
+              <template #icon>
+                <icon-ic-round-refresh class="align-sub text-icon" />
+              </template>
+              <span class="ml-8px">{{ $t('common.reset') }}</span>
+            </AButton>
+            <AButton type="primary" ghost @click="handleSearch">
+              <template #icon>
+                <icon-ic-round-search class="align-sub text-icon" />
+              </template>
+              <span class="ml-8px">{{ $t('common.search') }}</span>
+            </AButton>
+          </AFormItem>
         </AForm>
       </div>
     </ACard>

@@ -86,79 +86,65 @@ function toggleCollapsed() {
     </template>
 
     <div v-show="!collapsed">
-      <AForm
-        ref="formRef"
-        :model="model"
-        :label-col="{
-          span: 5,
-          md: 7
-        }"
-      >
-        <ARow :gutter="[16, 16]" wrap>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="话题名称" name="name" class="m-0">
-              <AInput v-model:value="model.name" placeholder="请输入话题名称" @pressEnter="search" />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="话题分类" name="category" class="m-0">
-              <ASelect
-                v-model:value="model.category"
-                placeholder="请选择话题分类"
-                :options="categoryOptions"
-                clearable
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="状态" name="status" class="m-0">
-              <ASelect
-                v-model:value="model.status"
-                placeholder="请选择状态"
-                :options="statusOptions"
-                clearable
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="是否热门" name="isHot" class="m-0">
-              <ASelect
-                v-model:value="model.isHot"
-                placeholder="请选择是否热门"
-                :options="hotOptions"
-                clearable
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="是否官方" name="isOfficial" class="m-0">
-              <ASelect
-                v-model:value="model.isOfficial"
-                placeholder="请选择是否官方"
-                :options="officialOptions"
-                clearable
-              />
-            </AFormItem>
-          </ACol>
-          <div class="flex-1">
-            <AFormItem class="m-0">
-              <div class="w-full flex-y-center justify-end gap-12px">
-                <AButton @click="reset">
-                  <template #icon>
-                    <icon-ic-round-refresh class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">重置</span>
-                </AButton>
-                <AButton type="primary" ghost @click="search">
-                  <template #icon>
-                    <icon-ic-round-search class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">搜索</span>
-                </AButton>
-              </div>
-            </AFormItem>
-          </div>
-        </ARow>
+      <AForm ref="formRef" class="search-form" layout="inline" :model="model">
+        <AFormItem label="话题名称" name="name">
+          <AInput
+            v-model:value="model.name"
+            class="search-control"
+            placeholder="请输入话题名称"
+            @pressEnter="search"
+          />
+        </AFormItem>
+        <AFormItem label="话题分类" name="category">
+          <ASelect
+            v-model:value="model.category"
+            class="search-control"
+            placeholder="请选择话题分类"
+            :options="categoryOptions"
+            clearable
+          />
+        </AFormItem>
+        <AFormItem label="状态" name="status">
+          <ASelect
+            v-model:value="model.status"
+            class="search-control"
+            placeholder="请选择状态"
+            :options="statusOptions"
+            clearable
+          />
+        </AFormItem>
+        <AFormItem label="是否热门" name="isHot">
+          <ASelect
+            v-model:value="model.isHot"
+            class="search-control"
+            placeholder="请选择是否热门"
+            :options="hotOptions"
+            clearable
+          />
+        </AFormItem>
+        <AFormItem label="是否官方" name="isOfficial">
+          <ASelect
+            v-model:value="model.isOfficial"
+            class="search-control"
+            placeholder="请选择是否官方"
+            :options="officialOptions"
+            clearable
+          />
+        </AFormItem>
+        <AFormItem class="search-actions">
+          <AButton @click="reset">
+            <template #icon>
+              <icon-ic-round-refresh class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">重置</span>
+          </AButton>
+          <AButton type="primary" ghost @click="search">
+            <template #icon>
+              <icon-ic-round-search class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">搜索</span>
+          </AButton>
+        </AFormItem>
       </AForm>
     </div>
   </ACard>

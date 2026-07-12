@@ -3,11 +3,9 @@ import { ref } from 'vue';
 import {
   Button as AButton,
   Card as ACard,
-  Col as ACol,
   Form as AForm,
   FormItem as AFormItem,
   Input as AInput,
-  Row as ARow,
   Select as ASelect
 } from 'ant-design-vue';
 
@@ -89,88 +87,71 @@ function handleReset() {
     </template>
 
     <div v-show="!collapsed">
-      <AForm
-        :model="modelValue"
-        :label-col="{
-          span: 5,
-          md: 7
-        }"
-      >
-        <ARow :gutter="[16, 16]" wrap>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="操作人员" name="operName" class="m-0">
-              <AInput
-                :value="modelValue?.operName || ''"
-                placeholder="请输入操作人员"
-                allow-clear
-                @update:value="updateField('operName', $event)"
-                @press-enter="handleSearch"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="请求地址" name="requestUrl" class="m-0">
-              <AInput
-                :value="modelValue?.requestUrl || ''"
-                placeholder="请输入请求地址"
-                allow-clear
-                @update:value="updateField('requestUrl', $event)"
-                @press-enter="handleSearch"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="请求方式" name="requestMethod" class="m-0">
-              <ASelect
-                :value="modelValue?.requestMethod || undefined"
-                placeholder="请选择请求方式"
-                :options="methodOptions"
-                allow-clear
-                @update:value="updateField('requestMethod', $event)"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="请求状态" name="status" class="m-0">
-              <ASelect
-                :value="modelValue?.status ?? undefined"
-                placeholder="请选择状态"
-                :options="statusOptions"
-                allow-clear
-                @update:value="updateField('status', $event)"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem label="操作IP" name="operIp" class="m-0">
-              <AInput
-                :value="modelValue?.operIp || ''"
-                placeholder="请输入操作IP"
-                allow-clear
-                @update:value="updateField('operIp', $event)"
-                @press-enter="handleSearch"
-              />
-            </AFormItem>
-          </ACol>
-          <div class="flex-1">
-            <AFormItem class="m-0">
-              <div class="w-full flex-y-center justify-end gap-12px">
-                <AButton @click="handleReset">
-                  <template #icon>
-                    <icon-ic-round-refresh class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">重置</span>
-                </AButton>
-                <AButton type="primary" ghost @click="handleSearch">
-                  <template #icon>
-                    <icon-ic-round-search class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">搜索</span>
-                </AButton>
-              </div>
-            </AFormItem>
-          </div>
-        </ARow>
+      <AForm class="search-form" layout="inline" :model="modelValue">
+        <AFormItem label="操作人员" name="operName">
+          <AInput
+            :value="modelValue?.operName || ''"
+            class="search-control"
+            placeholder="请输入操作人员"
+            allow-clear
+            @update:value="updateField('operName', $event)"
+            @press-enter="handleSearch"
+          />
+        </AFormItem>
+        <AFormItem label="请求地址" name="requestUrl">
+          <AInput
+            :value="modelValue?.requestUrl || ''"
+            class="search-control"
+            placeholder="请输入请求地址"
+            allow-clear
+            @update:value="updateField('requestUrl', $event)"
+            @press-enter="handleSearch"
+          />
+        </AFormItem>
+        <AFormItem label="请求方式" name="requestMethod">
+          <ASelect
+            :value="modelValue?.requestMethod || undefined"
+            class="search-control"
+            placeholder="请选择请求方式"
+            :options="methodOptions"
+            allow-clear
+            @update:value="updateField('requestMethod', $event)"
+          />
+        </AFormItem>
+        <AFormItem label="请求状态" name="status">
+          <ASelect
+            :value="modelValue?.status ?? undefined"
+            class="search-control"
+            placeholder="请选择状态"
+            :options="statusOptions"
+            allow-clear
+            @update:value="updateField('status', $event)"
+          />
+        </AFormItem>
+        <AFormItem label="操作IP" name="operIp">
+          <AInput
+            :value="modelValue?.operIp || ''"
+            class="search-control"
+            placeholder="请输入操作IP"
+            allow-clear
+            @update:value="updateField('operIp', $event)"
+            @press-enter="handleSearch"
+          />
+        </AFormItem>
+        <AFormItem class="search-actions">
+          <AButton @click="handleReset">
+            <template #icon>
+              <icon-ic-round-refresh class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">重置</span>
+          </AButton>
+          <AButton type="primary" ghost @click="handleSearch">
+            <template #icon>
+              <icon-ic-round-search class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">搜索</span>
+          </AButton>
+        </AFormItem>
       </AForm>
     </div>
   </ACard>

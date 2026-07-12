@@ -3,26 +3,78 @@
 
  Source Server         : localhost
  Source Server Type    : MySQL
- Source Server Version : 80032 (8.0.32)
+ Source Server Version : 80012 (8.0.12)
  Source Host           : localhost:3306
- Source Schema         : chaoyou
+ Source Schema         : mars
 
  Target Server Type    : MySQL
- Target Server Version : 80032 (8.0.32)
+ Target Server Version : 80012 (8.0.12)
  File Encoding         : 65001
 
- Date: 26/07/2025 17:04:08
+ Date: 12/07/2026 20:40:41
 */
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- ----------------------------
+-- Table structure for sys_api_log
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_api_log`;
+CREATE TABLE `sys_api_log`  (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `trace_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '链路ID',
+  `request_method` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请求方式',
+  `request_url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请求地址',
+  `class_method` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '处理方法',
+  `oper_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作人员',
+  `oper_ip` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作IP',
+  `oper_location` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作地点',
+  `browser` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '浏览器',
+  `os` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作系统',
+  `request_params` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '请求参数',
+  `response_body` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '响应结果',
+  `response_code` int(11) NULL DEFAULT NULL COMMENT 'HTTP状态码',
+  `status` tinyint(4) NULL DEFAULT 0 COMMENT '状态：0正常 1异常',
+  `error_msg` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '错误信息',
+  `cost_time` bigint(20) NULL DEFAULT NULL COMMENT '耗时(ms)',
+  `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_api_log_create_time`(`create_time` ASC) USING BTREE,
+  INDEX `idx_api_log_oper_name`(`oper_name` ASC) USING BTREE,
+  INDEX `idx_api_log_request_url`(`request_url`(191) ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 21 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '接口请求日志' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of sys_api_log
+-- ----------------------------
+INSERT INTO `sys_api_log` VALUES (1, 'f40e506f09314a63921843caa1f45aa4', 'GET', '/api/route/getConstantRoutes', 'com.mars.admin.modules.base.controller.RouteController.getConstantRoutes()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":401,\"message\":\"Token无效\",\"data\":null,\"timestamp\":1782639510591,\"error\":true,\"success\":false}', 200, 0, NULL, 468, '2026-06-28 17:38:30');
+INSERT INTO `sys_api_log` VALUES (2, 'e7403fc637bb41aab44c13c341394750', 'GET', '/api/auth/userinfo', 'com.mars.admin.modules.auth.AuthController.getUserInfo()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":400,\"message\":\"用户未登录\",\"data\":null,\"timestamp\":1782639510683,\"error\":true,\"success\":false}', 200, 0, NULL, 10, '2026-06-28 17:38:30');
+INSERT INTO `sys_api_log` VALUES (3, 'cfb0578faa664da48fd26e8d9b804b66', 'POST', '/api/auth/login', 'com.mars.admin.modules.auth.AuthController.login()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '{\"username\":\"admin\",\"password\":\"***\"}', '{\"code\":200,\"message\":\"登录成功\",\"data\":{\"token\":\"97af912b-1d35-406c-aa7d-a356e0edb24e\",\"tokenType\":\"Bearer\",\"expiresIn\":2592000,\"loginType\":\"pc\",\"userInfo\":null,\"sysUserInfo\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2026-06-28 17:38:34\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"username\":\"admin\",\"nickname\":\"超级管理员\",\"realName\":\"系统管理员\",\"email\":\"admin@mars.com\",\"phone\":\"184****8369\",\"openId\":null,\"avatar\":\"http://150.158.49.140:9000/test/upload/2025/07/08/6a6007c5eea44aca847344b0ea689c36.jpg\",\"gender\":0,\"birthday\":\"2025-07-03\",\"status\":1,\"userType\":1,\"loginCount\":127,\"lastLoginTime\":\"2026-06-28 17:38:34\",\"lastLoginIp\":\"0:0:0:0:0:0:0:1\",\"passwordUpdateTime\":\"2025-07-04 11:19:05\",\"remark\":\"系统默认超级管理员\",\"roles\":null,\"depts\":null,\"posts\":null,\"roleIds\":null,\"deptIds\":null,\"postIds\":null,\"routes\":null},\"extraInfo\":{\"loginTime\":\"2026-06-28T17:38:34.8655516\",\"clientType\":\"PC\"}},\"timestamp\":1782639514865,\"error\":false,\"success\":true}', 200, 0, NULL, 208, '2026-06-28 17:38:34');
+INSERT INTO `sys_api_log` VALUES (4, '572c1845f8ae4354ac92ddb2898bd4c2', 'GET', '/api/auth/userinfo', 'com.mars.admin.modules.auth.AuthController.getUserInfo()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"获取用户信息成功\",\"data\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2026-06-28 17:38:34\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"username\":\"admin\",\"nickname\":\"超级管理员\",\"realName\":\"系统管理员\",\"email\":\"admin@mars.com\",\"phone\":\"184****8369\",\"openId\":null,\"avatar\":\"http://150.158.49.140:9000/test/upload/2025/07/08/6a6007c5eea44aca847344b0ea689c36.jpg\",\"gender\":0,\"birthday\":\"2025-07-03\",\"status\":1,\"userType\":1,\"loginCount\":127,\"lastLoginTime\":\"2026-06-28 17:38:35\",\"lastLoginIp\":\"0:0:0:0:0:0:0:1\",\"passwordUpdateTime\":\"2025-07-04 11:19:05\",\"remark\":\"系统默认超级管理员\",\"roles\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-07-08 11:33:30\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"roleName\":\"超级管理员\",\"roleCode\":\"SUPER_ADMIN\",\"roleKey\":\"admin\",\"roleSort\":1,\"dataScope\":1,\"menuCheckStrictly\":1,\"deptCheckStrictly\":1,\"status\":1,\"isSystem\":1,\"description\":\"超级管理员\",\"remark\":\"\",\"menus\":null,\"depts\":null,\"menuIds\":null,\"deptIds\":null}],\"depts\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-28 23:29:14\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":100,\"parentId\":0,\"ancestors\":\"0\",\"deptName\":\"总公司\",\"deptCode\":\"HEAD_OFFICE\",\"orderNum\":0,\"leader\":\"admin\",\"phone\":\"18483678969\",\"email\":\"123@qq.com\",\"status\":1,\"isSystem\":1,\"remark\":\"1212111\",\"children\":null,\"parentName\":null}],\"posts\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"postCode\":\"CEO\",\"postName\":\"董事长\",\"postSort\":1,\"status\":1,\"isSystem\":1,\"remark\":null}],\"roleIds\":[1],\"deptIds\":[100],\"postIds\":[1],\"routes\":[{\"path\":\"/home\",\"component\":\"layout.base$view.home\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.home\",\"roles\":[\"R_ADMIN\"],\"icon\":\"ic:baseline-home\",\"title\":\"首页\",\"order\":0},\"name\":\"home\"},{\"path\":\"/manage\",\"component\":\"layout.base\",\"children\":[{\"path\":\"/manage/dict\",\"component\":\"view.manage_dict\",\"meta\":{\"hideInMenu\":false,\"ke...', 200, 0, NULL, 112, '2026-06-28 17:38:35');
+INSERT INTO `sys_api_log` VALUES (5, 'ea08826b49384ece9b08838fa4ded735', 'GET', '/api/route/getConstantRoutes', 'com.mars.admin.modules.base.controller.RouteController.getConstantRoutes()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"操作成功\",\"data\":[],\"timestamp\":1782639515027,\"error\":false,\"success\":true}', 200, 0, NULL, 4, '2026-06-28 17:38:35');
+INSERT INTO `sys_api_log` VALUES (6, '0cd64a09d41e472e9578ed1efebfee66', 'GET', '/api/route/getUserRoutes', 'com.mars.admin.modules.base.controller.RouteController.getUserRoutes()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"操作成功\",\"data\":{\"routes\":[{\"path\":\"/home\",\"component\":\"layout.base$view.home\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.home\",\"roles\":[],\"icon\":\"ic:baseline-home\",\"title\":\"首页\",\"order\":0},\"name\":\"home\",\"isFrame\":false},{\"path\":\"/manage\",\"component\":\"layout.base\",\"children\":[{\"path\":\"/manage/dict\",\"component\":\"view.manage_dict\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage_dict\",\"roles\":[\"SUPER_ADMIN\"],\"icon\":\"carbon:data-base\",\"title\":\"字典管理\",\"order\":6},\"name\":\"manage_dict\",\"isFrame\":false},{\"path\":\"/manage/config\",\"component\":\"view.manage_config\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage_config\",\"roles\":[\"SUPER_ADMIN\"],\"icon\":\"carbon:settings\",\"title\":\"参数设置\",\"order\":7},\"name\":\"manage_config\",\"isFrame\":false}],\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage\",\"roles\":[],\"icon\":\"hugeicons:ai-setting\",\"title\":\"系统管理\",\"order\":1},\"name\":\"manage\",\"isFrame\":false},{\"path\":\"/monitor\",\"component\":\"layout.base\",\"children\":[{\"path\":\"http://localhost:8080/api/druid/index.html\",\"component\":\"layout.base$view.mysqlconn\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.mysqlconn\",\"roles\":[],\"icon\":\"ic:outline-monitor-heart\",\"title\":\"连接监控\",\"order\":0},\"name\":\"mysqlconn\",\"isFrame\":true,\"originalUrl\":\"http://localhost:8080/api/druid/index.html\"},{\"path\":\"http://localhost:8080/api/doc.html\",\"component\":\"layout.base$view.apidoc\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.apidoc\",\"roles\":[],\"icon\":\"mingcute:doc-line\",\"title\":\"接口文档\",\"order\":0},\"name\":\"apidoc\",\"isFrame\":true,\"originalUrl\":\"http://localhost:8080/api/doc.html\"},{\"path\":\"/manage/system-monitor\",\"component\":\"view.manage_system-monitor\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage_system-monitor\",\"roles\":[\"SUPER_ADMIN\"],\"icon\":\"pepicons-pencil:monitor\",\"title\":\"系统监控\",\"order\":1},\"name\":\"manage_system-monitor\",\"isFrame\":false},{\"path\":\"/manage/cache-monitor\",\"component...', 200, 0, NULL, 21, '2026-06-28 17:38:35');
+INSERT INTO `sys_api_log` VALUES (7, 'dd78b974c5c741eab96d89e3b3ba1dc0', 'GET', '/api/system/dict/tree', 'com.mars.admin.modules.system.controller.SysDictController.getDictTree()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"操作成功\",\"data\":[{\"data\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"dictName\":\"用户性别\",\"dictType\":\"sys_user_sex\",\"status\":1,\"remark\":\"用户性别列表\",\"dictDataList\":null},\"children\":[{\"data\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"dictSort\":1,\"dictLabel\":\"男\",\"dictValue\":\"0\",\"dictType\":\"sys_user_sex\",\"cssClass\":\"\",\"listClass\":\"\",\"isDefault\":\"Y\",\"status\":1,\"remark\":\"性别男\"},\"title\":\"男\",\"nodeType\":\"dictData\",\"isLeaf\":true,\"key\":\"data-1\"},{\"data\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":2,\"dictSort\":2,\"dictLabel\":\"女\",\"dictValue\":\"1\",\"dictType\":\"sys_user_sex\",\"cssClass\":\"\",\"listClass\":\"\",\"isDefault\":\"N\",\"status\":1,\"remark\":\"性别女\"},\"title\":\"女\",\"nodeType\":\"dictData\",\"isLeaf\":true,\"key\":\"data-2\"},{\"data\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":3,\"dictSort\":3,\"dictLabel\":\"未知\",\"dictValue\":\"2\",\"dictType\":\"sys_user_sex\",\"cssClass\":\"\",\"listClass\":\"\",\"isDefault\":\"N\",\"status\":1,\"remark\":\"性别未知\"},\"title\":\"未知\",\"nodeType\":\"dictData\",\"isLeaf\":true,\"key\":\"data-3\"}],\"title\":\"用户性别\",\"nodeType\":\"dictType\",\"isLeaf\":false,\"key\":\"type-1\"},{\"data\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":2,\"dictName\":\"菜单状态\",\"dictType\":\"sys_show_hide\",\"status\":1,\"remark\":\"菜单状态列表\",\"dictDataList\":null},\"children\":[{\"data\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":4,\"dictSort\":1,\"dictLabel\":\"显示\",\"dictValue\":\"0\",\"dictType\":\"sys_show_hide\",\"cssClass\":\"\",\"listClass\":\"primary\",\"isDefault\":\"Y\",\"status\":1,\"remark\":\"显示菜单\"},\"title\":\"显示\",\"nodeType...', 200, 0, NULL, 119, '2026-06-28 17:38:50');
+INSERT INTO `sys_api_log` VALUES (8, '0b05c25a88cc47659f58648c0453baf1', 'GET', '/api/route/getConstantRoutes', 'com.mars.admin.modules.base.controller.RouteController.getConstantRoutes()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"操作成功\",\"data\":[],\"timestamp\":1782639532850,\"error\":false,\"success\":true}', 200, 0, NULL, 8, '2026-06-28 17:38:52');
+INSERT INTO `sys_api_log` VALUES (9, 'e57ef71460b143fb9597c353a060424c', 'GET', '/api/auth/userinfo', 'com.mars.admin.modules.auth.AuthController.getUserInfo()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"获取用户信息成功\",\"data\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2026-06-28 17:38:34\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"username\":\"admin\",\"nickname\":\"超级管理员\",\"realName\":\"系统管理员\",\"email\":\"admin@mars.com\",\"phone\":\"184****8369\",\"openId\":null,\"avatar\":\"http://150.158.49.140:9000/test/upload/2025/07/08/6a6007c5eea44aca847344b0ea689c36.jpg\",\"gender\":0,\"birthday\":\"2025-07-03\",\"status\":1,\"userType\":1,\"loginCount\":127,\"lastLoginTime\":\"2026-06-28 17:38:35\",\"lastLoginIp\":\"0:0:0:0:0:0:0:1\",\"passwordUpdateTime\":\"2025-07-04 11:19:05\",\"remark\":\"系统默认超级管理员\",\"roles\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-07-08 11:33:30\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"roleName\":\"超级管理员\",\"roleCode\":\"SUPER_ADMIN\",\"roleKey\":\"admin\",\"roleSort\":1,\"dataScope\":1,\"menuCheckStrictly\":1,\"deptCheckStrictly\":1,\"status\":1,\"isSystem\":1,\"description\":\"超级管理员\",\"remark\":\"\",\"menus\":null,\"depts\":null,\"menuIds\":null,\"deptIds\":null}],\"depts\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-28 23:29:14\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":100,\"parentId\":0,\"ancestors\":\"0\",\"deptName\":\"总公司\",\"deptCode\":\"HEAD_OFFICE\",\"orderNum\":0,\"leader\":\"admin\",\"phone\":\"18483678969\",\"email\":\"123@qq.com\",\"status\":1,\"isSystem\":1,\"remark\":\"1212111\",\"children\":null,\"parentName\":null}],\"posts\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"postCode\":\"CEO\",\"postName\":\"董事长\",\"postSort\":1,\"status\":1,\"isSystem\":1,\"remark\":null}],\"roleIds\":[1],\"deptIds\":[100],\"postIds\":[1],\"routes\":[{\"path\":\"/home\",\"component\":\"layout.base$view.home\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.home\",\"roles\":[\"R_ADMIN\"],\"icon\":\"ic:baseline-home\",\"title\":\"首页\",\"order\":0},\"name\":\"home\"},{\"path\":\"/manage\",\"component\":\"layout.base\",\"children\":[{\"path\":\"/manage/dict\",\"component\":\"view.manage_dict\",\"meta\":{\"hideInMenu\":false,\"ke...', 200, 0, NULL, 57, '2026-06-28 17:38:52');
+INSERT INTO `sys_api_log` VALUES (10, '689b4d94456c470b9fea9c7004480629', 'GET', '/api/route/getUserRoutes', 'com.mars.admin.modules.base.controller.RouteController.getUserRoutes()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"操作成功\",\"data\":{\"routes\":[{\"path\":\"/home\",\"component\":\"layout.base$view.home\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.home\",\"roles\":[],\"icon\":\"ic:baseline-home\",\"title\":\"首页\",\"order\":0},\"name\":\"home\",\"isFrame\":false},{\"path\":\"/manage\",\"component\":\"layout.base\",\"children\":[{\"path\":\"/manage/dict\",\"component\":\"view.manage_dict\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage_dict\",\"roles\":[\"SUPER_ADMIN\"],\"icon\":\"carbon:data-base\",\"title\":\"字典管理\",\"order\":6},\"name\":\"manage_dict\",\"isFrame\":false},{\"path\":\"/manage/config\",\"component\":\"view.manage_config\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage_config\",\"roles\":[\"SUPER_ADMIN\"],\"icon\":\"carbon:settings\",\"title\":\"参数设置\",\"order\":7},\"name\":\"manage_config\",\"isFrame\":false}],\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage\",\"roles\":[],\"icon\":\"hugeicons:ai-setting\",\"title\":\"系统管理\",\"order\":1},\"name\":\"manage\",\"isFrame\":false},{\"path\":\"/monitor\",\"component\":\"layout.base\",\"children\":[{\"path\":\"http://localhost:8080/api/druid/index.html\",\"component\":\"layout.base$view.mysqlconn\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.mysqlconn\",\"roles\":[],\"icon\":\"ic:outline-monitor-heart\",\"title\":\"连接监控\",\"order\":0},\"name\":\"mysqlconn\",\"isFrame\":true,\"originalUrl\":\"http://localhost:8080/api/druid/index.html\"},{\"path\":\"http://localhost:8080/api/doc.html\",\"component\":\"layout.base$view.apidoc\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.apidoc\",\"roles\":[],\"icon\":\"mingcute:doc-line\",\"title\":\"接口文档\",\"order\":0},\"name\":\"apidoc\",\"isFrame\":true,\"originalUrl\":\"http://localhost:8080/api/doc.html\"},{\"path\":\"/manage/system-monitor\",\"component\":\"view.manage_system-monitor\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage_system-monitor\",\"roles\":[\"SUPER_ADMIN\"],\"icon\":\"pepicons-pencil:monitor\",\"title\":\"系统监控\",\"order\":1},\"name\":\"manage_system-monitor\",\"isFrame\":false},{\"path\":\"/manage/cache-monitor\",\"component...', 200, 0, NULL, 11, '2026-06-28 17:38:52');
+INSERT INTO `sys_api_log` VALUES (11, '31503a32c2194e629a93c3f7d85d1b48', 'GET', '/api/system/dept/tree', 'com.mars.admin.modules.system.controller.SysDeptController.tree()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"操作成功\",\"data\":[{\"deptName\":\"总公司\",\"leader\":\"admin\",\"orderNum\":0,\"pId\":0,\"updateTime\":\"2025-06-28T23:29:14\",\"remark\":\"1212111\",\"label\":\"总公司\",\"parentId\":0,\"isSystem\":1,\"createBy\":1,\"phone\":\"18483678969\",\"createTime\":\"2025-06-25T16:34:16\",\"updateBy\":1,\"children\":[{\"deptName\":\"技术部\",\"leader\":\"admin\",\"orderNum\":1,\"pId\":100,\"updateTime\":\"2025-06-28T22:10:01\",\"remark\":null,\"label\":\"技术部\",\"parentId\":100,\"isSystem\":1,\"createBy\":1,\"phone\":\"18483678969\",\"createTime\":\"2025-06-25T16:34:16\",\"updateBy\":null,\"id\":101,\"deptCode\":\"TECH_DEPT\",\"email\":\"123@qq.com\",\"status\":1},{\"deptName\":\"运营部\",\"leader\":\"admin\",\"orderNum\":2,\"pId\":100,\"updateTime\":\"2025-06-28T22:10:01\",\"remark\":null,\"label\":\"运营部\",\"parentId\":100,\"isSystem\":1,\"createBy\":1,\"phone\":\"18483678969\",\"createTime\":\"2025-06-25T16:34:16\",\"updateBy\":null,\"id\":102,\"deptCode\":\"OPERATION_DEPT\",\"email\":\"123@qq.com\",\"status\":1}],\"id\":100,\"deptCode\":\"HEAD_OFFICE\",\"email\":\"123@qq.com\",\"status\":1}],\"timestamp\":1782639536770,\"error\":false,\"success\":true}', 200, 0, NULL, 12, '2026-06-28 17:38:56');
+INSERT INTO `sys_api_log` VALUES (12, '042b9f118c604a0b911c7e8d08eee46f', 'GET', '/api/system/post/pageList?current=1&size=10', 'com.mars.admin.modules.system.controller.SysPostController.pageList()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', 'org.apache.catalina.util.ParameterMap@3a6164d1', '{\"code\":200,\"message\":\"操作成功\",\"data\":{\"records\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"postCode\":\"CEO\",\"postName\":\"董事长\",\"postSort\":1,\"status\":1,\"isSystem\":1,\"remark\":null},{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":2,\"postCode\":\"CTO\",\"postName\":\"技术总监\",\"postSort\":2,\"status\":1,\"isSystem\":1,\"remark\":null},{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":3,\"postCode\":\"DEV\",\"postName\":\"开发工程师\",\"postSort\":3,\"status\":1,\"isSystem\":1,\"remark\":null},{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":4,\"postCode\":\"TEST\",\"postName\":\"测试工程师\",\"postSort\":4,\"status\":1,\"isSystem\":1,\"remark\":null}],\"pageNumber\":1,\"pageSize\":10,\"totalPage\":1,\"totalRow\":4},\"timestamp\":1782639537027,\"error\":false,\"success\":true}', 200, 0, NULL, 28, '2026-06-28 17:38:57');
+INSERT INTO `sys_api_log` VALUES (13, '57e984514e9947d198ef2e63eca1f831', 'GET', '/api/system/logininfor/pageList?current=1&size=10&userName=&ipaddr=&status=&loginLocation=', 'com.mars.admin.modules.system.controller.SysLoginInfoController.pageList()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', 'org.apache.catalina.util.ParameterMap@3432546', '{\"code\":200,\"message\":\"操作成功\",\"data\":{\"records\":[{\"id\":154,\"userName\":\"admin\",\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"browser\":\"Google Chrome\",\"os\":\"Windows 10\",\"status\":\"1\",\"msg\":\"PC端登录成功\",\"loginTime\":\"2026-06-28 17:38:34\"},{\"id\":153,\"userName\":\"admin\",\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"browser\":\"Google Chrome\",\"os\":\"Windows 10\",\"status\":\"1\",\"msg\":\"PC端登录成功\",\"loginTime\":\"2026-06-19 09:43:33\"},{\"id\":152,\"userName\":\"admin\",\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"browser\":\"Google Chrome\",\"os\":\"Windows 10\",\"status\":\"1\",\"msg\":\"PC端登录成功\",\"loginTime\":\"2026-06-19 09:29:22\"},{\"id\":151,\"userName\":\"admin\",\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"browser\":\"Google Chrome\",\"os\":\"Windows 10\",\"status\":\"1\",\"msg\":\"PC端登录成功\",\"loginTime\":\"2026-06-19 09:28:13\"},{\"id\":150,\"userName\":\"admin\",\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"browser\":\"Google Chrome\",\"os\":\"Windows 10\",\"status\":\"1\",\"msg\":\"PC端登录成功\",\"loginTime\":\"2026-06-19 09:28:02\"},{\"id\":149,\"userName\":\"admin\",\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"browser\":\"Google Chrome\",\"os\":\"Windows 10\",\"status\":\"1\",\"msg\":\"PC端登录成功\",\"loginTime\":\"2026-06-19 09:27:56\"},{\"id\":148,\"userName\":\"admin\",\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"browser\":\"Google Chrome\",\"os\":\"Windows 10\",\"status\":\"1\",\"msg\":\"PC端登录成功\",\"loginTime\":\"2026-06-19 09:27:50\"},{\"id\":147,\"userName\":\"admin\",\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"browser\":\"Google Chrome\",\"os\":\"Windows 10\",\"status\":\"1\",\"msg\":\"PC端登录成功\",\"loginTime\":\"2026-06-19 09:27:49\"},{\"id\":146,\"userName\":\"admin\",\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"browser\":\"Google Chrome\",\"os\":\"Windows 10\",\"status\":\"1\",\"msg\":\"PC端登录成功\",\"loginTime\":\"2026-06-19 09:27:46\"},{\"id\":145,\"userName\":\"admin\",\"ipaddr\":\"127.0.0.1\",\"loginLocation\":\"内网IP\",\"browser\":\"Google Chrome\",\"os\":\"Windows 10\",\"status\":\"1\",\"msg\":\"PC端登录成功\",\"loginTime\":\"2026-06-19 09:27:44\"}],\"pageNumber\":1,\"pageSize\":10,\"totalPage\":16,\"totalRow\":154},\"timestamp\":1782639551588,\"error\":false,\"success\":true}', 200, 0, NULL, 18, '2026-06-28 17:39:11');
+INSERT INTO `sys_api_log` VALUES (14, '8266274e27524c949a1cb0cfe1d476ac', 'GET', '/api/system/menu/tree', 'com.mars.admin.modules.system.controller.SysMenuController.tree()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"操作成功\",\"data\":[{\"createTime\":\"2025-06-26 16:06:53\",\"updateTime\":\"2025-07-08 14:07:38\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":1016,\"parentId\":0,\"menuName\":\"首页\",\"menuCode\":\"HOME\",\"menuType\":\"C\",\"routeName\":\"home\",\"routePath\":\"/home\",\"component\":\"layout.base$view.home\",\"redirect\":null,\"queryParam\":null,\"isFrame\":1,\"isCache\":0,\"menuTypeFlag\":\"\",\"visible\":1,\"status\":1,\"perms\":null,\"icon\":\"ic:baseline-home\",\"orderNum\":0,\"isSystem\":1,\"remark\":null,\"children\":[],\"parentName\":null},{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-07-08 14:46:38\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"parentId\":0,\"menuName\":\"系统管理\",\"menuCode\":\"SYSTEM\",\"menuType\":\"M\",\"routeName\":\"manage\",\"routePath\":\"/manage\",\"component\":\"layout.base\",\"redirect\":null,\"queryParam\":null,\"isFrame\":1,\"isCache\":0,\"menuTypeFlag\":\"\",\"visible\":1,\"status\":1,\"perms\":\"\",\"icon\":\"hugeicons:ai-setting\",\"orderNum\":1,\"isSystem\":1,\"remark\":null,\"children\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-26 15:02:40\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":105,\"parentId\":1,\"menuName\":\"字典管理\",\"menuCode\":\"DICT_MANAGE\",\"menuType\":\"C\",\"routeName\":\"manage_dict\",\"routePath\":\"/manage/dict\",\"component\":\"view.manage_dict\",\"redirect\":null,\"queryParam\":null,\"isFrame\":1,\"isCache\":0,\"menuTypeFlag\":\"\",\"visible\":1,\"status\":1,\"perms\":\"system:dict:list\",\"icon\":\"dict\",\"orderNum\":6,\"isSystem\":1,\"remark\":null,\"children\":[],\"parentName\":null},{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-26 15:02:49\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":106,\"parentId\":1,\"menuName\":\"参数设置\",\"menuCode\":\"CONFIG_MANAGE\",\"menuType\":\"C\",\"routeName\":\"manage_config\",\"routePath\":\"/manage/config\",\"component\":\"view.manage_config\",\"redirect\":null,\"queryParam\":null,\"isFrame\":1,\"isCache\":0,\"menuTypeFlag\":\"\",\"visible\":1,\"status\":1,\"perms\":\"system:config:list\",\"icon\":\"edit\",\"orderNum\":7,\"isSystem\":1,\"remark\":null,\"children\":[...', 200, 0, NULL, 19, '2026-06-28 17:39:15');
+INSERT INTO `sys_api_log` VALUES (15, '1f129d242fa94057bd00874b78d8a940', 'GET', '/api/route/getConstantRoutes', 'com.mars.admin.modules.base.controller.RouteController.getConstantRoutes()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":401,\"message\":\"Token无效\",\"data\":null,\"timestamp\":1783859783008,\"error\":true,\"success\":false}', 200, 0, NULL, 429, '2026-07-12 20:36:23');
+INSERT INTO `sys_api_log` VALUES (16, '1a9b15dc23094f4b950f66eac1906079', 'GET', '/api/auth/userinfo', 'com.mars.admin.modules.auth.AuthController.getUserInfo()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":400,\"message\":\"用户未登录\",\"data\":null,\"timestamp\":1783859783082,\"error\":true,\"success\":false}', 200, 0, NULL, 10, '2026-07-12 20:36:23');
+INSERT INTO `sys_api_log` VALUES (17, '1f190fcfb73e4261a223835f157cbac1', 'POST', '/api/auth/login', 'com.mars.admin.modules.auth.AuthController.login()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '{\"username\":\"admin\",\"password\":\"***\"}', '{\"code\":200,\"message\":\"登录成功\",\"data\":{\"token\":\"6d1e05e2-8bd0-45c0-b49d-3396b82e3757\",\"tokenType\":\"Bearer\",\"expiresIn\":2592000,\"loginType\":\"pc\",\"userInfo\":null,\"sysUserInfo\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2026-07-12 20:36:25\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"username\":\"admin\",\"nickname\":\"超级管理员\",\"realName\":\"系统管理员\",\"email\":\"admin@mars.com\",\"phone\":\"184****8369\",\"openId\":null,\"avatar\":\"http://150.158.49.140:9000/test/upload/2025/07/08/6a6007c5eea44aca847344b0ea689c36.jpg\",\"gender\":0,\"birthday\":\"2025-07-03\",\"status\":1,\"userType\":1,\"loginCount\":127,\"lastLoginTime\":\"2026-07-12 20:36:25\",\"lastLoginIp\":\"0:0:0:0:0:0:0:1\",\"passwordUpdateTime\":\"2025-07-04 11:19:05\",\"remark\":\"系统默认超级管理员\",\"roles\":null,\"depts\":null,\"posts\":null,\"roleIds\":null,\"deptIds\":null,\"postIds\":null,\"routes\":null},\"extraInfo\":{\"loginTime\":\"2026-07-12T20:36:25.4660324\",\"clientType\":\"PC\"}},\"timestamp\":1783859785466,\"error\":false,\"success\":true}', 200, 0, NULL, 218, '2026-07-12 20:36:25');
+INSERT INTO `sys_api_log` VALUES (18, 'b9d8341daff6493ca572e37f209b84c7', 'GET', '/api/auth/userinfo', 'com.mars.admin.modules.auth.AuthController.getUserInfo()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"获取用户信息成功\",\"data\":{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2026-07-12 20:36:25\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"username\":\"admin\",\"nickname\":\"超级管理员\",\"realName\":\"系统管理员\",\"email\":\"admin@mars.com\",\"phone\":\"184****8369\",\"openId\":null,\"avatar\":\"http://150.158.49.140:9000/test/upload/2025/07/08/6a6007c5eea44aca847344b0ea689c36.jpg\",\"gender\":0,\"birthday\":\"2025-07-03\",\"status\":1,\"userType\":1,\"loginCount\":127,\"lastLoginTime\":\"2026-07-12 20:36:25\",\"lastLoginIp\":\"0:0:0:0:0:0:0:1\",\"passwordUpdateTime\":\"2025-07-04 11:19:05\",\"remark\":\"系统默认超级管理员\",\"roles\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-07-08 11:33:30\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"roleName\":\"超级管理员\",\"roleCode\":\"SUPER_ADMIN\",\"roleKey\":\"admin\",\"roleSort\":1,\"dataScope\":1,\"menuCheckStrictly\":1,\"deptCheckStrictly\":1,\"status\":1,\"isSystem\":1,\"description\":\"超级管理员\",\"remark\":\"\",\"menus\":null,\"depts\":null,\"menuIds\":null,\"deptIds\":null}],\"depts\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-28 23:29:14\",\"createBy\":1,\"updateBy\":1,\"isDeleted\":0,\"deleteTime\":null,\"id\":100,\"parentId\":0,\"ancestors\":\"0\",\"deptName\":\"总公司\",\"deptCode\":\"HEAD_OFFICE\",\"orderNum\":0,\"leader\":\"admin\",\"phone\":\"18483678969\",\"email\":\"123@qq.com\",\"status\":1,\"isSystem\":1,\"remark\":\"1212111\",\"children\":null,\"parentName\":null}],\"posts\":[{\"createTime\":\"2025-06-25 16:34:16\",\"updateTime\":\"2025-06-25 16:34:16\",\"createBy\":1,\"updateBy\":null,\"isDeleted\":0,\"deleteTime\":null,\"id\":1,\"postCode\":\"CEO\",\"postName\":\"董事长\",\"postSort\":1,\"status\":1,\"isSystem\":1,\"remark\":null}],\"roleIds\":[1],\"deptIds\":[100],\"postIds\":[1],\"routes\":[{\"path\":\"/home\",\"component\":\"layout.base$view.home\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.home\",\"roles\":[\"R_ADMIN\"],\"icon\":\"ic:baseline-home\",\"title\":\"首页\",\"order\":0},\"name\":\"home\"},{\"path\":\"/manage\",\"component\":\"layout.base\",\"children\":[{\"path\":\"/manage/dict\",\"component\":\"view.manage_dict\",\"meta\":{\"hideInMenu\":false,\"ke...', 200, 0, NULL, 202, '2026-07-12 20:36:25');
+INSERT INTO `sys_api_log` VALUES (19, 'ce5ef8bbaacd49b293895fc465d69eae', 'GET', '/api/route/getConstantRoutes', 'com.mars.admin.modules.base.controller.RouteController.getConstantRoutes()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"操作成功\",\"data\":[],\"timestamp\":1783859785699,\"error\":false,\"success\":true}', 200, 0, NULL, 3, '2026-07-12 20:36:25');
+INSERT INTO `sys_api_log` VALUES (20, 'b365027ae6e54c0486776526e01a628d', 'GET', '/api/route/getUserRoutes', 'com.mars.admin.modules.base.controller.RouteController.getUserRoutes()', NULL, '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '', '{\"code\":200,\"message\":\"操作成功\",\"data\":{\"routes\":[{\"path\":\"/home\",\"component\":\"layout.base$view.home\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.home\",\"roles\":[],\"icon\":\"ic:baseline-home\",\"title\":\"首页\",\"order\":0},\"name\":\"home\",\"isFrame\":false},{\"path\":\"/manage\",\"component\":\"layout.base\",\"children\":[{\"path\":\"/manage/dict\",\"component\":\"view.manage_dict\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage_dict\",\"roles\":[\"SUPER_ADMIN\"],\"icon\":\"carbon:data-base\",\"title\":\"字典管理\",\"order\":6},\"name\":\"manage_dict\",\"isFrame\":false},{\"path\":\"/manage/config\",\"component\":\"view.manage_config\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage_config\",\"roles\":[\"SUPER_ADMIN\"],\"icon\":\"carbon:settings\",\"title\":\"参数设置\",\"order\":7},\"name\":\"manage_config\",\"isFrame\":false}],\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage\",\"roles\":[],\"icon\":\"hugeicons:ai-setting\",\"title\":\"系统管理\",\"order\":1},\"name\":\"manage\",\"isFrame\":false},{\"path\":\"/monitor\",\"component\":\"layout.base\",\"children\":[{\"path\":\"http://localhost:8080/api/druid/index.html\",\"component\":\"layout.base$view.mysqlconn\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.mysqlconn\",\"roles\":[],\"icon\":\"ic:outline-monitor-heart\",\"title\":\"连接监控\",\"order\":0},\"name\":\"mysqlconn\",\"isFrame\":true,\"originalUrl\":\"http://localhost:8080/api/druid/index.html\"},{\"path\":\"http://localhost:8080/api/doc.html\",\"component\":\"layout.base$view.apidoc\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.apidoc\",\"roles\":[],\"icon\":\"mingcute:doc-line\",\"title\":\"接口文档\",\"order\":0},\"name\":\"apidoc\",\"isFrame\":true,\"originalUrl\":\"http://localhost:8080/api/doc.html\"},{\"path\":\"/manage/system-monitor\",\"component\":\"view.manage_system-monitor\",\"meta\":{\"hideInMenu\":false,\"keepAlive\":false,\"i18nKey\":\"route.manage_system-monitor\",\"roles\":[\"SUPER_ADMIN\"],\"icon\":\"pepicons-pencil:monitor\",\"title\":\"系统监控\",\"order\":1},\"name\":\"manage_system-monitor\",\"isFrame\":false},{\"path\":\"/manage/cache-monitor\",\"component...', 200, 0, NULL, 22, '2026-07-12 20:36:25');
+
+-- ----------------------------
 -- Table structure for sys_config
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_config`;
 CREATE TABLE `sys_config`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '参数主键',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '参数主键',
   `config_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '参数名称',
   `config_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '参数键名',
   `config_value` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '参数键值',
@@ -30,8 +82,8 @@ CREATE TABLE `sys_config`  (
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
-  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint(20) NULL DEFAULT NULL COMMENT '更新人',
   `is_deleted` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -48,16 +100,58 @@ INSERT INTO `sys_config` VALUES (2, '用户管理-账号初始密码', 'sys.user
 INSERT INTO `sys_config` VALUES (3, '主框架页-侧边栏主题', 'sys.index.sideTheme', 'theme-dark', 'Y', '深色主题theme-dark，浅色主题theme-light', '2025-06-25 16:34:16', '2025-06-25 16:34:16', 1, NULL, 0, NULL);
 
 -- ----------------------------
+-- Table structure for sys_job
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_job`;
+CREATE TABLE `sys_job`  (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '任务ID',
+  `job_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '任务名称',
+  `job_group` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'DEFAULT' COMMENT '任务组名',
+  `invoke_target` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调用目标字符串',
+  `cron_expression` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '' COMMENT 'cron执行表达式',
+  `misfire_policy` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '3' COMMENT '计划执行错误策略',
+  `concurrent` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '1' COMMENT '是否并发执行（0允许 1禁止）',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '1' COMMENT '状态（0正常 1暂停）',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
+  `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `is_deleted` tinyint NULL DEFAULT 0 COMMENT '是否删除',
+  `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '定时任务调度表' ROW_FORMAT = DYNAMIC;
+
+INSERT INTO `sys_job` VALUES (1, '系统默认（无参）', 'DEFAULT', 'marsTask.ryNoParams', '0/30 * * * * ?', '3', '1', '1', '有参示例：marsTask.ryParams(\'hello\')', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, NULL, 0, NULL);
+
+-- ----------------------------
+-- Table structure for sys_job_log
+-- ----------------------------
+DROP TABLE IF EXISTS `sys_job_log`;
+CREATE TABLE `sys_job_log`  (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '日志ID',
+  `job_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '任务名称',
+  `job_group` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '任务组名',
+  `invoke_target` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '调用目标字符串',
+  `job_message` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '日志信息',
+  `status` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '0' COMMENT '执行状态（0成功 1失败）',
+  `exception_info` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '异常信息',
+  `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_job_log_create_time`(`create_time` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '定时任务调度日志表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
 -- Table structure for sys_dept
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_dept`;
 CREATE TABLE `sys_dept`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '部门ID',
-  `parent_id` bigint NULL DEFAULT 0 COMMENT '父部门ID，0为根部门',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '部门ID',
+  `parent_id` bigint(20) NULL DEFAULT 0 COMMENT '父部门ID，0为根部门',
   `ancestors` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '' COMMENT '祖级列表',
   `dept_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '部门名称',
   `dept_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '部门编码',
-  `order_num` int NULL DEFAULT 0 COMMENT '显示顺序',
+  `order_num` int(11) NULL DEFAULT 0 COMMENT '显示顺序',
   `leader` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '负责人',
   `phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '联系电话',
   `email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '邮箱',
@@ -66,8 +160,8 @@ CREATE TABLE `sys_dept`  (
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
-  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint(20) NULL DEFAULT NULL COMMENT '更新人',
   `is_deleted` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -94,8 +188,8 @@ INSERT INTO `sys_dept` VALUES (108, 100, '0,100', '11', '2121233', 0, '12', '184
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_dict_data`;
 CREATE TABLE `sys_dict_data`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '字典编码',
-  `dict_sort` int NULL DEFAULT 0 COMMENT '字典排序',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典编码',
+  `dict_sort` int(11) NULL DEFAULT 0 COMMENT '字典排序',
   `dict_label` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典标签',
   `dict_value` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典键值',
   `dict_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典类型',
@@ -106,8 +200,8 @@ CREATE TABLE `sys_dict_data`  (
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
-  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint(20) NULL DEFAULT NULL COMMENT '更新人',
   `is_deleted` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -136,15 +230,15 @@ INSERT INTO `sys_dict_data` VALUES (10, 0, '1', '1', 'test', '', '', 'N', 1, '',
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_dict_type`;
 CREATE TABLE `sys_dict_type`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '字典主键',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '字典主键',
   `dict_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典名称',
   `dict_type` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '字典类型',
   `status` tinyint(1) NULL DEFAULT 1 COMMENT '状态：0-停用，1-正常',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
-  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint(20) NULL DEFAULT NULL COMMENT '更新人',
   `is_deleted` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -169,7 +263,7 @@ INSERT INTO `sys_dict_type` VALUES (7, '测试', 'test', 1, '', '2025-07-08 13:5
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_logininfor`;
 CREATE TABLE `sys_logininfor`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '访问ID',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '访问ID',
   `user_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '用户账号',
   `ipaddr` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '登录IP地址',
   `login_location` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '登录地点',
@@ -182,7 +276,7 @@ CREATE TABLE `sys_logininfor`  (
   INDEX `idx_user_name`(`user_name` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE,
   INDEX `idx_login_time`(`login_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 144 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '系统访问记录' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 156 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '系统访问记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_logininfor
@@ -330,14 +424,26 @@ INSERT INTO `sys_logininfor` VALUES (140, 'admin', '127.0.0.1', '内网IP', 'Goo
 INSERT INTO `sys_logininfor` VALUES (141, 'admin', '127.0.0.1', '内网IP', 'Microsoft Edge', 'Windows 10', '0', 'PC端登录成功', '2025-07-09 15:54:24');
 INSERT INTO `sys_logininfor` VALUES (142, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '0', 'PC端登录成功', '2025-07-09 15:54:30');
 INSERT INTO `sys_logininfor` VALUES (143, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '0', 'PC端登录成功', '2025-07-09 16:25:08');
+INSERT INTO `sys_logininfor` VALUES (144, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-19 09:16:21');
+INSERT INTO `sys_logininfor` VALUES (145, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-19 09:27:44');
+INSERT INTO `sys_logininfor` VALUES (146, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-19 09:27:46');
+INSERT INTO `sys_logininfor` VALUES (147, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-19 09:27:49');
+INSERT INTO `sys_logininfor` VALUES (148, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-19 09:27:50');
+INSERT INTO `sys_logininfor` VALUES (149, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-19 09:27:56');
+INSERT INTO `sys_logininfor` VALUES (150, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-19 09:28:02');
+INSERT INTO `sys_logininfor` VALUES (151, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-19 09:28:13');
+INSERT INTO `sys_logininfor` VALUES (152, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-19 09:29:22');
+INSERT INTO `sys_logininfor` VALUES (153, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-19 09:43:33');
+INSERT INTO `sys_logininfor` VALUES (154, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-06-28 17:38:34');
+INSERT INTO `sys_logininfor` VALUES (155, 'admin', '127.0.0.1', '内网IP', 'Google Chrome', 'Windows 10', '1', 'PC端登录成功', '2026-07-12 20:36:25');
 
 -- ----------------------------
 -- Table structure for sys_menu
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_menu`;
 CREATE TABLE `sys_menu`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
-  `parent_id` bigint NULL DEFAULT 0 COMMENT '父菜单ID，0为根菜单',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '菜单ID',
+  `parent_id` bigint(20) NULL DEFAULT 0 COMMENT '父菜单ID，0为根菜单',
   `menu_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '菜单名称',
   `menu_code` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '菜单编码',
   `menu_type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '菜单类型：M-目录，C-菜单，F-按钮',
@@ -353,13 +459,13 @@ CREATE TABLE `sys_menu`  (
   `status` tinyint(1) NULL DEFAULT 1 COMMENT '菜单状态：0-停用，1-正常',
   `perms` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '权限标识',
   `icon` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '菜单图标',
-  `order_num` int NULL DEFAULT 0 COMMENT '显示顺序',
+  `order_num` int(11) NULL DEFAULT 0 COMMENT '显示顺序',
   `is_system` tinyint(1) NULL DEFAULT 0 COMMENT '是否系统菜单：0-否，1-是(不可删除)',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
-  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint(20) NULL DEFAULT NULL COMMENT '更新人',
   `is_deleted` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -385,12 +491,18 @@ INSERT INTO `sys_menu` VALUES (103, 30306, '部门管理', 'DEPT_MANAGE', 'C', '
 INSERT INTO `sys_menu` VALUES (104, 30306, '岗位管理', 'POST_MANAGE', 'C', 'manage_post', '/manage/post', 'view.manage_post', NULL, NULL, 1, 0, '', 1, 1, 'system:post:list', 'post', 5, 1, NULL, '2025-06-25 16:34:16', '2025-07-03 15:46:58', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (105, 1, '字典管理', 'DICT_MANAGE', 'C', 'manage_dict', '/manage/dict', 'view.manage_dict', NULL, NULL, 1, 0, '', 1, 1, 'system:dict:list', 'dict', 6, 1, NULL, '2025-06-25 16:34:16', '2025-06-26 15:02:40', 1, NULL, 0, NULL);
 INSERT INTO `sys_menu` VALUES (106, 1, '参数设置', 'CONFIG_MANAGE', 'C', 'manage_config', '/manage/config', 'view.manage_config', NULL, NULL, 1, 0, '', 1, 1, 'system:config:list', 'edit', 7, 1, NULL, '2025-06-25 16:34:16', '2025-06-26 15:02:49', 1, NULL, 0, NULL);
+INSERT INTO `sys_menu` VALUES (110, 1, '定时任务', 'JOB_MANAGE', 'C', 'manage_job', '/manage/job', 'view.manage_job', NULL, NULL, 1, 0, '', 1, 1, 'system:job:list', 'mdi:clock-outline', 8, 1, '定时任务菜单', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
+INSERT INTO `sys_menu` VALUES (111, 1, '系统配置', 'SYS_SETTING', 'C', 'manage_sys-setting', '/manage/sys-setting', 'view.manage_sys-setting', NULL, NULL, 1, 0, '', 1, 1, 'system:sysSetting:list', 'carbon:settings-adjust', 9, 1, '系统配置（站点/水印/安全/文件）', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (107, 2, '缓存监控', 'CACHE_MONITOR', 'C', 'manage_cache-monitor', '/manage/cache-monitor', 'view.manage_cache-monitor', NULL, NULL, 1, 0, '', 1, 1, 'system:cache:monitor', 'material-symbols:monitor-heart-outline', 8, 1, NULL, '2025-07-01 15:02:21', '2025-07-08 14:21:07', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (108, 2, '缓存列表', 'CACHE_LIST', 'C', 'manage_cache-list', '/manage/cache-list', 'view.manage_cache-list', NULL, NULL, 1, 0, '', 1, 1, 'system:cache:list', 'mdi:database-search', 9, 1, NULL, '2025-07-01 15:02:21', '2025-07-04 15:07:53', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (109, 2, '系统监控', 'SYSTEM_MONITOR', 'C', 'manage_system-monitor', '/manage/system-monitor', 'view.manage_system-monitor', NULL, NULL, 1, 0, '', 1, 1, 'system:monitor:info', 'pepicons-pencil:monitor', 1, 0, NULL, '2025-07-04 14:47:37', '2025-07-08 14:17:20', NULL, NULL, 0, NULL);
+INSERT INTO `sys_menu` VALUES (1100, 110, '任务查询', 'JOB_QUERY', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:job:query', '', 1, 1, NULL, '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, NULL, 0, NULL);
+INSERT INTO `sys_menu` VALUES (1101, 110, '任务新增', 'JOB_ADD', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:job:add', '', 2, 1, NULL, '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, NULL, 0, NULL);
+INSERT INTO `sys_menu` VALUES (1102, 110, '任务修改', 'JOB_EDIT', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:job:edit', '', 3, 1, NULL, '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, NULL, 0, NULL);
+INSERT INTO `sys_menu` VALUES (1103, 110, '任务删除', 'JOB_REMOVE', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:job:remove', '', 4, 1, NULL, '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, NULL, 0, NULL);
 INSERT INTO `sys_menu` VALUES (301, 0, '文件管理', 'FILE_MANAGE', 'M', 'file-manage', '/file-manage', '', NULL, NULL, 1, 0, '', 1, 1, '', 'clarity:directory-line', 11, 0, '文件管理主菜单', '2025-07-01 20:04:43', '2025-07-08 15:04:14', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (302, 301, '文件列表', 'FILE_LIST', 'C', 'manage_file-manage', '/manage/file-manage', 'view.manage_file-manage', NULL, NULL, 1, 0, '', 1, 1, 'system:file:list', 'octicon:file-directory-open-fill-24', 1, 0, '文件列表管理', '2025-07-01 20:04:43', '2025-07-08 14:49:57', 1, 1, 0, NULL);
-INSERT INTO `sys_menu` VALUES (303, 301, 'OSS配置', 'OSS_CONFIG', 'C', 'manage_oss-config', '/manage/oss-config', 'view.manage_oss-config', NULL, NULL, 1, 0, '', 1, 1, 'system:ossConfig:list', 'ic:round-storage', 2, 0, 'OSS配置管理', '2025-07-01 20:04:43', '2025-07-01 20:24:49', 1, 1, 0, NULL);
+INSERT INTO `sys_menu` VALUES (303, 301, 'OSS配置', 'OSS_CONFIG', 'C', 'manage_oss-config', '/manage/oss-config', 'view.manage_oss-config', NULL, NULL, 1, 0, '', 0, 1, 'system:ossConfig:list', 'ic:round-storage', 2, 0, 'OSS配置管理（已迁移至系统配置-文件配置）', '2025-07-01 20:04:43', '2025-07-01 20:24:49', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (1000, 100, '用户查询', 'USER_QUERY', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:user:query', '', 1, 1, NULL, '2025-06-25 16:34:16', '2025-06-25 16:34:16', 1, NULL, 0, NULL);
 INSERT INTO `sys_menu` VALUES (1001, 100, '用户新增', 'USER_ADD', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:user:add', '', 2, 1, NULL, '2025-06-25 16:34:16', '2025-06-25 16:34:16', 1, NULL, 0, NULL);
 INSERT INTO `sys_menu` VALUES (1002, 100, '用户修改', 'USER_EDIT', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:user:edit', '', 3, 1, NULL, '2025-06-25 16:34:16', '2025-06-25 16:34:16', 1, NULL, 0, NULL);
@@ -432,12 +544,12 @@ INSERT INTO `sys_menu` VALUES (2110, 2102, '日志导出', 'LOGININFOR_EXPORT', 
 INSERT INTO `sys_menu` VALUES (2111, 2102, '账户解锁', 'LOGININFOR_UNLOCK', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:logininfor:unlock', '', 4, 0, '登录日志解锁权限', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (2112, 2102, '详情查看', 'LOGININFOR_DETAIL', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:logininfor:detail', '', 5, 0, '登录日志详情权限', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (2113, 2102, '日志清空', 'LOGININFOR_CLEAR', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:logininfor:clear', '', 6, 0, '登录日志清空权限', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
-INSERT INTO `sys_menu` VALUES (2114, 2100, '接口日志', 'API_LOG', 'C', 'manage_api-log', '/manage/api-log', 'view.manage_api-log', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:list', 'ix:log', 3, 0, '接口日志菜单', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
-INSERT INTO `sys_menu` VALUES (2115, 2114, '接口查询', 'APILOG_QUERY', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:query', '', 1, 0, '接口日志查询权限', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
-INSERT INTO `sys_menu` VALUES (2116, 2114, '接口删除', 'APILOG_REMOVE', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:remove', '', 2, 0, '接口日志删除权限', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
-INSERT INTO `sys_menu` VALUES (2117, 2114, '日志导出', 'APILOG_EXPORT', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:export', '', 3, 0, '接口日志导出权限', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
-INSERT INTO `sys_menu` VALUES (2118, 2114, '详情查看', 'APILOG_DETAIL', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:detail', '', 4, 0, '接口日志详情权限', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
-INSERT INTO `sys_menu` VALUES (2119, 2114, '日志清空', 'APILOG_CLEAR', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:clear', '', 5, 0, '接口日志清空权限', '2025-01-02 10:00:00', '2025-01-02 10:00:00', 1, 1, 0, NULL);
+INSERT INTO `sys_menu` VALUES (2114, 2100, '接口日志', 'API_LOG', 'C', 'manage_api-log', '/manage/api-log', 'view.manage_api-log', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:list', 'ix:log', 3, 0, '接口日志菜单', '2026-06-19 09:49:45', '2026-06-19 09:49:45', 1, 1, 0, NULL);
+INSERT INTO `sys_menu` VALUES (2115, 2114, '接口查询', 'APILOG_QUERY', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:query', '', 1, 0, '接口日志查询权限', '2026-06-19 09:49:45', '2026-06-19 09:49:45', 1, 1, 0, NULL);
+INSERT INTO `sys_menu` VALUES (2116, 2114, '接口删除', 'APILOG_REMOVE', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:remove', '', 2, 0, '接口日志删除权限', '2026-06-19 09:49:45', '2026-06-19 09:49:45', 1, 1, 0, NULL);
+INSERT INTO `sys_menu` VALUES (2117, 2114, '日志导出', 'APILOG_EXPORT', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:export', '', 3, 0, '接口日志导出权限', '2026-06-19 09:49:45', '2026-06-19 09:49:45', 1, 1, 0, NULL);
+INSERT INTO `sys_menu` VALUES (2118, 2114, '详情查看', 'APILOG_DETAIL', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:detail', '', 4, 0, '接口日志详情权限', '2026-06-19 09:49:45', '2026-06-19 09:49:45', 1, 1, 0, NULL);
+INSERT INTO `sys_menu` VALUES (2119, 2114, '日志清空', 'APILOG_CLEAR', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:apilog:clear', '', 5, 0, '接口日志清空权限', '2026-06-19 09:49:45', '2026-06-19 09:49:45', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (30201, 302, '文件上传', 'FILE_UPLOAD', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:file:upload', '', 1, 0, '文件上传权限', '2025-07-01 20:04:43', '2025-07-01 20:22:45', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (30202, 302, '文件下载', 'FILE_DOWNLOAD', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:file:download', '', 2, 0, '文件下载权限', '2025-07-01 20:04:43', '2025-07-01 20:22:55', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (30203, 302, '文件删除', 'FILE_DELETE', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:file:delete', '', 3, 0, '文件删除权限', '2025-07-01 20:04:43', '2025-07-01 20:23:06', 1, 1, 0, NULL);
@@ -449,50 +561,22 @@ INSERT INTO `sys_menu` VALUES (30304, 303, '配置查询', 'OSS_COMFIG_QUERY', '
 INSERT INTO `sys_menu` VALUES (30305, 303, '配置测试', 'OSS_COMFIG_TEST', 'F', '', '', '', NULL, NULL, 1, 0, '', 1, 1, 'system:ossConfig:test', '', 5, 0, 'OSS配置测试权限', '2025-07-01 20:04:43', '2025-07-01 20:23:54', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (30306, 0, '组织管理', 'org', 'M', 'org', '/org', '', '', NULL, 1, 0, '', 1, 1, '', 'eos-icons:organization-outlined', 3, 0, NULL, '2025-07-03 15:46:07', '2025-07-08 14:22:46', 1, 1, 0, NULL);
 INSERT INTO `sys_menu` VALUES (30307, 0, '系统运维', 'maintenance', 'M', 'maintenance', '/maintenance', '', '', NULL, 0, 0, '', 1, 1, '', 'pepicons-pencil:monitor', 0, 0, NULL, '2025-07-03 15:59:01', '2025-07-08 14:26:17', 1, NULL, 1, '2025-07-08 11:50:10');
-INSERT INTO `sys_menu` VALUES (30308, 2, '连接监控', 'mysqlconn', 'C', 'mysqlconn', 'http://localhost:8080/api/druid/index.html', '', 'http://localhost:8080/api/druid/index.html', NULL, 0, 0, '', 1, 1, '', 'ic:outline-monitor-heart', 0, 0, NULL, '2025-07-03 16:01:20', '2025-07-08 14:13:50', 1, 1, 0, NULL);
-INSERT INTO `sys_menu` VALUES (30309, 2, '接口文档', 'apidoc', 'C', 'apidoc', 'http://localhost:8080/api/doc.html', '', 'http://localhost:8080/api/doc.html', NULL, 0, 0, '', 1, 1, '', 'mingcute:doc-line', 0, 0, NULL, '2025-07-03 16:01:20', '2025-07-08 14:15:41', 1, 1, 0, NULL);
-INSERT INTO `sys_menu` VALUES (30310, 0, '官网网站', 'website', 'C', 'website', 'https://www.marsadmin.cn/', '', 'https://www.marsadmin.cn/', NULL, 0, 0, '', 1, 1, '', 'hugeicons:office', 100, 0, NULL, '2025-07-03 16:01:20', '2025-07-08 15:06:40', 1, 1, 0, NULL);
-INSERT INTO `sys_menu` VALUES (30311, 0, '官网文档', 'websitedoc', 'C', 'websitedoc', 'https://docs.marsadmin.cn/', '', 'https://docs.marsadmin.cn/', NULL, 0, 0, '', 1, 1, '', 'solar:route-linear', 200, 0, NULL, '2025-07-03 16:01:20', '2025-07-08 15:07:14', 1, 1, 0, NULL);
-
--- ----------------------------
--- Table structure for sys_api_log
--- ----------------------------
-DROP TABLE IF EXISTS `sys_api_log`;
-CREATE TABLE `sys_api_log`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
-  `trace_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '链路ID',
-  `request_method` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请求方式',
-  `request_url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请求地址',
-  `class_method` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '处理方法',
-  `oper_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作人员',
-  `oper_ip` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作IP',
-  `oper_location` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作地点',
-  `browser` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '浏览器',
-  `os` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作系统',
-  `request_params` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '请求参数',
-  `response_body` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '响应结果',
-  `response_code` int NULL DEFAULT NULL COMMENT 'HTTP状态码',
-  `status` tinyint NULL DEFAULT 0 COMMENT '状态：0正常 1异常',
-  `error_msg` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '错误信息',
-  `cost_time` bigint NULL DEFAULT NULL COMMENT '耗时(ms)',
-  `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  PRIMARY KEY (`id`) USING BTREE,
-  INDEX `idx_api_log_create_time`(`create_time` ASC) USING BTREE,
-  INDEX `idx_api_log_oper_name`(`oper_name` ASC) USING BTREE,
-  INDEX `idx_api_log_request_url`(`request_url`(191) ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '接口请求日志' ROW_FORMAT = DYNAMIC;
+INSERT INTO `sys_menu` VALUES (30308, 2, '连接监控', 'mysqlconn', 'C', 'mysqlconn', 'http://localhost:8080/api/druid/index.html', '', 'http://localhost:8080/api/druid/index.html', NULL, 0, 0, '', 1, 1, '', 'ic:outline-monitor-heart', 0, 0, NULL, '2025-07-03 16:01:20', '2026-06-19 09:25:35', 1, 1, 0, NULL);
+INSERT INTO `sys_menu` VALUES (30309, 2, '接口文档', 'apidoc', 'C', 'apidoc', 'http://localhost:8080/api/doc.html', '', 'http://localhost:8080/api/doc.html', NULL, 0, 0, '', 1, 1, '', 'mingcute:doc-line', 0, 0, NULL, '2025-07-03 16:01:20', '2026-06-19 09:25:35', 1, 1, 0, NULL);
+INSERT INTO `sys_menu` VALUES (30310, 0, '官网网站', 'website', 'C', 'website', 'https://www.marsadmin.cn/', '', 'https://www.marsadmin.cn/', NULL, 0, 0, '', 1, 1, '', 'hugeicons:office', 100, 0, NULL, '2025-07-03 16:01:20', '2026-06-19 09:17:26', 1, 1, 1, '2026-06-19 09:17:26');
+INSERT INTO `sys_menu` VALUES (30311, 0, '官网文档', 'websitedoc', 'C', 'websitedoc', 'https://docs.marsadmin.cn/', '', 'https://docs.marsadmin.cn/', NULL, 0, 0, '', 1, 1, '', 'solar:route-linear', 200, 0, NULL, '2025-07-03 16:01:20', '2026-06-19 09:17:27', 1, 1, 1, '2026-06-19 09:17:27');
 
 -- ----------------------------
 -- Table structure for sys_oper_log
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_oper_log`;
 CREATE TABLE `sys_oper_log`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '日志主键',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '日志主键',
   `title` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '模块标题',
-  `business_type` int NULL DEFAULT 0 COMMENT '业务类型：0-其它，1-新增，2-修改，3-删除',
+  `business_type` int(11) NULL DEFAULT 0 COMMENT '业务类型：0-其它，1-新增，2-修改，3-删除',
   `method` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '方法名称',
   `request_method` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请求方式',
-  `operator_type` int NULL DEFAULT 0 COMMENT '操作类别：0-其它，1-后台用户，2-手机端用户',
+  `operator_type` int(11) NULL DEFAULT 0 COMMENT '操作类别：0-其它，1-后台用户，2-手机端用户',
   `oper_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作人员',
   `dept_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '部门名称',
   `oper_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请求URL',
@@ -500,15 +584,15 @@ CREATE TABLE `sys_oper_log`  (
   `oper_location` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '操作地点',
   `oper_param` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请求参数',
   `json_result` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '返回参数',
-  `status` int NULL DEFAULT 0 COMMENT '操作状态：0-正常，1-异常',
+  `status` int(11) NULL DEFAULT 0 COMMENT '操作状态：0-正常，1-异常',
   `error_msg` varchar(2000) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '错误消息',
   `oper_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
-  `cost_time` bigint NULL DEFAULT 0 COMMENT '消耗时间',
+  `cost_time` bigint(20) NULL DEFAULT 0 COMMENT '消耗时间',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_business_type`(`business_type` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE,
   INDEX `idx_oper_time`(`oper_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 57 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '操作日志记录' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 59 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '操作日志记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_oper_log
@@ -569,18 +653,20 @@ INSERT INTO `sys_oper_log` VALUES (53, '岗位管理', 2, 'com.mars.admin.module
 INSERT INTO `sys_oper_log` VALUES (54, '岗位管理', 2, 'com.mars.admin.modules.system.controller.SysPostController.changeStatus()', 'PUT', 1, 'admin', '未知部门', '/system/post/changeStatus', '127.0.0.1', NULL, '{\"post\":{\"createTime\":null,\"updateTime\":\"2025-07-09 16:31:37\",\"createBy\":null,\"updateBy\":1,\"isDeleted\":null,\"deleteTime\":null,\"id\":6,\"postCode\":null,\"postName\":null,\"postSort\":null,\"status\":1,\"isSystem\":null,\"remark\":null}} | 描述: 修改岗位状态，ID：#{#post.id}，状态：#{#post.status}', '{\"code\":200,\"message\":\"操作成功\",\"data\":null,\"timestamp\":1752049897212,\"error\":false,\"success\":true}', 0, NULL, '2025-07-09 16:31:37', 4);
 INSERT INTO `sys_oper_log` VALUES (55, '岗位管理', 3, 'com.mars.admin.modules.system.controller.SysPostController.deleteById()', 'DELETE', 1, 'admin', '未知部门', '/system/post/6', '127.0.0.1', NULL, '{\"id\":6} | 描述: 删除岗位，ID：#{#id}', '{\"code\":200,\"message\":\"删除成功\",\"data\":null,\"timestamp\":1752049900015,\"error\":false,\"success\":true}', 0, NULL, '2025-07-09 16:31:40', 5);
 INSERT INTO `sys_oper_log` VALUES (56, '岗位管理', 3, 'com.mars.admin.modules.system.controller.SysPostController.deleteById()', 'DELETE', 1, 'admin', '未知部门', '/system/post/5', '127.0.0.1', NULL, '{\"id\":5} | 描述: 删除岗位，ID：#{#id}', '{\"code\":200,\"message\":\"删除成功\",\"data\":null,\"timestamp\":1752049902826,\"error\":false,\"success\":true}', 0, NULL, '2025-07-09 16:31:42', 4);
+INSERT INTO `sys_oper_log` VALUES (57, '菜单管理', 3, 'com.mars.admin.modules.system.controller.SysMenuController.deleteById()', 'DELETE', 1, NULL, NULL, '/api/system/menu/30310', '127.0.0.1', NULL, '{\"id\":30310} | 描述: 删除菜单', '{\"code\":200,\"message\":\"删除成功\",\"data\":null,\"timestamp\":1781831846052,\"success\":true,\"error\":false}', 0, NULL, '2026-06-19 09:17:26', 8);
+INSERT INTO `sys_oper_log` VALUES (58, '菜单管理', 3, 'com.mars.admin.modules.system.controller.SysMenuController.deleteById()', 'DELETE', 1, NULL, NULL, '/api/system/menu/30311', '127.0.0.1', NULL, '{\"id\":30311} | 描述: 删除菜单', '{\"code\":200,\"message\":\"删除成功\",\"data\":null,\"timestamp\":1781831847979,\"success\":true,\"error\":false}', 0, NULL, '2026-06-19 09:17:27', 6);
 
 -- ----------------------------
 -- Table structure for sys_oss
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_oss`;
 CREATE TABLE `sys_oss`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '对象存储主键',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '对象存储主键',
   `file_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '文件名',
   `original_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '原名',
   `file_suffix` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '文件后缀名',
   `url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '文件地址',
-  `size` bigint NULL DEFAULT 0 COMMENT '文件大小',
+  `size` bigint(20) NULL DEFAULT 0 COMMENT '文件大小',
   `config_key` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '配置key',
   `file_path` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '文件路径',
   `content_type` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '文件类型',
@@ -589,8 +675,8 @@ CREATE TABLE `sys_oss`  (
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
-  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint(20) NULL DEFAULT NULL COMMENT '更新人',
   `is_deleted` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -623,7 +709,7 @@ INSERT INTO `sys_oss` VALUES (14, '7c035439baca475e9434b9e2daec2c00.jpg', 'profi
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_oss_config`;
 CREATE TABLE `sys_oss_config`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '配置ID',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '配置ID',
   `config_key` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '配置key',
   `access_key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'accessKey',
   `secret_key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'secretKey',
@@ -639,8 +725,8 @@ CREATE TABLE `sys_oss_config`  (
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
-  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint(20) NULL DEFAULT NULL COMMENT '更新人',
   `is_deleted` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -661,17 +747,17 @@ INSERT INTO `sys_oss_config` VALUES (3, 'local', '', '', '', 'upload', '', '', 0
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_post`;
 CREATE TABLE `sys_post`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '岗位ID',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '岗位ID',
   `post_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '岗位编码',
   `post_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '岗位名称',
-  `post_sort` int NULL DEFAULT 0 COMMENT '显示顺序',
+  `post_sort` int(11) NULL DEFAULT 0 COMMENT '显示顺序',
   `status` tinyint(1) NULL DEFAULT 1 COMMENT '状态：0-停用，1-正常',
   `is_system` tinyint(1) NULL DEFAULT 0 COMMENT '是否系统岗位：0-否，1-是(不可删除)',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
-  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint(20) NULL DEFAULT NULL COMMENT '更新人',
   `is_deleted` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -696,11 +782,11 @@ INSERT INTO `sys_post` VALUES (6, '2323', 'test1213', 0, 1, 0, '', '2025-07-09 1
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_role`;
 CREATE TABLE `sys_role`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '角色ID',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '角色ID',
   `role_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '角色名称',
   `role_code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '角色编码',
   `role_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '角色权限字符串',
-  `role_sort` int NULL DEFAULT 0 COMMENT '显示顺序',
+  `role_sort` int(11) NULL DEFAULT 0 COMMENT '显示顺序',
   `data_scope` tinyint(1) NULL DEFAULT 1 COMMENT '数据范围：1-全部，2-自定义，3-本部门，4-本部门及以下，5-仅本人',
   `menu_check_strictly` tinyint(1) NULL DEFAULT 1 COMMENT '菜单树选择项是否关联显示',
   `dept_check_strictly` tinyint(1) NULL DEFAULT 1 COMMENT '部门树选择项是否关联显示',
@@ -710,8 +796,8 @@ CREATE TABLE `sys_role`  (
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
-  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint(20) NULL DEFAULT NULL COMMENT '更新人',
   `is_deleted` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -734,10 +820,10 @@ INSERT INTO `sys_role` VALUES (3, '普通用户', 'COMMON_USER', 'common', 3, 5,
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_role_dept`;
 CREATE TABLE `sys_role_dept`  (
-  `role_id` bigint NOT NULL COMMENT '角色ID',
-  `dept_id` bigint NOT NULL COMMENT '部门ID',
+  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  `dept_id` bigint(20) NOT NULL COMMENT '部门ID',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
   PRIMARY KEY (`role_id`, `dept_id`) USING BTREE,
   INDEX `idx_role_id`(`role_id` ASC) USING BTREE,
   INDEX `idx_dept_id`(`dept_id` ASC) USING BTREE,
@@ -754,10 +840,10 @@ CREATE TABLE `sys_role_dept`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_role_menu`;
 CREATE TABLE `sys_role_menu`  (
-  `role_id` bigint NOT NULL COMMENT '角色ID',
-  `menu_id` bigint NOT NULL COMMENT '菜单ID',
+  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
+  `menu_id` bigint(20) NOT NULL COMMENT '菜单ID',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
   PRIMARY KEY (`role_id`, `menu_id`) USING BTREE,
   INDEX `idx_role_id`(`role_id` ASC) USING BTREE,
   INDEX `idx_menu_id`(`menu_id` ASC) USING BTREE,
@@ -777,9 +863,15 @@ INSERT INTO `sys_role_menu` VALUES (1, 103, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 104, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 105, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 106, '2025-07-08 11:33:28', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 110, '2025-07-08 11:33:28', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 111, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 107, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 108, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 109, '2025-07-08 11:33:28', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 1100, '2025-07-08 11:33:28', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 1101, '2025-07-08 11:33:28', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 1102, '2025-07-08 11:33:28', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 1103, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 301, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 302, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 303, '2025-07-08 11:33:28', 1);
@@ -824,12 +916,12 @@ INSERT INTO `sys_role_menu` VALUES (1, 2110, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 2111, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 2112, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 2113, '2025-07-08 11:33:28', 1);
-INSERT INTO `sys_role_menu` VALUES (1, 2114, '2025-07-08 11:33:28', 1);
-INSERT INTO `sys_role_menu` VALUES (1, 2115, '2025-07-08 11:33:28', 1);
-INSERT INTO `sys_role_menu` VALUES (1, 2116, '2025-07-08 11:33:28', 1);
-INSERT INTO `sys_role_menu` VALUES (1, 2117, '2025-07-08 11:33:28', 1);
-INSERT INTO `sys_role_menu` VALUES (1, 2118, '2025-07-08 11:33:28', 1);
-INSERT INTO `sys_role_menu` VALUES (1, 2119, '2025-07-08 11:33:28', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 2114, '2026-06-19 09:49:45', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 2115, '2026-06-19 09:49:45', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 2116, '2026-06-19 09:49:45', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 2117, '2026-06-19 09:49:45', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 2118, '2026-06-19 09:49:45', 1);
+INSERT INTO `sys_role_menu` VALUES (1, 2119, '2026-06-19 09:49:45', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 30201, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 30202, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 30203, '2025-07-08 11:33:28', 1);
@@ -842,15 +934,13 @@ INSERT INTO `sys_role_menu` VALUES (1, 30305, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 30306, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 30308, '2025-07-08 11:33:28', 1);
 INSERT INTO `sys_role_menu` VALUES (1, 30309, '2025-07-08 11:57:25', NULL);
-INSERT INTO `sys_role_menu` VALUES (1, 30310, '2025-07-08 15:02:41', NULL);
-INSERT INTO `sys_role_menu` VALUES (1, 30311, '2025-07-08 15:02:49', NULL);
 
 -- ----------------------------
 -- Table structure for sys_user
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user`;
 CREATE TABLE `sys_user`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '用户ID',
   `username` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '用户名',
   `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '密码(MD5加密)',
   `nickname` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '昵称',
@@ -863,15 +953,15 @@ CREATE TABLE `sys_user`  (
   `birthday` date NULL DEFAULT NULL COMMENT '生日',
   `status` tinyint(1) NULL DEFAULT 1 COMMENT '状态：0-禁用，1-启用',
   `user_type` tinyint(1) NULL DEFAULT 1 COMMENT '用户类型：1-系统用户，2-普通用户',
-  `login_count` int NULL DEFAULT 0 COMMENT '登录次数',
+  `login_count` int(11) NULL DEFAULT 0 COMMENT '登录次数',
   `last_login_time` datetime NULL DEFAULT NULL COMMENT '最后登录时间',
   `last_login_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '最后登录IP',
   `password_update_time` datetime NULL DEFAULT NULL COMMENT '密码修改时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '备注',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
-  `update_by` bigint NULL DEFAULT NULL COMMENT '更新人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
+  `update_by` bigint(20) NULL DEFAULT NULL COMMENT '更新人',
   `is_deleted` tinyint(1) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -888,18 +978,18 @@ CREATE TABLE `sys_user`  (
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 'admin', 'e10adc3949ba59abbe56e057f20f883e', '超级管理员', '系统管理员', 'admin@mars.com', '184****8369', NULL, 'http://150.158.49.140:9000/test/upload/2025/07/08/6a6007c5eea44aca847344b0ea689c36.jpg', 0, '2025-07-03', 1, 1, 127, '2025-07-09 16:25:08', '0:0:0:0:0:0:0:1', '2025-07-04 11:19:05', '系统默认超级管理员', '2025-06-25 16:34:16', '2025-07-09 16:25:08', 1, 1, 0, NULL);
+INSERT INTO `sys_user` VALUES (1, 'admin', 'e10adc3949ba59abbe56e057f20f883e', '超级管理员', '系统管理员', 'admin@mars.com', '184****8369', NULL, 'http://150.158.49.140:9000/test/upload/2025/07/08/6a6007c5eea44aca847344b0ea689c36.jpg', 0, '2025-07-03', 1, 1, 127, '2026-07-12 20:36:25', '0:0:0:0:0:0:0:1', '2025-07-04 11:19:05', '系统默认超级管理员', '2025-06-25 16:34:16', '2026-07-12 20:36:25', 1, 1, 0, NULL);
 
 -- ----------------------------
 -- Table structure for sys_user_dept
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user_dept`;
 CREATE TABLE `sys_user_dept`  (
-  `user_id` bigint NOT NULL COMMENT '用户ID',
-  `dept_id` bigint NOT NULL COMMENT '部门ID',
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `dept_id` bigint(20) NOT NULL COMMENT '部门ID',
   `is_main` tinyint(1) NULL DEFAULT 0 COMMENT '是否主部门：0-否，1-是',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
   PRIMARY KEY (`user_id`, `dept_id`) USING BTREE,
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_dept_id`(`dept_id` ASC) USING BTREE,
@@ -918,10 +1008,10 @@ INSERT INTO `sys_user_dept` VALUES (1, 100, 1, '2025-06-25 16:34:16', 1);
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user_post`;
 CREATE TABLE `sys_user_post`  (
-  `user_id` bigint NOT NULL COMMENT '用户ID',
-  `post_id` bigint NOT NULL COMMENT '岗位ID',
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `post_id` bigint(20) NOT NULL COMMENT '岗位ID',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
   PRIMARY KEY (`user_id`, `post_id`) USING BTREE,
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_post_id`(`post_id` ASC) USING BTREE,
@@ -939,10 +1029,10 @@ INSERT INTO `sys_user_post` VALUES (1, 1, '2025-06-25 16:34:16', 1);
 -- ----------------------------
 DROP TABLE IF EXISTS `sys_user_role`;
 CREATE TABLE `sys_user_role`  (
-  `user_id` bigint NOT NULL COMMENT '用户ID',
-  `role_id` bigint NOT NULL COMMENT '角色ID',
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `role_id` bigint(20) NOT NULL COMMENT '角色ID',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
-  `create_by` bigint NULL DEFAULT NULL COMMENT '创建人',
+  `create_by` bigint(20) NULL DEFAULT NULL COMMENT '创建人',
   PRIMARY KEY (`user_id`, `role_id`) USING BTREE,
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_role_id`(`role_id` ASC) USING BTREE,
@@ -955,32 +1045,30 @@ CREATE TABLE `sys_user_role`  (
 -- ----------------------------
 INSERT INTO `sys_user_role` VALUES (1, 1, '2025-06-25 16:34:16', 1);
 
-
-
 -- ----------------------------
 -- Table structure for tb_chat_message
 -- ----------------------------
 DROP TABLE IF EXISTS `tb_chat_message`;
 CREATE TABLE `tb_chat_message`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '消息ID',
-  `session_id` bigint NOT NULL COMMENT '会话ID',
-  `sender_id` bigint NOT NULL COMMENT '发送者ID',
-  `receiver_id` bigint NOT NULL COMMENT '接收者ID',
-  `message_type` tinyint NULL DEFAULT 1 COMMENT '消息类型：1-文本，2-图片，3-语音，4-视频，5-位置，6-文件',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '消息ID',
+  `session_id` bigint(20) NOT NULL COMMENT '会话ID',
+  `sender_id` bigint(20) NOT NULL COMMENT '发送者ID',
+  `receiver_id` bigint(20) NOT NULL COMMENT '接收者ID',
+  `message_type` tinyint(4) NULL DEFAULT 1 COMMENT '消息类型：1-文本，2-图片，3-语音，4-视频，5-位置，6-文件',
   `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '消息内容',
   `media_url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '媒体文件URL',
-  `media_size` bigint NULL DEFAULT NULL COMMENT '媒体文件大小',
-  `media_duration` int NULL DEFAULT NULL COMMENT '媒体时长（秒）',
+  `media_size` bigint(20) NULL DEFAULT NULL COMMENT '媒体文件大小',
+  `media_duration` int(11) NULL DEFAULT NULL COMMENT '媒体时长（秒）',
   `thumbnail_url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '缩略图URL',
   `location_name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '位置名称',
   `latitude` decimal(10, 7) NULL DEFAULT NULL COMMENT '纬度',
   `longitude` decimal(10, 7) NULL DEFAULT NULL COMMENT '经度',
   `extra_data` json NULL COMMENT '扩展数据',
-  `is_read` tinyint NULL DEFAULT 0 COMMENT '是否已读：0-未读，1-已读',
+  `is_read` tinyint(4) NULL DEFAULT 0 COMMENT '是否已读：0-未读，1-已读',
   `read_time` datetime NULL DEFAULT NULL COMMENT '读取时间',
-  `is_recalled` tinyint NULL DEFAULT 0 COMMENT '是否撤回：0-否，1-是',
+  `is_recalled` tinyint(4) NULL DEFAULT 0 COMMENT '是否撤回：0-否，1-是',
   `recall_time` datetime NULL DEFAULT NULL COMMENT '撤回时间',
-  `status` tinyint NULL DEFAULT 1 COMMENT '消息状态：0-删除，1-正常，2-发送失败',
+  `status` tinyint(4) NULL DEFAULT 1 COMMENT '消息状态：0-删除，1-正常，2-发送失败',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发送时间',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_session_id`(`session_id` ASC) USING BTREE,
@@ -989,7 +1077,7 @@ CREATE TABLE `tb_chat_message`  (
   INDEX `idx_is_read`(`is_read` ASC) USING BTREE,
   INDEX `idx_create_time`(`create_time` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '私信消息表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '私信消息表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of tb_chat_message
@@ -1000,19 +1088,19 @@ CREATE TABLE `tb_chat_message`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `tb_chat_session`;
 CREATE TABLE `tb_chat_session`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '会话ID',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '会话ID',
   `session_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '会话唯一标识',
-  `user1_id` bigint NOT NULL COMMENT '用户1 ID',
-  `user2_id` bigint NOT NULL COMMENT '用户2 ID',
-  `last_message_id` bigint NULL DEFAULT NULL COMMENT '最后一条消息ID',
+  `user1_id` bigint(20) NOT NULL COMMENT '用户1 ID',
+  `user2_id` bigint(20) NOT NULL COMMENT '用户2 ID',
+  `last_message_id` bigint(20) NULL DEFAULT NULL COMMENT '最后一条消息ID',
   `last_message_content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '最后一条消息内容',
   `last_message_time` datetime NULL DEFAULT NULL COMMENT '最后消息时间',
-  `last_message_type` tinyint NULL DEFAULT 1 COMMENT '最后消息类型：1-文本，2-图片，3-语音，4-视频，5-位置',
-  `user1_unread_count` int NULL DEFAULT 0 COMMENT '用户1未读消息数',
-  `user2_unread_count` int NULL DEFAULT 0 COMMENT '用户2未读消息数',
+  `last_message_type` tinyint(4) NULL DEFAULT 1 COMMENT '最后消息类型：1-文本，2-图片，3-语音，4-视频，5-位置',
+  `user1_unread_count` int(11) NULL DEFAULT 0 COMMENT '用户1未读消息数',
+  `user2_unread_count` int(11) NULL DEFAULT 0 COMMENT '用户2未读消息数',
   `user1_delete_time` datetime NULL DEFAULT NULL COMMENT '用户1删除时间',
   `user2_delete_time` datetime NULL DEFAULT NULL COMMENT '用户2删除时间',
-  `status` tinyint NULL DEFAULT 1 COMMENT '会话状态：0-已删除，1-正常',
+  `status` tinyint(4) NULL DEFAULT 1 COMMENT '会话状态：0-已删除，1-正常',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -1021,49 +1109,51 @@ CREATE TABLE `tb_chat_session`  (
   INDEX `idx_user2_id`(`user2_id` ASC) USING BTREE,
   INDEX `idx_last_message_time`(`last_message_time` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '私信会话表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '私信会话表' ROW_FORMAT = DYNAMIC;
 
-
+-- ----------------------------
+-- Records of tb_chat_session
+-- ----------------------------
 
 -- ----------------------------
 -- Table structure for tb_user
 -- ----------------------------
 DROP TABLE IF EXISTS `tb_user`;
 CREATE TABLE `tb_user`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '用户ID',
   `username` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '用户名',
   `nickname` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '昵称',
   `real_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '真实姓名',
   `phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '手机号',
   `email` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '邮箱',
   `avatar` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '头像URL',
-  `gender` tinyint NULL DEFAULT 0 COMMENT '性别：0-未知，1-男，2-女',
+  `gender` tinyint(4) NULL DEFAULT 0 COMMENT '性别：0-未知，1-男，2-女',
   `birthday` date NULL DEFAULT NULL COMMENT '生日',
   `password` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '密码（加密）',
   `salt` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '密码盐值',
   `wechat_openid` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '微信OpenID',
   `wechat_unionid` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '微信UnionID',
   `qq_openid` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'QQ OpenID',
-  `level` int NULL DEFAULT 1 COMMENT '用户等级',
-  `experience` int NULL DEFAULT 0 COMMENT '经验值',
-  `points` int NULL DEFAULT 0 COMMENT '积分',
-  `travel_days` int NULL DEFAULT 0 COMMENT '旅行天数',
-  `travel_cities` int NULL DEFAULT 0 COMMENT '到过城市数',
-  `travel_countries` int NULL DEFAULT 0 COMMENT '到过国家数',
-  `followers_count` int NULL DEFAULT 0 COMMENT '粉丝数',
-  `following_count` int NULL DEFAULT 0 COMMENT '关注数',
-  `posts_count` int NULL DEFAULT 0 COMMENT '发帖数',
-  `likes_count` int NULL DEFAULT 0 COMMENT '获赞数',
+  `level` int(11) NULL DEFAULT 1 COMMENT '用户等级',
+  `experience` int(11) NULL DEFAULT 0 COMMENT '经验值',
+  `points` int(11) NULL DEFAULT 0 COMMENT '积分',
+  `travel_days` int(11) NULL DEFAULT 0 COMMENT '旅行天数',
+  `travel_cities` int(11) NULL DEFAULT 0 COMMENT '到过城市数',
+  `travel_countries` int(11) NULL DEFAULT 0 COMMENT '到过国家数',
+  `followers_count` int(11) NULL DEFAULT 0 COMMENT '粉丝数',
+  `following_count` int(11) NULL DEFAULT 0 COMMENT '关注数',
+  `posts_count` int(11) NULL DEFAULT 0 COMMENT '发帖数',
+  `likes_count` int(11) NULL DEFAULT 0 COMMENT '获赞数',
   `signature` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '个性签名',
   `location` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '所在地',
-  `status` tinyint NULL DEFAULT 1 COMMENT '状态：0-禁用，1-正常，2-审核中',
-  `is_verified` tinyint NULL DEFAULT 0 COMMENT '是否认证：0-否，1-是',
-  `verified_type` tinyint NULL DEFAULT 0 COMMENT '认证类型：0-无，1-个人，2-企业，3-官方',
+  `status` tinyint(4) NULL DEFAULT 1 COMMENT '状态：0-禁用，1-正常，2-审核中',
+  `is_verified` tinyint(4) NULL DEFAULT 0 COMMENT '是否认证：0-否，1-是',
+  `verified_type` tinyint(4) NULL DEFAULT 0 COMMENT '认证类型：0-无，1-个人，2-企业，3-官方',
   `last_login_time` datetime NULL DEFAULT NULL COMMENT '最后登录时间',
   `last_login_ip` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '最后登录IP',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
-  `is_deleted` tinyint NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
+  `is_deleted` tinyint(4) NULL DEFAULT 0 COMMENT '是否删除：0-否，1-是',
   `delete_time` datetime NULL DEFAULT NULL COMMENT '删除时间',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_username`(`username` ASC) USING BTREE,
@@ -1074,7 +1164,7 @@ CREATE TABLE `tb_user`  (
   INDEX `idx_level`(`level` ASC) USING BTREE,
   INDEX `idx_is_deleted`(`is_deleted` ASC) USING BTREE,
   INDEX `idx_create_time`(`create_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户基础表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户基础表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of tb_user
@@ -1090,11 +1180,11 @@ INSERT INTO `tb_user` VALUES (5, 'testuser5', '文艺青年小张', NULL, '13800
 -- ----------------------------
 DROP TABLE IF EXISTS `tb_user_collection`;
 CREATE TABLE `tb_user_collection`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '收藏ID',
-  `user_id` bigint NOT NULL COMMENT '用户ID',
-  `folder_id` bigint NULL DEFAULT 0 COMMENT '收藏夹ID，0为默认收藏夹',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '收藏ID',
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
+  `folder_id` bigint(20) NULL DEFAULT 0 COMMENT '收藏夹ID，0为默认收藏夹',
   `object_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '收藏类型：post,activity,user',
-  `object_id` bigint NOT NULL COMMENT '收藏对象ID',
+  `object_id` bigint(20) NOT NULL COMMENT '收藏对象ID',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `uk_user_object`(`user_id` ASC, `object_type` ASC, `object_id` ASC) USING BTREE,
@@ -1102,7 +1192,7 @@ CREATE TABLE `tb_user_collection`  (
   INDEX `idx_folder_id`(`folder_id` ASC) USING BTREE,
   INDEX `idx_object_type`(`object_type` ASC) USING BTREE,
   INDEX `idx_create_time`(`create_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户收藏表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户收藏表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of tb_user_collection
@@ -1113,15 +1203,15 @@ CREATE TABLE `tb_user_collection`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `tb_user_device`;
 CREATE TABLE `tb_user_device`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '设备ID',
-  `user_id` bigint NOT NULL COMMENT '用户ID',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '设备ID',
+  `user_id` bigint(20) NOT NULL COMMENT '用户ID',
   `device_id` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '设备唯一标识',
   `device_token` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '推送令牌',
   `platform` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '平台：ios,android,wechat,web',
   `device_model` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '设备型号',
   `system_version` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '系统版本',
   `app_version` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'APP版本',
-  `is_active` tinyint NULL DEFAULT 1 COMMENT '是否活跃：0-否，1-是',
+  `is_active` tinyint(4) NULL DEFAULT 1 COMMENT '是否活跃：0-否，1-是',
   `last_active_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '最后活跃时间',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
@@ -1131,15 +1221,10 @@ CREATE TABLE `tb_user_device`  (
   INDEX `idx_platform`(`platform` ASC) USING BTREE,
   INDEX `idx_is_active`(`is_active` ASC) USING BTREE,
   INDEX `idx_last_active_time`(`last_active_time` ASC) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户设备表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户设备表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of tb_user_device
--- ----------------------------
-
-
--- ----------------------------
--- Records of tb_user_feed
 -- ----------------------------
 
 -- ----------------------------
@@ -1147,10 +1232,10 @@ CREATE TABLE `tb_user_device`  (
 -- ----------------------------
 DROP TABLE IF EXISTS `tb_user_follow`;
 CREATE TABLE `tb_user_follow`  (
-  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
-  `user_id` bigint NOT NULL COMMENT '关注者用户ID',
-  `follow_user_id` bigint NOT NULL COMMENT '被关注者用户ID',
-  `status` tinyint NULL DEFAULT 1 COMMENT '状态：0-取消关注，1-关注中',
+  `id` bigint(20) NOT NULL AUTO_INCREMENT COMMENT '主键ID',
+  `user_id` bigint(20) NOT NULL COMMENT '关注者用户ID',
+  `follow_user_id` bigint(20) NOT NULL COMMENT '被关注者用户ID',
+  `status` tinyint(4) NULL DEFAULT 1 COMMENT '状态：0-取消关注，1-关注中',
   `create_time` datetime NULL DEFAULT CURRENT_TIMESTAMP COMMENT '关注时间',
   `update_time` datetime NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`) USING BTREE,
@@ -1158,7 +1243,7 @@ CREATE TABLE `tb_user_follow`  (
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_follow_user_id`(`follow_user_id` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 18 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户关注关系表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 18 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户关注关系表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of tb_user_follow
@@ -1181,4 +1266,4 @@ INSERT INTO `tb_user_follow` VALUES (15, 5, 2, 1, '2025-07-26 17:01:56', '2025-0
 INSERT INTO `tb_user_follow` VALUES (16, 5, 3, 1, '2025-07-26 17:01:56', '2025-07-26 17:01:56');
 INSERT INTO `tb_user_follow` VALUES (17, 5, 4, 1, '2025-07-26 17:01:56', '2025-07-26 17:01:56');
 
-
+SET FOREIGN_KEY_CHECKS = 1;

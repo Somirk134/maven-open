@@ -5,6 +5,7 @@ import { useLoading } from '@sa/hooks';
 import { SetupStoreId } from '@/enum';
 import { useRouterPush } from '@/hooks/common/router';
 import { fetchGetUserInfo, fetchLogin } from '@/service/api';
+import { syncApiSignConfigFromServer } from '@/service/api/system-setting';
 import { localStg } from '@/utils/storage';
 import { $t } from '@/locales';
 import { useRouteStore } from '../route';
@@ -177,6 +178,8 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
       console.log('🔐 用户名:', userInfo.userName);
       console.log('🔐 昵称:', userInfo.nickName);
       console.log('🔐 用户角色数组:', userInfo.roles);
+      // 登录后同步签名开关/密钥，便于请求自动带签名头
+      await syncApiSignConfigFromServer();
       return true;
     }
 

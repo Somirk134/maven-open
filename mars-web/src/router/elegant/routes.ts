@@ -193,6 +193,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'manage_job',
+        path: '/manage/job',
+        component: 'view.manage_job',
+        meta: {
+          title: 'manage_job',
+          i18nKey: 'route.manage_job'
+        }
+      },
+      {
         name: 'manage_login-log',
         path: '/manage/login-log',
         component: 'view.manage_login-log',
@@ -251,6 +260,15 @@ export const generatedRoutes: GeneratedRoute[] = [
           icon: 'carbon:user-role',
           order: 2,
           roles: ['R_SUPER']
+        }
+      },
+      {
+        name: 'manage_sys-setting',
+        path: '/manage/sys-setting',
+        component: 'view.manage_sys-setting',
+        meta: {
+          title: 'manage_sys-setting',
+          i18nKey: 'route.manage_sys-setting'
         }
       },
       {

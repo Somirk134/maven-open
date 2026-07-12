@@ -1,4 +1,5 @@
 <script setup lang="tsx">
+import { ref } from 'vue';
 import { Card as ACard, Table as ATable, Button, Modal, Popconfirm, Tag } from 'ant-design-vue';
 import { useTable, useTableOperate } from '@/hooks/common/table';
 import {
@@ -10,11 +11,14 @@ import {
 } from '@/service/api/log-manage';
 import { $t } from '@/locales';
 import ApiLogSearch from './modules/apilog-search.vue';
+import ApiLogCharts from './modules/apilog-charts.vue';
 import ApiLogDetailDrawer from './modules/apilog-detail-drawer.vue';
 
 defineOptions({
   name: 'ApiLog'
 });
+
+const chartRefreshKey = ref(0);
 
 const { columns, data, getData, loading, mobilePagination, updatePagination, searchParams, updateSearchParams } =
   useTable({
@@ -128,6 +132,11 @@ const { drawerVisible, editingData, checkedRowKeys, onBatchDeleted, onDeleted, r
   getData
 );
 
+function refreshAll() {
+  getData();
+  chartRefreshKey.value += 1;
+}
+
 function handleDetail(id: number) {
   const record = data.value.find(item => item.id === id);
   if (record) {
@@ -152,6 +161,7 @@ async function handleBatchDelete() {
       if (!error) {
         window.$message?.success('批量删除成功');
         onBatchDeleted();
+        chartRefreshKey.value += 1;
       }
     }
   });
@@ -162,6 +172,7 @@ async function handleDelete(id: number) {
   if (!error) {
     window.$message?.success('删除成功');
     onDeleted();
+    chartRefreshKey.value += 1;
   }
 }
 
@@ -175,7 +186,7 @@ async function handleCleanAll() {
       const { error } = await fetchCleanApiLog();
       if (!error) {
         window.$message?.success('清空成功');
-        getData();
+        refreshAll();
       }
     }
   });
@@ -229,6 +240,8 @@ function handleTableChange(pagination: any) {
 <template>
   <div class="min-h-500px flex-col-stretch gap-16px">
     <ApiLogSearch v-model:model="searchParams" @reset="getData" @search="getData" />
+
+    <ApiLogCharts :refresh-key="chartRefreshKey" />
 
     <ACard :bordered="false" :body-style="{ padding: '0' }">
       <template #title>

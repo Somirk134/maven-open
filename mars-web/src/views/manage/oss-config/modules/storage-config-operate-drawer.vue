@@ -197,7 +197,7 @@ watch(visible, () => {
       <FormItem label="配置标识" name="configKey">
         <Input
           v-model:value="model.configKey"
-          placeholder="请输入配置标识（如：local、minio、aliyun等）"
+          placeholder="请输入配置标识（如：local、minio、aliyun、cos）"
           :disabled="operateType === 'edit'"
         />
       </FormItem>
@@ -227,7 +227,7 @@ watch(visible, () => {
         </RadioGroup>
       </FormItem>
 
-      <FormItem v-if="model.configKey === 'aliyun'" label="地域">
+      <FormItem v-if="model.configKey === 'aliyun' || model.configKey === 'cos'" label="地域">
         <Input v-model:value="model.region" placeholder="请输入地域" />
       </FormItem>
 

@@ -51,74 +51,58 @@ function toggleCollapsed() {
     </template>
 
     <div v-show="!collapsed">
-      <AForm
-        :model="model"
-        :label-col="{
-          span: 5,
-          md: 7
-        }"
-      >
-        <ARow :gutter="[16, 16]" wrap>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem :label="$t('page.manage.role.roleName')" name="roleName" class="m-0">
-              <AInput
-                v-model:value="model.roleName"
-                :placeholder="$t('page.manage.role.form.roleName')"
-                @input="search"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem :label="$t('page.manage.role.roleCode')" name="roleCode" class="m-0">
-              <AInput
-                v-model:value="model.roleCode"
-                :placeholder="$t('page.manage.role.form.roleCode')"
-                @press-enter="search"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem :label="$t('page.manage.role.roleKey')" name="roleKey" class="m-0">
-              <AInput
-                v-model:value="model.roleKey"
-                :placeholder="$t('page.manage.role.form.roleKey')"
-                @press-enter="search"
-              />
-            </AFormItem>
-          </ACol>
-          <ACol :span="24" :md="12" :lg="8">
-            <AFormItem :label="$t('page.manage.role.roleStatus')" name="status" class="m-0">
-              <ASelect
-                v-model:value="model.status"
-                :placeholder="$t('page.manage.role.form.roleStatus')"
-                clearable
-                @change="search"
-              >
-                <ASelectOption v-for="option in enableStatusOptions" :key="option.value" :value="option.value">
-                  {{ $t(option.label) }}
-                </ASelectOption>
-              </ASelect>
-            </AFormItem>
-          </ACol>
-          <div class="flex-1">
-            <AFormItem class="m-0">
-              <div class="w-full flex-y-center justify-end gap-12px">
-                <AButton @click="reset">
-                  <template #icon>
-                    <icon-ic-round-refresh class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">{{ $t('common.reset') }}</span>
-                </AButton>
-                <AButton type="primary" ghost @click="search">
-                  <template #icon>
-                    <icon-ic-round-search class="align-sub text-icon" />
-                  </template>
-                  <span class="ml-8px">{{ $t('common.search') }}</span>
-                </AButton>
-              </div>
-            </AFormItem>
-          </div>
-        </ARow>
+      <AForm class="search-form" layout="inline" :model="model">
+        <AFormItem :label="$t('page.manage.role.roleName')" name="roleName">
+          <AInput
+            v-model:value="model.roleName"
+            class="search-control"
+            :placeholder="$t('page.manage.role.form.roleName')"
+            @input="search"
+          />
+        </AFormItem>
+        <AFormItem :label="$t('page.manage.role.roleCode')" name="roleCode">
+          <AInput
+            v-model:value="model.roleCode"
+            class="search-control"
+            :placeholder="$t('page.manage.role.form.roleCode')"
+            @press-enter="search"
+          />
+        </AFormItem>
+        <AFormItem :label="$t('page.manage.role.roleKey')" name="roleKey">
+          <AInput
+            v-model:value="model.roleKey"
+            class="search-control"
+            :placeholder="$t('page.manage.role.form.roleKey')"
+            @press-enter="search"
+          />
+        </AFormItem>
+        <AFormItem :label="$t('page.manage.role.roleStatus')" name="status">
+          <ASelect
+            v-model:value="model.status"
+            class="search-control"
+            :placeholder="$t('page.manage.role.form.roleStatus')"
+            clearable
+            @change="search"
+          >
+            <ASelectOption v-for="option in enableStatusOptions" :key="option.value" :value="option.value">
+              {{ $t(option.label) }}
+            </ASelectOption>
+          </ASelect>
+        </AFormItem>
+        <AFormItem class="search-actions">
+          <AButton @click="reset">
+            <template #icon>
+              <icon-ic-round-refresh class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">{{ $t('common.reset') }}</span>
+          </AButton>
+          <AButton type="primary" ghost @click="search">
+            <template #icon>
+              <icon-ic-round-search class="align-sub text-icon" />
+            </template>
+            <span class="ml-8px">{{ $t('common.search') }}</span>
+          </AButton>
+        </AFormItem>
       </AForm>
     </div>
   </ACard>

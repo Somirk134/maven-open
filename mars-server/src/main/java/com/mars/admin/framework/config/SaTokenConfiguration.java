@@ -71,6 +71,8 @@ public class SaTokenConfiguration implements WebMvcConfigurer {
         return Arrays.asList(
             // 认证相关接口
             "/auth/**",
+            // 公开系统配置
+            "/system/setting/public",
             // 静态资源
             "/static/**",
             "/public/**",

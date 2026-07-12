@@ -127,20 +127,22 @@ function edit(id: number) {
 
 // 获取配置颜色
 function getConfigColor(configKey: string): string {
-  const colors = {
+  const colors: Record<string, string> = {
     local: 'blue',
     minio: 'green',
-    aliyun: 'orange'
+    aliyun: 'orange',
+    cos: 'purple'
   };
   return colors[configKey] || 'default';
 }
 
 // 获取配置名称
 function getConfigName(configKey: string): string {
-  const names = {
+  const names: Record<string, string> = {
     local: '本地存储',
     minio: 'MinIO',
-    aliyun: '阿里云OSS'
+    aliyun: '阿里云OSS',
+    cos: '腾讯云COS'
   };
   return names[configKey] || configKey;
 }

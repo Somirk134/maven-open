@@ -34,7 +34,9 @@ public class BaseControllerPermissionAspect {
             "system:dept",
             "system:post",
             "system:dict",
-            "system:config"
+            "system:config",
+            "system:job",
+            "system:sysSetting"
     );
 
     private static final Map<String, String> METHOD_PERMISSION_SUFFIX = Map.ofEntries(
@@ -48,7 +50,13 @@ public class BaseControllerPermissionAspect {
             Map.entry("saveBatch", "add"),
             Map.entry("update", "edit"),
             Map.entry("saveOrUpdate", "edit"),
+            Map.entry("getAll", "list"),
+            Map.entry("getPublic", "list"),
+            Map.entry("saveAll", "edit"),
+            Map.entry("saveGroup", "edit"),
             Map.entry("changeStatus", "edit"),
+            Map.entry("run", "edit"),
+            Map.entry("checkCron", "query"),
             Map.entry("authRole", "edit"),
             Map.entry("authDept", "edit"),
             Map.entry("authPost", "edit"),

@@ -2,6 +2,8 @@ export * from './auth';
 export * from './route';
 export * from './system-manage';
 export * from './system-config';
+export * from './system-job';
+export * from './system-setting';
 export * from './cache-manage';
 export * from './file-manage';
 export * from './activity-category-manage';
