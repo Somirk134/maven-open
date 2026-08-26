@@ -17,7 +17,7 @@ export const useSiteStore = defineStore(SetupStoreId.Site, () => {
       siteName.value = data.siteName;
       document.title = data.siteName;
     }
-    if (typeof data.siteDescription === 'string') {
+    if (typeof data.siteDescription === 'string' && data.siteDescription.trim()) {
       siteDescription.value = data.siteDescription;
     }
     if (typeof data.siteLogo === 'string') {

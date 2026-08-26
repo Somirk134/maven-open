@@ -34,6 +34,8 @@ public class ApiLogFilter extends OncePerRequestFilter {
     private static final AntPathMatcher PATH_MATCHER = new AntPathMatcher();
 
     private static final List<String> EXCLUDE_PATTERNS = List.of(
+            "/auth/**",
+            "/system/setting/**",
             "/druid/**",
             "/doc.html",
             "/swagger-ui.html",

@@ -58,7 +58,15 @@ public class Sm4EncryptResponseAdvice implements ResponseBodyAdvice<Object> {
                                   Class<? extends HttpMessageConverter<?>> selectedConverterType,
                                   ServerHttpRequest request,
                                   ServerHttpResponse response) {
-        if (!(body instanceof Result<?> result) || !settingService.isEncryptEnabled()) {
+        if (!(body instanceof Result<?> result)) {
+            return body;
+        }
+        try {
+            if (!settingService.isEncryptEnabled()) {
+                return body;
+            }
+        } catch (Exception e) {
+            log.warn("读取加密开关失败，跳过响应加密: {}", e.getMessage());
             return body;
         }
         if (Boolean.TRUE.equals(result.getEncrypted())) {

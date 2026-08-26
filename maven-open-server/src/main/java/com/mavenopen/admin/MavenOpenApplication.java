@@ -1,7 +1,7 @@
 package com.mavenopen.admin;
 
-import com.mavenopen.admin.framework.anno.MavenOpenAdminStarter;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * 启动类
@@ -10,7 +10,7 @@ import org.springframework.boot.SpringApplication;
  * @version 1.0
  * @date 2026-06-05
  */
-@MavenOpenAdminStarter
+@SpringBootApplication
 public class MavenOpenApplication {
 
 

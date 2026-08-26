@@ -42,6 +42,8 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addInterceptor(productionReadOnlyInterceptor)
                 .addPathPatterns("/**")
                 .excludePathPatterns(
+                        "/auth/**",
+                        "/system/setting/**",
                         "/admin/**",
                         "/static/**",
                         "/public/**",

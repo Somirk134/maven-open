@@ -78,7 +78,7 @@ CREATE TABLE `sys_config`  (
 INSERT INTO `sys_config` VALUES (1, '主框架页-默认皮肤样式名称', 'sys.index.skinName', 'skin-blue', 'Y', '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow', '2025-06-25 16:34:16', '2025-06-25 16:34:16', 1, NULL, 0, NULL);
 INSERT INTO `sys_config` VALUES (2, '用户管理-账号初始密码', 'sys.user.initPassword', '123456', 'Y', '初始化密码 123456', '2025-06-25 16:34:16', '2025-06-25 16:34:16', 1, NULL, 0, NULL);
 INSERT INTO `sys_config` VALUES (3, '主框架页-侧边栏主题', 'sys.index.sideTheme', 'theme-dark', 'Y', '深色主题theme-dark，浅色主题theme-light', '2025-06-25 16:34:16', '2025-06-25 16:34:16', 1, NULL, 0, NULL);
-INSERT INTO `sys_config` VALUES (4, '站点名称', 'sys.site.name', 'MavenOpenAdmin', 'Y', '系统配置-站点', '2026-07-12 21:16:01', '2026-07-12 23:11:45', 1, 1, 0, NULL);
+INSERT INTO `sys_config` VALUES (4, '站点名称', 'sys.site.name', 'Maven Open Admin', 'Y', '系统配置-站点', '2026-07-12 21:16:01', '2026-07-12 23:11:45', 1, 1, 0, NULL);
 INSERT INTO `sys_config` VALUES (5, '站点Logo', 'sys.site.logo', '', 'Y', '系统配置-站点', '2026-07-12 21:16:01', '2026-07-12 23:11:45', 1, 1, 0, NULL);
 INSERT INTO `sys_config` VALUES (6, '版权信息', 'sys.site.copyright', 'Copyright © Maven Open Admin', 'Y', '系统配置-站点', '2026-07-12 21:16:01', '2026-07-12 23:11:45', 1, 1, 0, NULL);
 INSERT INTO `sys_config` VALUES (7, '水印开关', 'sys.watermark.enabled', '0', 'Y', '系统配置-水印', '2026-07-12 21:16:01', '2026-07-12 23:11:45', 1, 1, 0, NULL);

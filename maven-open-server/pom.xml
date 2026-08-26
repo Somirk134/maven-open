@@ -47,6 +47,9 @@
         <!-- Hutool 版本号（国产 Java 工具库） -->
         <hutool.version>5.8.20</hutool.version>
         <snail-job.version>1.5.0</snail-job.version>
+
+        <!-- 覆盖 Spring Boot 3.0.5 默认的 1.18.26，兼容 JDK 21 -->
+        <lombok.version>1.18.34</lombok.version>
     </properties>
 
 
@@ -277,6 +280,27 @@
         <finalName>maven-open-admin</finalName>
 
         <plugins>
+            <!-- 将 MyBatis-Flex 生成的 TableDef 注册为源码目录，便于 IDE 识别 -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>add-mybatis-flex-generated-sources</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>${project.build.directory}/generated-sources/annotations</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
             <!-- Spring Boot 打包插件 -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
@@ -302,14 +326,14 @@
                     <encoding>UTF-8</encoding>
                     <annotationProcessorPaths>
                         <path>
-                            <groupId>com.mybatis-flex</groupId>
-                            <artifactId>mybatis-flex-processor</artifactId>
-                            <version>${mybatis-flex.version}</version>
-                        </path>
-                        <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
                             <version>${lombok.version}</version>
+                        </path>
+                        <path>
+                            <groupId>com.mybatis-flex</groupId>
+                            <artifactId>mybatis-flex-processor</artifactId>
+                            <version>${mybatis-flex.version}</version>
                         </path>
                     </annotationProcessorPaths>
                 </configuration>

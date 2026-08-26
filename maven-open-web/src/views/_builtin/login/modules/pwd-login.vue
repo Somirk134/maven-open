@@ -18,7 +18,7 @@ const authStore = useAuthStore();
 const { toggleLoginModule } = useRouterPush();
 const { formRef, validate } = useAntdForm();
 const { config, loadConfig } = useLoginConfig();
-const { captchaUuid, captchaImg, captchaLoading, refreshCaptcha } = useImageCaptcha();
+const { captchaUuid, captchaImg, captchaLoading, captchaError, refreshCaptcha } = useImageCaptcha();
 
 interface FormModel {
   username: string;
@@ -101,14 +101,7 @@ defineExpose({
 </script>
 
 <template>
-  <AForm
-    ref="formRef"
-    class="login-form"
-    autocomplete="off"
-    :model="model"
-    :rules="rules"
-    @keyup.enter="handleSubmit"
-  >
+  <AForm ref="formRef" class="login-form" autocomplete="off" :model="model" :rules="rules" @keyup.enter="handleSubmit">
     <!-- 隐藏诱饵字段，吸收浏览器自动填充 -->
     <input type="text" tabindex="-1" autocomplete="username" class="autofill-trap" aria-hidden="true" />
     <input type="password" tabindex="-1" autocomplete="current-password" class="autofill-trap" aria-hidden="true" />
@@ -146,7 +139,7 @@ defineExpose({
         >
           <ASpin v-if="captchaLoading" size="small" />
           <img v-else-if="captchaImg" :src="captchaImg" alt="captcha" class="h-full w-full object-cover" />
-          <span v-else class="text-12px text-gray-400">加载中</span>
+          <span v-else class="text-12px text-gray-400">{{ captchaError ? '点击重试' : '加载中' }}</span>
         </div>
       </div>
     </AFormItem>

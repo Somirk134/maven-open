@@ -4,5 +4,6 @@
 **/.idea/**
 **/target/**
 /target/**
+**/${project.build.directory}/**
 **/node_modules/**
 /out/**

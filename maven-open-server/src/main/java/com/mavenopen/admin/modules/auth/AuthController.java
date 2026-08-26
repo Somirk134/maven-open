@@ -19,6 +19,7 @@ import com.mavenopen.admin.modules.system.service.ISysUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -42,6 +43,7 @@ import javax.imageio.ImageIO;
  * @version 1.0
  * @date 2026-06-05
  */
+@Slf4j
 @Tag(name = "用户认证", description = "用户登录、登出等认证相关操作")
 @RestController
 @RequestMapping("/auth")
@@ -157,6 +159,9 @@ public class AuthController {
             return Result.success("获取验证码成功", data);
         } catch (IOException e) {
             return Result.error("生成验证码失败");
+        } catch (Exception e) {
+            log.error("生成验证码失败", e);
+            return Result.error("验证码服务不可用，请确认 Redis 已启动");
         }
     }
 

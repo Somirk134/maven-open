@@ -29,7 +29,7 @@ export function useLoginConfig() {
           captchaEnabled: loginData.captchaEnabled !== false,
           captchaType: 'image',
           rememberMeEnabled: loginData.rememberMeEnabled !== false,
-          registerEnabled: !!loginData.registerEnabled
+          registerEnabled: Boolean(loginData.registerEnabled)
         };
         return;
       }
@@ -39,7 +39,7 @@ export function useLoginConfig() {
           captchaEnabled: publicData.loginCaptchaEnabled !== false,
           captchaType: 'image',
           rememberMeEnabled: publicData.loginRememberMe !== false,
-          registerEnabled: !!publicData.registerEnabled
+          registerEnabled: Boolean(publicData.registerEnabled)
         };
       }
     } finally {
@@ -58,15 +58,21 @@ export function useImageCaptcha() {
   const captchaUuid = ref('');
   const captchaImg = ref('');
   const captchaLoading = ref(false);
+  const captchaError = ref(false);
 
   async function refreshCaptcha() {
     captchaLoading.value = true;
+    captchaError.value = false;
     try {
       const { data, error } = await fetchCaptcha();
       if (!error && data) {
         captchaUuid.value = data.uuid;
         captchaImg.value = data.img;
+        return;
       }
+      captchaError.value = true;
+    } catch {
+      captchaError.value = true;
     } finally {
       captchaLoading.value = false;
     }
@@ -76,6 +82,7 @@ export function useImageCaptcha() {
     captchaUuid,
     captchaImg,
     captchaLoading,
+    captchaError,
     refreshCaptcha
   };
 }
