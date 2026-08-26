@@ -1,7 +1,7 @@
-# mars-admin
+# maven-open-admin
 
 #### 介绍
-🔥 官方推荐 🔥 Mars-Admin是一套开源的快速开发平台，毫无保留给个人及企业免费使用，项目前后台不分离， 高效率开发，一键生成前后台代码和菜单权限，中小企业快速开发脚手架。 前端采用Vue、Element UI、 后端采用Spring Boot3、Mysql、Redis。 权限认证使用SaToken，支持多终端认证系统。 支持加载动态权限菜单，多方式轻松权限控制。
+Maven-Open 是一套开源的快速开发平台，可供个人及企业免费使用。项目前后端分离，高效率开发，支持 RBAC 权限、系统配置、文件存储、定时任务等能力。前端采用 Vue 3 + Ant Design Vue，后端采用 Spring Boot 3 + MySQL + Redis，权限认证使用 Sa-Token。
 
 #### 软件架构
 软件架构说明

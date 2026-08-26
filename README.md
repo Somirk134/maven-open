@@ -1,6 +1,6 @@
-# Mars Admin
+# Maven Open Admin
 
-Mars Admin 是一套前后端分离的企业级后台管理系统，后端基于 **Spring Boot 3 + MyBatis-Flex + Sa-Token**，前端基于 **Vue 3 + Vite + Ant Design Vue**（SoybeanAdmin 模板定制）。系统提供完整的 RBAC 权限、系统配置、文件存储、定时任务、日志审计、接口安全（签名 + SM4 加密）等能力，适合作为中后台管理脚手架或业务系统底座。
+Maven Open Admin 是一套前后端分离的企业级后台管理系统，后端基于 **Spring Boot 3 + MyBatis-Flex + Sa-Token**，前端基于 **Vue 3 + Vite + Ant Design Vue**（SoybeanAdmin 模板定制）。系统提供完整的 RBAC 权限、系统配置、文件存储、定时任务、日志审计、接口安全（签名 + SM4 加密）等能力，适合作为中后台管理脚手架或业务系统底座。
 
 ---
 
@@ -62,7 +62,7 @@ Mars Admin 是一套前后端分离的企业级后台管理系统，后端基于
 
 ## 技术栈
 
-### 后端（mars-server）
+### 后端（maven-open-server）
 
 | 类别 | 技术 | 版本 |
 |------|------|------|
@@ -77,7 +77,7 @@ Mars Admin 是一套前后端分离的企业级后台管理系统，后端基于
 | API 文档 | Knife4j (OpenAPI 3) | 4.4.0 |
 | 工具库 | Hutool、Fastjson2、OSHI、POI | — |
 
-### 前端（mars-web）
+### 前端（maven-open-web）
 
 | 类别 | 技术 | 版本 |
 |------|------|------|
@@ -99,10 +99,10 @@ Mars Admin 是一套前后端分离的企业级后台管理系统，后端基于
 ## 项目结构
 
 ```
-mars/
-├── mars-server/                 # 后端 Spring Boot 服务
-│   ├── src/main/java/com/mars/admin/
-│   │   ├── MarsApplication.java # 启动类
+maven-open/
+├── maven-open-server/                 # 后端 Spring Boot 服务
+│   ├── src/main/java/com/mavenopen/admin/
+│   │   ├── MavenOpenApplication.java # 启动类
 │   │   ├── common/              # 公共 DTO、枚举、VO
 │   │   ├── framework/           # 框架层（配置、拦截器、AOP、OSS、Quartz）
 │   │   └── modules/             # 业务模块
@@ -119,7 +119,7 @@ mars/
 │   ├── .env.example             # 环境变量示例
 │   └── pom.xml
 │
-├── mars-web/                    # 前端 Vue 3 管理端
+├── maven-open-web/                    # 前端 Vue 3 管理端
 │   ├── src/
 │   │   ├── views/               # 页面视图
 │   │   │   ├── _builtin/        # 登录、403/404/500、iframe
@@ -137,7 +137,7 @@ mars/
 │   └── package.json
 │
 ├── sql/
-│   └── mars.sql                 # 完整数据库初始化脚本
+│   └── maven-open.sql                 # 完整数据库初始化脚本
 │
 └── README.md
 ```
@@ -163,10 +163,10 @@ mars/
 
 ```bash
 # 创建数据库
-mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS mars DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS maven_open DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
 # 导入初始化脚本
-mysql -u root -p mars < sql/mars.sql
+mysql -u root -p maven_open < sql/maven-open.sql
 ```
 
 ### 2. 启动 Redis
@@ -176,7 +176,7 @@ mysql -u root -p mars < sql/mars.sql
 ### 3. 启动后端
 
 ```bash
-cd mars-server
+cd maven-open-server
 
 # 可选：复制环境变量配置
 cp .env.example .env
@@ -186,7 +186,7 @@ mvn spring-boot:run
 
 # 或打包后运行
 mvn clean package -DskipTests
-java -jar target/mars-admin.jar
+java -jar target/maven-open-admin.jar
 ```
 
 后端地址：`http://localhost:8080/api`
@@ -194,7 +194,7 @@ java -jar target/mars-admin.jar
 ### 4. 启动前端
 
 ```bash
-cd mars-web
+cd maven-open-web
 
 # 必须使用 pnpm
 pnpm install
@@ -217,8 +217,8 @@ pnpm dev
 |------|-----|
 | 用户名 | `admin` |
 | 密码 | `123456` |
-| Druid 监控 | `admin` / `mars666`（dev 默认） |
-| SQL 日志页 | `admin` / `mars666` |
+| Druid 监控 | `admin` / `mavenopen666`（dev 默认） |
+| SQL 日志页 | `admin` / `mavenopen666` |
 
 ---
 
@@ -226,22 +226,22 @@ pnpm dev
 
 ### 后端环境变量
 
-参考 `mars-server/.env.example`：
+参考 `maven-open-server/.env.example`：
 
 ```env
 DB_HOST=localhost
 DB_PORT=3306
-DB_NAME=mars
+DB_NAME=maven_open
 DB_USERNAME=root
 DB_PASSWORD=root
 
 REDIS_PASSWORD=123456
 
 DRUID_USERNAME=admin
-DRUID_PASSWORD=mars666
+DRUID_PASSWORD=mavenopen666
 
 SQL_LOG_USERNAME=admin
-SQL_LOG_PASSWORD=mars666
+SQL_LOG_PASSWORD=mavenopen666
 
 WECHAT_MINI_APPID=
 WECHAT_MINI_SECRET=
@@ -258,17 +258,17 @@ WECHAT_MINI_SECRET=
 
 ### 前端环境变量
 
-主要配置在 `mars-web/.env`：
+主要配置在 `maven-open-web/.env`：
 
 | 变量 | 默认值 | 说明 |
 |------|--------|------|
-| `VITE_APP_TITLE` | Mars Admin | 系统标题 |
+| `VITE_APP_TITLE` | Maven Open Admin | 系统标题 |
 | `VITE_SERVICE_BASE_URL` | `/proxy-default` | API 基础路径 |
 | `VITE_HTTP_PROXY` | `Y` | 开发代理开关 |
 | `VITE_AUTH_ROUTE_MODE` | `dynamic` | 动态路由（后端菜单驱动） |
-| `VITE_STORAGE_PREFIX` | `mars-admin` | localStorage 前缀 |
+| `VITE_STORAGE_PREFIX` | `maven-open-admin` | localStorage 前缀 |
 
-生产构建时修改 `mars-web/.env.prod` 中的 `VITE_SERVICE_BASE_URL` 为实际后端地址。
+生产构建时修改 `maven-open-web/.env.prod` 中的 `VITE_SERVICE_BASE_URL` 为实际后端地址。
 
 ---
 
@@ -304,7 +304,7 @@ API：
 ### 定时任务（/manage/job）
 
 - 基于 Quartz，任务定义存储在 `sys_job` 表，启动时自动加载
-- 调用目标格式：`beanName.methodName(参数)`，如 `marsTask.ryNoParams`
+- 调用目标格式：`beanName.methodName(参数)`，如 `mavenOpenTask.ryNoParams`
 - 支持 Cron 表达式校验、常用表达式预设、立即执行、状态开关
 - 执行日志记录在 `sys_job_log`
 
@@ -349,7 +349,7 @@ MD5(timestamp + nonce + secret + METHOD + uri + body)
 ```
 
 - 开关与密钥：系统配置 → 安全配置，或 `sys_config` 中 `sys.security.signEnabled` / `sys.security.signSecret`
-- 前端自动签名：`mars-web/src/utils/api-sign.ts`
+- 前端自动签名：`maven-open-web/src/utils/api-sign.ts`
 - 后端校验：`ApiSignInterceptor`
 - 白名单：`/auth/**`、`/system/setting/**`、`/file/**`、文档、Druid 等
 
@@ -367,7 +367,7 @@ MD5(timestamp + nonce + secret + METHOD + uri + body)
 
 响应头：`X-Encrypted: SM4`
 
-- 前端自动解密：`mars-web/src/utils/api-encrypt.ts`
+- 前端自动解密：`maven-open-web/src/utils/api-encrypt.ts`
 - 后端加密：`Sm4EncryptResponseAdvice`
 - 密钥：16 字节，`sys.security.sm4Key`
 
@@ -400,7 +400,7 @@ MD5(timestamp + nonce + secret + METHOD + uri + body)
 ### 后端
 
 ```bash
-cd mars-server
+cd maven-open-server
 
 # 开发运行
 mvn spring-boot:run
@@ -419,14 +419,14 @@ mvn clean package -DskipTests
 4. 前端在 `src/views/manage/` 添加页面，运行 `pnpm gen-route` 生成路由
 
 **新增定时任务：**
-1. 在 Spring 容器中注册 Bean（如 `MarsTask`）
+1. 在 Spring 容器中注册 Bean（如 `MavenOpenTask`）
 2. 管理端添加任务，调用目标填写 `beanName.methodName`
 3. Cron 表达式参考常用预设或 [Quartz Cron 生成器](https://www.pppet.net/)
 
 ### 前端
 
 ```bash
-cd mars-web
+cd maven-open-web
 
 pnpm dev          # 开发（test 模式，端口 9527）
 pnpm dev:prod     # 使用 prod 环境变量开发
@@ -462,23 +462,23 @@ pnpm gen-route    # 根据 views 目录生成路由
 ### 后端部署
 
 ```bash
-cd mars-server
+cd maven-open-server
 mvn clean package -DskipTests -Pprod
 
 # 运行（生产 profile）
-java -jar target/mars-admin.jar --spring.profiles.active=prod
+java -jar target/maven-open-admin.jar --spring.profiles.active=prod
 ```
 
 生产环境建议：
 - 配置 `DB_*`、`REDIS_PASSWORD` 等环境变量
 - 关闭 API 文档（prod profile 默认关闭）
-- 按需开启 `mars.production.read-only.enabled`
+- 按需开启 `maven-open.production.read-only.enabled`
 - 使用 Nginx 反向代理并配置 HTTPS
 
 ### 前端部署
 
 ```bash
-cd mars-web
+cd maven-open-web
 
 # 修改 .env.prod 中的 VITE_SERVICE_BASE_URL 为后端地址
 pnpm build
@@ -495,7 +495,7 @@ server {
 
     # 前端静态资源
     location / {
-        root /var/www/mars-web/dist;
+        root /var/www/maven-open-web/dist;
         try_files $uri $uri/ /index.html;
     }
 
@@ -514,7 +514,7 @@ server {
 
 ## 数据库说明
 
-完整脚本：`sql/mars.sql`
+完整脚本：`sql/maven-open.sql`
 
 ### 系统表（20 张）
 
@@ -578,7 +578,7 @@ API 签名默认开启。确保：
 
 ### 6. 前端代理连接失败
 
-确认后端已启动在 `8080` 端口，且 context-path 为 `/api`。Vite 代理配置见 `mars-web/vite.config.ts`。
+确认后端已启动在 `8080` 端口，且 context-path 为 `/api`。Vite 代理配置见 `maven-open-web/vite.config.ts`。
 
 ---
 
